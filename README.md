@@ -45,7 +45,7 @@ verir: Başlangıç koşulları aynıysa yakıt yalnız iniş süresine bağlıd
 
 ![Son 77 metre](tower-catch/output/landing-burn.png)
 
-İki motorlu fren evresinde ölçülen kuvvet/ağırlık oranı 1.28'dir [1.23–1.34]. M1'de iki motordan biri sönerse, kollara 3 m/s'den hızlı varma oranı ölçülen fren ivmesinde %2, 8 m/s²'lik frende %50'dir. Yumuşak fren, motorların en düşük itkisiyle de açıklanabilir; ölçüm iki nedeni ayıramaz.
+İki motorlu fren evresinde ölçülen kuvvet/ağırlık oranı 1.28'dir [1.23–1.34]. M1'de iki motordan biri sönerse, kollara 3 m/s'den hızlı varma oranı ölçülen fren ivmesinde %2, 8 m/s²'lik frende %50'dir (en düşük itki %25 alınırsa; %35'te sert frenin oranı %13'e iner). Yumuşak fren, motorların en düşük itkisiyle de açıklanabilir; ölçüm iki nedeni ayıramaz.
 
 ### Dönüş
 
