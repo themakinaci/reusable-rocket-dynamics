@@ -37,7 +37,9 @@ Flight 16'da (Aralık 2026) Starship'in üst kademesi Ship 43, iniş ayağı üz
 
 Düşey inişte roket denkleminin integrali
 
-$$c\,\ln\frac{m_0}{m_f}=v_0+g\,t_f$$
+```math
+c \ln\frac{m_0}{m_f} = v_0 + g t_f
+```
 
 verir: Başlangıç koşulları aynıysa yakıt yalnız iniş süresine bağlıdır. En kısa, dolayısıyla en az yakıtlı iniş, serbest düşüş ve ardından tam itkidir; kütle azalırken de geçerlidir. Bu iniş hata payı içermez. 60.3 m/s hızda ve 2g itki ivmesinde 0.1 s ateşleme gecikmesi, 15.4 m/s varış hızı demektir.
 
