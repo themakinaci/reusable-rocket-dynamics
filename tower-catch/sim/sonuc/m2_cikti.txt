@@ -1,0 +1,151 @@
+suzulme: 10 s sonra hiz -94.000000 m/s (94), acisal hiz 0.0e+00
+dik, havasiz, sabit itki: hiz farki 7.0e-13 m/s, yukseklik farki -8.5e-11 m (roket denklemi)
+itkisiz, havasiz: birim enerji farki -1.5e-11 J/kg
+sabit yonlendirme, havasiz, egzoz sonumuyle: acisal hizin formulden farki 7.7e-15 rad/s
+basamak itki yaniti: 0.5 s'de itki farki -1.2e-06 (tam itkiye oranla)
+yalniz donme (0.4 rad/s): sonum momenti / formul 0.99942
+hava merkezi 2 m kayik, suzulme: burnu kaldiran moment / (agirlik x 2 m) 1.000000
+200 rastgele egik durum: hava kuvveti ve momenti vektor hesabindan en cok 1.6e-05 farkli; hava her durumda enerji aliyor
+aci sifir, M1'in kisiklik komutu benzet'ten gecirilince: M1'den en buyuk yukseklik farki 2.0e-05 m (7.7 s boyunca)
+  A yalniz Z, vz           tamam 3/3 | Z0  748 m, X0  -507 m | 11.0 + 6.8 s | yakit 12.12 t | ters yatma 29.6 | kisiklik 0.29-0.43 | yonl.  3.9, donme 17.0/s | itki   88  -51 hava  -36
+  B ters yatma en az       tamam 3/6 | Z0  864 m, X0  -187 m | 11.0 + 6.8 s | yakit 10.96 t | ters yatma  5.4 | kisiklik 0.25-0.45 | yonl. 15.0, donme 32.2/s | itki   34  -22 hava  -12
+  C olcumle uyumlu         tamam 1/8 | Z0  803 m, X0  -276 m | 11.0 + 6.8 s | yakit 11.51 t | ters yatma 22.5 | kisiklik 0.25-0.41 | yonl.  7.3, donme 21.2/s | itki   57  -37 hava  -21
+  D olcum, ters yatma az   tamam 3/3 | Z0  834 m, X0  -166 m | 11.0 + 6.8 s | yakit 10.99 t | ters yatma  7.6 | kisiklik 0.25-0.40 | yonl. 15.0, donme 30.4/s | itki   35  -22 hava  -12
+  F yakit en az, yatay     tamam 3/3 | Z0  437 m, X0   -71 m |  5.7 + 0.0 s | yakit  6.61 t | ters yatma 17.6 | kisiklik 0.25-1.00 | yonl. 15.0, donme 38.3/s | itki   37  -27 hava  -10
+  G yakit en az, dik       tamam 1/1 | Z0  122 m, X0    -0 m |  2.3 + 0.0 s | yakit  4.83 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava    0
+  B hava 0.50              tamam 1/3 | Z0  915 m, X0  -208 m | 11.0 + 6.8 s | yakit 11.53 t | ters yatma  6.1 | kisiklik 0.25-0.49 | yonl. 15.0, donme 33.2/s | itki   33  -26 hava   -7
+  B hava 0.25              tamam 2/3 | Z0  926 m, X0  -216 m | 11.0 + 6.8 s | yakit 11.92 t | ters yatma  6.5 | kisiklik 0.25-0.65 | yonl. 15.0, donme 36.6/s | itki   33  -29 hava   -4
+  B hava 0.00              tamam 2/3 | Z0  996 m, X0  -238 m | 11.0 + 6.8 s | yakit 12.29 t | ters yatma  6.8 | kisiklik 0.25-0.53 | yonl. 15.0, donme 36.0/s | itki   32  -32 hava   -0
+  C jet yok                tamam 2/3 | Z0  803 m, X0  -276 m | 11.0 + 6.8 s | yakit 11.51 t | ters yatma 22.5 | kisiklik 0.25-0.41 | yonl.  7.3, donme 21.2/s | itki   57  -37 hava  -21
+  B jet yok                tamam 3/3 | Z0  823 m, X0  -183 m | 11.0 + 6.8 s | yakit 11.02 t | ters yatma  5.7 | kisiklik 0.25-0.45 | yonl. 15.0, donme 32.5/s | itki   34  -23 hava  -12
+  B yatay hiz -30          tamam 1/3 | Z0  811 m, X0    45 m | 11.0 + 6.8 s | yakit 11.10 t | ters yatma  0.1 | kisiklik 0.25-0.39 | yonl. 15.0, donme 26.2/s | itki   37   -1 hava   -5
+  B yatay hiz -20          tamam 1/3 | Z0  857 m, X0   -16 m | 11.0 + 6.8 s | yakit 11.02 t | ters yatma  1.5 | kisiklik 0.25-0.44 | yonl. 15.0, donme 31.4/s | itki   34   -7 hava   -7
+  B yatay hiz -10          tamam 3/3 | Z0  828 m, X0  -100 m | 11.0 + 6.8 s | yakit 11.03 t | ters yatma  3.6 | kisiklik 0.25-0.46 | yonl. 15.0, donme 32.0/s | itki   34  -15 hava   -9
+  B yatay hiz +10          tamam 3/3 | Z0  854 m, X0  -269 m | 11.0 + 6.8 s | yakit 10.95 t | ters yatma  7.5 | kisiklik 0.25-0.46 | yonl. 15.0, donme 32.7/s | itki   34  -29 hava  -15
+  B yatay hiz +20          tamam 3/3 | Z0  824 m, X0  -348 m | 11.0 + 6.8 s | yakit 10.98 t | ters yatma  9.5 | kisiklik 0.25-0.44 | yonl. 15.0, donme 33.1/s | itki   35  -36 hava  -18
+  C yatay hiz -30          tamam 1/3 | Z0  851 m, X0   -90 m | 11.0 + 6.8 s | yakit 11.41 t | ters yatma 12.8 | kisiklik 0.26-0.45 | yonl.  6.2, donme 17.9/s | itki   65  -21 hava  -14
+  C yatay hiz -20          tamam 3/3 | Z0  839 m, X0  -159 m | 11.0 + 6.8 s | yakit 11.45 t | ters yatma 15.0 | kisiklik 0.25-0.38 | yonl.  6.2, donme 18.1/s | itki   62  -25 hava  -17
+  C yatay hiz -10          tamam 3/3 | Z0  821 m, X0  -218 m | 11.0 + 6.8 s | yakit 11.46 t | ters yatma 18.5 | kisiklik 0.25-0.39 | yonl.  6.8, donme 19.6/s | itki   59  -31 hava  -19
+  C yatay hiz +10          tamam 2/3 | Z0  782 m, X0  -334 m | 11.0 + 6.8 s | yakit 11.60 t | ters yatma 26.8 | kisiklik 0.25-0.43 | yonl.  7.8, donme 22.9/s | itki   56  -43 hava  -23
+  C yatay hiz +20          tamam 3/3 | Z0  762 m, X0  -390 m | 11.0 + 6.8 s | yakit 11.71 t | ters yatma 31.2 | kisiklik 0.25-0.46 | yonl.  8.2, donme 24.7/s | itki   56  -50 hava  -26
+  F yatay hiz -30          tamam 2/3 | Z0  376 m, X0    42 m |  5.0 + 0.0 s | yakit  6.31 t | ters yatma  1.4 | kisiklik 0.25-1.00 | yonl. 15.0, donme 35.9/s | itki   39   -4 hava   -5
+  F yatay hiz -20          tamam 2/3 | Z0  391 m, X0     8 m |  5.1 + 0.0 s | yakit  6.36 t | ters yatma  6.6 | kisiklik 0.25-1.00 | yonl. 15.0, donme 37.3/s | itki   38  -11 hava   -7
+  F yatay hiz -10          tamam 3/3 | Z0  413 m, X0   -29 m |  5.4 + 0.0 s | yakit  6.46 t | ters yatma 11.8 | kisiklik 0.25-1.00 | yonl. 15.0, donme 37.9/s | itki   37  -19 hava   -8
+  F yatay hiz +10          tamam 3/3 | Z0  456 m, X0  -117 m |  6.0 + 0.0 s | yakit  6.80 t | ters yatma 23.6 | kisiklik 0.25-1.00 | yonl. 15.0, donme 38.9/s | itki   37  -35 hava  -12
+  F yatay hiz +20          tamam 3/3 | Z0  470 m, X0  -165 m |  6.3 + 0.0 s | yakit  7.02 t | ters yatma 29.5 | kisiklik 0.25-1.00 | yonl. 15.0, donme 39.6/s | itki   38  -43 hava  -14
+  C ruzgar -10             tamam 3/3 | Z0  794 m, X0  -266 m | 11.0 + 6.8 s | yakit 11.37 t | ters yatma 20.0 | kisiklik 0.25-0.40 | yonl.  7.1, donme 20.5/s | itki   58  -31 hava  -27
+  C ruzgar +10             tamam 1/3 | Z0  809 m, X0  -287 m | 11.0 + 6.8 s | yakit 11.66 t | ters yatma 24.6 | kisiklik 0.25-0.41 | yonl.  7.4, donme 21.8/s | itki   57  -41 hava  -16
+  C kutle 126              tamam 2/3 | Z0  768 m, X0  -285 m | 11.0 + 6.8 s | yakit 10.49 t | ters yatma 24.4 | kisiklik 0.25-0.40 | yonl.  7.3, donme 22.5/s | itki   60  -39 hava  -21
+  C kutle 150              tamam 2/3 | Z0  822 m, X0  -271 m | 11.0 + 6.8 s | yakit 12.25 t | ters yatma 21.4 | kisiklik 0.25-0.42 | yonl.  7.3, donme 20.5/s | itki   56  -35 hava  -21
+  C suzulme 88             tamam 3/3 | Z0  750 m, X0  -269 m | 11.0 + 6.8 s | yakit 11.30 t | ters yatma 22.6 | kisiklik 0.25-0.41 | yonl.  7.6, donme 21.5/s | itki   57  -36 hava  -21
+  C suzulme 100            tamam 2/3 | Z0  854 m, X0  -283 m | 11.0 + 6.8 s | yakit 11.72 t | ters yatma 22.4 | kisiklik 0.25-0.40 | yonl.  7.0, donme 21.0/s | itki   58  -38 hava  -20
+  C k. merkezi 21          tamam 2/3 | Z0  801 m, X0  -281 m | 11.0 + 6.8 s | yakit 11.58 t | ters yatma 22.5 | kisiklik 0.25-0.43 | yonl.  8.2, donme 21.3/s | itki   58  -37 hava  -21
+  C k. merkezi 27          tamam 1/3 | Z0  804 m, X0  -272 m | 11.0 + 6.8 s | yakit 11.46 t | ters yatma 22.5 | kisiklik 0.25-0.39 | yonl.  6.6, donme 21.2/s | itki   57  -36 hava  -20
+  C I/m 180                tamam 1/3 | Z0  799 m, X0  -275 m | 11.0 + 6.8 s | yakit 11.49 t | ters yatma 23.1 | kisiklik 0.25-0.39 | yonl.  6.2, donme 21.5/s | itki   57  -36 hava  -20
+  C I/m 260                tamam 2/3 | Z0  802 m, X0  -278 m | 11.0 + 6.8 s | yakit 11.54 t | ters yatma 22.3 | kisiklik 0.25-0.42 | yonl.  7.9, donme 21.2/s | itki   58  -37 hava  -21
+  C yonl. siniri 10        tamam 1/3 | Z0  803 m, X0  -276 m | 11.0 + 6.8 s | yakit 11.51 t | ters yatma 22.5 | kisiklik 0.25-0.41 | yonl.  7.3, donme 21.2/s | itki   57  -37 hava  -21
+  C yonl. hizi 10          tamam 1/3 | Z0  803 m, X0  -276 m | 11.0 + 6.8 s | yakit 11.51 t | ters yatma 22.5 | kisiklik 0.25-0.41 | yonl.  7.3, donme 21.2/s | itki   57  -37 hava  -21
+  C alt itki 0.30          tamam 3/3 | Z0  755 m, X0  -287 m | 11.0 + 6.8 s | yakit 11.75 t | ters yatma 25.3 | kisiklik 0.30-0.43 | yonl.  7.4, donme 23.3/s | itki   61  -40 hava  -21
+  C alt itki 0.35          YOK   0/3 | Z0  723 m, X0  -355 m | 11.0 + 6.8 s | yakit 12.36 t | ters yatma 45.9 | kisiklik 0.35-0.35 | yonl. 15.0, donme 31.9/s | itki  115  -44 hava  -37
+  C alt itki 0.40          YOK   0/3 | Z0  723 m, X0  -454 m | 11.0 + 6.8 s | yakit 14.14 t | ters yatma 70.0 | kisiklik 0.40-0.42 | yonl. 14.5, donme 33.1/s | itki   96 -107 hava  -26
+  C itki 280 tf            tamam 1/3 | Z0  768 m, X0  -286 m | 11.0 + 6.8 s | yakit 11.70 t | ters yatma 24.5 | kisiklik 0.25-0.39 | yonl.  7.3, donme 22.6/s | itki   60  -39 hava  -21
+  C c 3430                 tamam 2/3 | Z0  804 m, X0  -276 m | 11.0 + 6.8 s | yakit 10.80 t | ters yatma 22.5 | kisiklik 0.25-0.41 | yonl.  7.3, donme 21.2/s | itki   57  -37 hava  -21
+  C gecikme 0.1            tamam 1/3 | Z0  798 m, X0  -279 m | 11.0 + 6.8 s | yakit 11.55 t | ters yatma 22.4 | kisiklik 0.25-0.40 | yonl.  7.4, donme 21.1/s | itki   57  -37 hava  -21
+  C gecikme 0.4            tamam 2/3 | Z0  812 m, X0  -270 m | 11.0 + 6.8 s | yakit 11.44 t | ters yatma 22.4 | kisiklik 0.25-0.41 | yonl.  7.3, donme 21.3/s | itki   57  -36 hava  -21
+  C hava merkezi -2        YOK   0/3 | Z0  711 m, X0  -335 m | 11.0 + 6.8 s | yakit 12.34 t | ters yatma 34.2 | kisiklik 0.27-0.47 | yonl.  8.7, donme 27.2/s | itki   73  -50 hava  -23
+  C hava merkezi -1        tamam 1/3 | Z0  784 m, X0  -301 m | 11.0 + 6.8 s | yakit 11.80 t | ters yatma 24.9 | kisiklik 0.25-0.48 | yonl.  8.5, donme 23.0/s | itki   62  -40 hava  -22
+  C hava merkezi +1        tamam 1/3 | Z0  818 m, X0  -248 m | 11.0 + 6.8 s | yakit 11.22 t | ters yatma 20.3 | kisiklik 0.25-0.38 | yonl.  5.8, donme 20.3/s | itki   53  -33 hava  -20
+  C hava merkezi +2        tamam 2/3 | Z0  821 m, X0  -230 m | 11.0 + 6.8 s | yakit 11.05 t | ters yatma 18.8 | kisiklik 0.25-0.38 | yonl.  4.0, donme 20.2/s | itki   50  -31 hava  -19
+  C baslangic acisi 75     tamam 2/3 | Z0  794 m, X0  -242 m | 11.0 + 6.8 s | yakit 11.28 t | ters yatma 19.6 | kisiklik 0.25-0.37 | yonl.  6.5, donme 18.3/s | itki   53  -32 hava  -20
+  C baslangic acisi 90     tamam 3/3 | Z0  812 m, X0  -295 m | 11.0 + 6.8 s | yakit 11.66 t | ters yatma 23.9 | kisiklik 0.25-0.43 | yonl.  7.6, donme 22.7/s | itki   60  -39 hava  -21
+  B kutle 126              tamam 2/3 | Z0  818 m, X0  -200 m | 11.0 + 6.8 s | yakit  9.96 t | ters yatma  6.1 | kisiklik 0.25-0.38 | yonl. 15.0, donme 33.7/s | itki   36  -24 hava  -12
+  B kutle 150              tamam 3/3 | Z0  878 m, X0  -177 m | 11.0 + 6.8 s | yakit 11.68 t | ters yatma  5.1 | kisiklik 0.25-0.50 | yonl. 15.0, donme 31.1/s | itki   33  -21 hava  -12
+  B suzulme 88             tamam 3/3 | Z0  812 m, X0  -185 m | 11.0 + 6.8 s | yakit 10.77 t | ters yatma  5.4 | kisiklik 0.25-0.44 | yonl. 15.0, donme 32.1/s | itki   34  -22 hava  -13
+  B suzulme 100            tamam 3/3 | Z0  915 m, X0  -189 m | 11.0 + 6.8 s | yakit 11.14 t | ters yatma  5.3 | kisiklik 0.25-0.46 | yonl. 15.0, donme 32.3/s | itki   34  -23 hava  -12
+  B k. merkezi 21          tamam 3/3 | Z0  844 m, X0  -198 m | 11.0 + 6.8 s | yakit 11.05 t | ters yatma  5.9 | kisiklik 0.25-0.46 | yonl. 15.0, donme 30.5/s | itki   37  -24 hava  -13
+  B k. merkezi 27          tamam 3/3 | Z0  760 m, X0  -169 m | 11.0 + 6.8 s | yakit 11.07 t | ters yatma  5.1 | kisiklik 0.25-0.48 | yonl. 15.0, donme 35.3/s | itki   33  -22 hava  -11
+  B I/m 180                tamam 3/3 | Z0  843 m, X0  -171 m | 11.0 + 6.8 s | yakit 10.93 t | ters yatma  5.0 | kisiklik 0.25-0.44 | yonl. 15.0, donme 35.0/s | itki   31  -21 hava  -11
+  B I/m 260                tamam 3/3 | Z0  854 m, X0  -195 m | 11.0 + 6.8 s | yakit 11.02 t | ters yatma  5.7 | kisiklik 0.25-0.46 | yonl. 15.0, donme 31.1/s | itki   36  -23 hava  -13
+  B yonl. siniri 10        tamam 3/3 | Z0  878 m, X0  -234 m | 11.0 + 6.8 s | yakit 10.98 t | ters yatma  7.3 | kisiklik 0.25-0.53 | yonl. 10.0, donme 28.9/s | itki   42  -27 hava  -15
+  B yonl. hizi 10          tamam 3/3 | Z0  782 m, X0  -189 m | 11.0 + 6.8 s | yakit 11.05 t | ters yatma  6.0 | kisiklik 0.25-0.48 | yonl. 15.0, donme 29.3/s | itki   36  -23 hava  -13
+  B alt itki 0.30          tamam 3/3 | Z0  764 m, X0  -206 m | 11.0 + 6.8 s | yakit 11.25 t | ters yatma  6.3 | kisiklik 0.30-0.42 | yonl. 15.0, donme 35.5/s | itki   38  -26 hava  -12
+  B alt itki 0.35          tamam 1/3 | Z0  825 m, X0  -455 m | 11.0 + 6.8 s | yakit 12.36 t | ters yatma 21.6 | kisiklik 0.35-0.35 | yonl. 15.0, donme 41.0/s | itki   79  -57 hava  -22
+  B alt itki 0.40          tamam 1/3 | Z0  861 m, X0  -771 m | 11.0 + 6.8 s | yakit 14.20 t | ters yatma 47.7 | kisiklik 0.40-0.44 | yonl. 15.0, donme 43.8/s | itki  129  -87 hava  -42
+  B itki 280 tf            tamam 3/3 | Z0  766 m, X0  -196 m | 11.0 + 6.8 s | yakit 11.19 t | ters yatma  6.0 | kisiklik 0.25-0.40 | yonl. 15.0, donme 34.9/s | itki   37  -25 hava  -12
+  B c 3430                 tamam 3/3 | Z0  824 m, X0  -182 m | 11.0 + 6.8 s | yakit 10.34 t | ters yatma  5.7 | kisiklik 0.25-0.46 | yonl. 15.0, donme 32.5/s | itki   34  -22 hava  -12
+  B gecikme 0.1            tamam 3/3 | Z0  827 m, X0  -186 m | 11.0 + 6.8 s | yakit 11.04 t | ters yatma  5.6 | kisiklik 0.25-0.44 | yonl. 15.0, donme 32.4/s | itki   34  -23 hava  -12
+  B gecikme 0.4            tamam 3/3 | Z0  842 m, X0  -179 m | 11.0 + 6.8 s | yakit 10.91 t | ters yatma  5.4 | kisiklik 0.25-0.44 | yonl. 15.0, donme 31.5/s | itki   34  -22 hava  -12
+  B hava merkezi -2        tamam 1/3 | Z0  701 m, X0  -218 m | 11.0 + 6.8 s | yakit 11.49 t | ters yatma  6.8 | kisiklik 0.25-0.62 | yonl. 15.0, donme 33.3/s | itki   41  -28 hava  -13
+  B hava merkezi -1        tamam 1/3 | Z0  860 m, X0  -208 m | 11.0 + 6.8 s | yakit 11.08 t | ters yatma  6.0 | kisiklik 0.25-0.47 | yonl. 15.0, donme 31.5/s | itki   37  -24 hava  -13
+  B hava merkezi +1        tamam 1/3 | Z0  770 m, X0  -195 m | 11.0 + 6.8 s | yakit 11.30 t | ters yatma  6.0 | kisiklik 0.25-0.58 | yonl. 15.0, donme 35.2/s | itki   35  -24 hava  -11
+  B hava merkezi +2        tamam 1/3 | Z0  813 m, X0  -161 m | 11.0 + 6.8 s | yakit 10.96 t | ters yatma  4.7 | kisiklik 0.25-0.43 | yonl. 15.0, donme 34.2/s | itki   30  -20 hava  -10
+  B baslangic acisi 75     tamam 2/3 | Z0  801 m, X0  -153 m | 11.0 + 6.8 s | yakit 10.97 t | ters yatma  4.5 | kisiklik 0.25-0.43 | yonl. 15.0, donme 31.0/s | itki   31  -20 hava  -11
+  B baslangic acisi 90     tamam 3/3 | Z0  867 m, X0  -203 m | 11.0 + 6.8 s | yakit 11.02 t | ters yatma  5.9 | kisiklik 0.25-0.48 | yonl. 15.0, donme 33.4/s | itki   36  -24 hava  -12
+  F kutle 126              tamam 3/3 | Z0  419 m, X0   -74 m |  5.6 + 0.0 s | yakit  5.99 t | ters yatma 18.1 | kisiklik 0.25-1.00 | yonl. 15.0, donme 39.6/s | itki   38  -28 hava  -10
+  F kutle 150              tamam 3/3 | Z0  443 m, X0   -70 m |  5.9 + 0.0 s | yakit  7.09 t | ters yatma 17.4 | kisiklik 0.25-1.00 | yonl. 15.0, donme 37.8/s | itki   36  -26 hava  -10
+  F suzulme 88             tamam 3/3 | Z0  412 m, X0   -72 m |  5.8 + 0.0 s | yakit  6.39 t | ters yatma 17.5 | kisiklik 0.25-1.00 | yonl. 15.0, donme 37.7/s | itki   37  -26 hava  -11
+  F suzulme 100            tamam 3/3 | Z0  457 m, X0   -71 m |  5.7 + 0.0 s | yakit  6.85 t | ters yatma 17.5 | kisiklik 0.25-1.00 | yonl. 15.0, donme 38.9/s | itki   37  -27 hava  -10
+  F k. merkezi 21          tamam 3/3 | Z0  464 m, X0   -81 m |  6.1 + 0.0 s | yakit  6.79 t | ters yatma 17.7 | kisiklik 0.25-1.00 | yonl. 15.0, donme 36.1/s | itki   39  -28 hava  -11
+  F k. merkezi 27          tamam 3/3 | Z0  410 m, X0   -64 m |  5.4 + 0.0 s | yakit  6.47 t | ters yatma 17.4 | kisiklik 0.25-1.00 | yonl. 15.0, donme 40.6/s | itki   35  -25 hava   -9
+  F I/m 180                tamam 3/3 | Z0  389 m, X0   -58 m |  5.2 + 0.0 s | yakit  6.37 t | ters yatma 17.6 | kisiklik 0.25-1.00 | yonl. 15.0, donme 42.3/s | itki   33  -24 hava   -9
+  F I/m 260                tamam 3/3 | Z0  458 m, X0   -78 m |  6.0 + 0.0 s | yakit  6.74 t | ters yatma 17.5 | kisiklik 0.25-1.00 | yonl. 15.0, donme 36.6/s | itki   39  -28 hava  -11
+  F yonl. siniri 10        tamam 3/3 | Z0  501 m, X0  -105 m |  6.8 + 0.0 s | yakit  7.08 t | ters yatma 20.8 | kisiklik 0.25-1.00 | yonl. 10.0, donme 34.8/s | itki   45  -32 hava  -13
+  F yonl. hizi 10          tamam 3/3 | Z0  467 m, X0   -78 m |  6.2 + 0.0 s | yakit  6.74 t | ters yatma 16.9 | kisiklik 0.25-1.00 | yonl. 15.0, donme 33.9/s | itki   36  -26 hava  -11
+  F alt itki 0.30          tamam 3/3 | Z0  418 m, X0   -78 m |  5.6 + 0.0 s | yakit  6.77 t | ters yatma 20.0 | kisiklik 0.30-1.00 | yonl. 15.0, donme 40.8/s | itki   40  -30 hava  -10
+  F alt itki 0.35          tamam 2/3 | Z0  377 m, X0   -79 m |  5.4 + 0.0 s | yakit  6.93 t | ters yatma 21.6 | kisiklik 0.35-1.00 | yonl. 15.0, donme 45.0/s | itki   43  -33 hava  -10
+  F alt itki 0.40          tamam 1/3 | Z0  363 m, X0   -84 m |  5.3 + 0.0 s | yakit  7.07 t | ters yatma 24.0 | kisiklik 0.40-1.00 | yonl. 15.0, donme 47.2/s | itki   45  -36 hava  -10
+  F itki 280 tf            tamam 3/3 | Z0  418 m, X0   -74 m |  5.6 + 0.0 s | yakit  6.67 t | ters yatma 18.1 | kisiklik 0.25-1.00 | yonl. 15.0, donme 39.7/s | itki   38  -28 hava  -10
+  F c 3430                 tamam 3/3 | Z0  437 m, X0   -71 m |  5.7 + 0.0 s | yakit  6.20 t | ters yatma 17.6 | kisiklik 0.25-1.00 | yonl. 15.0, donme 38.3/s | itki   37  -27 hava  -10
+  F gecikme 0.1            tamam 3/3 | Z0  427 m, X0   -71 m |  5.6 + 0.0 s | yakit  6.60 t | ters yatma 17.3 | kisiklik 0.25-1.00 | yonl. 15.0, donme 38.4/s | itki   37  -27 hava  -10
+  F gecikme 0.4            tamam 3/3 | Z0  454 m, X0   -71 m |  5.9 + 0.0 s | yakit  6.62 t | ters yatma 17.8 | kisiklik 0.25-1.00 | yonl. 15.0, donme 38.3/s | itki   37  -26 hava  -10
+  F hava merkezi -2        tamam 1/3 | Z0  454 m, X0   -94 m |  6.0 + 0.0 s | yakit  6.96 t | ters yatma 20.6 | kisiklik 0.25-1.00 | yonl. 15.0, donme 35.9/s | itki   43  -31 hava  -12
+  F hava merkezi -1        tamam 1/3 | Z0  453 m, X0   -82 m |  5.9 + 0.0 s | yakit  6.77 t | ters yatma 18.9 | kisiklik 0.25-1.00 | yonl. 15.0, donme 37.2/s | itki   40  -28 hava  -11
+  F hava merkezi +1        tamam 3/3 | Z0  414 m, X0   -63 m |  5.5 + 0.0 s | yakit  6.48 t | ters yatma 16.4 | kisiklik 0.25-1.00 | yonl. 15.0, donme 39.7/s | itki   34  -25 hava   -9
+  F hava merkezi +2        tamam 1/3 | Z0  393 m, X0   -56 m |  5.2 + 0.0 s | yakit  6.36 t | ters yatma 15.3 | kisiklik 0.25-1.00 | yonl. 15.0, donme 41.2/s | itki   32  -24 hava   -8
+  F baslangic acisi 75     tamam 2/3 | Z0  404 m, X0   -56 m |  5.4 + 0.0 s | yakit  6.38 t | ters yatma 15.2 | kisiklik 0.25-1.00 | yonl. 15.0, donme 36.1/s | itki   33  -23 hava  -10
+  F baslangic acisi 90     tamam 3/3 | Z0  454 m, X0   -80 m |  5.9 + 0.0 s | yakit  6.74 t | ters yatma 18.8 | kisiklik 0.25-1.00 | yonl. 15.0, donme 39.4/s | itki   38  -28 hava  -10
+  G kutle 126              tamam 3/3 | Z0  109 m, X0     0 m |  2.1 + 0.0 s | yakit  4.26 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava   -0
+  G kutle 150              tamam 3/3 | Z0  131 m, X0     0 m |  2.5 + 0.0 s | yakit  5.26 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava   -0
+  G suzulme 88             tamam 3/3 | Z0  108 m, X0     0 m |  2.2 + 0.0 s | yakit  4.54 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava   -0
+  G suzulme 100            tamam 3/3 | Z0  135 m, X0    -0 m |  2.4 + 0.0 s | yakit  5.12 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava    0
+  G alt itki 0.30          tamam 3/3 | Z0  122 m, X0    -0 m |  2.3 + 0.0 s | yakit  4.83 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava    0
+  G alt itki 0.35          tamam 3/3 | Z0  122 m, X0     0 m |  2.3 + 0.0 s | yakit  4.83 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava   -0
+  G alt itki 0.40          tamam 3/3 | Z0  122 m, X0    -0 m |  2.3 + 0.0 s | yakit  4.83 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava    0
+  G itki 280 tf            tamam 3/3 | Z0  109 m, X0    -0 m |  2.0 + 0.0 s | yakit  4.73 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava    0
+  G c 3430                 tamam 3/3 | Z0  122 m, X0    -0 m |  2.3 + 0.0 s | yakit  4.53 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava    0
+  G gecikme 0.1            tamam 3/3 | Z0  111 m, X0    -0 m |  2.2 + 0.0 s | yakit  4.80 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava    0
+  G gecikme 0.4            tamam 3/3 | Z0  141 m, X0     0 m |  2.5 + 0.0 s | yakit  4.91 t | ters yatma  0.0 | kisiklik 1.00-1.00 | yonl.  0.0, donme  0.0/s | itki    0   -0 hava   -0
+  C dugum 18+9             tamam 1/1 | Z0  800 m, X0  -278 m | 11.0 + 6.8 s | yakit 11.53 t | ters yatma 22.7 | kisiklik 0.25-0.41 | yonl.  7.2, donme 21.3/s | itki   58  -37 hava  -21
+  C dugum 24+12            tamam 1/1 | Z0  800 m, X0  -278 m | 11.0 + 6.8 s | yakit 11.53 t | ters yatma 22.7 | kisiklik 0.25-0.41 | yonl.  7.2, donme 21.3/s | itki   58  -37 hava  -21
+  B dugum 18+9             tamam 1/1 | Z0  824 m, X0  -182 m | 11.0 + 6.8 s | yakit 11.00 t | ters yatma  5.4 | kisiklik 0.25-0.47 | yonl. 15.0, donme 32.5/s | itki   34  -22 hava  -12
+  B dugum 24+12            tamam 1/1 | Z0  821 m, X0  -180 m | 11.0 + 6.8 s | yakit 11.02 t | ters yatma  5.3 | kisiklik 0.25-0.47 | yonl. 15.0, donme 32.9/s | itki   34  -23 hava  -12
+  F dugum 18+9             tamam 1/1 | Z0  433 m, X0   -70 m |  5.7 + 0.0 s | yakit  6.60 t | ters yatma 17.5 | kisiklik 0.25-1.00 | yonl. 15.0, donme 38.9/s | itki   37  -27 hava  -10
+  F dugum 24+12            tamam 1/1 | Z0  432 m, X0   -70 m |  5.7 + 0.0 s | yakit  6.59 t | ters yatma 17.3 | kisiklik 0.25-1.00 | yonl. 15.0, donme 38.9/s | itki   37  -26 hava  -10
+  C sure 10.0+7.0          tamam 2/3 | Z0  755 m, X0  -240 m | 10.0 + 7.0 s | yakit 11.20 t | ters yatma 21.8 | kisiklik 0.25-0.41 | yonl.  8.3, donme 22.8/s | itki   54  -35 hava  -19
+  C sure 10.7+6.8          tamam 2/3 | Z0  789 m, X0  -265 m | 10.7 + 6.8 s | yakit 11.39 t | ters yatma 22.3 | kisiklik 0.25-0.41 | yonl.  7.6, donme 21.7/s | itki   56  -36 hava  -20
+  C sure 11.3+6.8          tamam 1/3 | Z0  817 m, X0  -288 m | 11.3 + 6.8 s | yakit 11.63 t | ters yatma 22.7 | kisiklik 0.25-0.40 | yonl.  7.0, donme 20.8/s | itki   59  -37 hava  -21
+  C sure 11.0+6.5          tamam 3/3 | Z0  803 m, X0  -276 m | 11.0 + 6.5 s | yakit 11.39 t | ters yatma 22.5 | kisiklik 0.25-0.41 | yonl.  7.3, donme 21.2/s | itki   57  -37 hava  -21
+  C sure 11.0+7.1          tamam 2/3 | Z0  803 m, X0  -276 m | 11.0 + 7.1 s | yakit 11.63 t | ters yatma 22.5 | kisiklik 0.25-0.41 | yonl.  7.3, donme 21.2/s | itki   57  -37 hava  -21
+  B sure 10.0+7.0          tamam 2/3 | Z0  747 m, X0  -174 m | 10.0 + 7.0 s | yakit 10.80 t | ters yatma  5.7 | kisiklik 0.25-0.46 | yonl. 15.0, donme 32.7/s | itki   34  -23 hava  -12
+  B sure 10.7+6.8          tamam 2/3 | Z0  840 m, X0  -182 m | 10.7 + 6.8 s | yakit 10.86 t | ters yatma  5.5 | kisiklik 0.25-0.44 | yonl. 15.0, donme 32.3/s | itki   34  -22 hava  -12
+  B sure 11.3+6.8          tamam 1/3 | Z0  871 m, X0  -189 m | 11.3 + 6.8 s | yakit 11.08 t | ters yatma  5.5 | kisiklik 0.25-0.45 | yonl. 15.0, donme 32.3/s | itki   34  -22 hava  -12
+  B sure 11.0+6.5          tamam 3/3 | Z0  823 m, X0  -180 m | 11.0 + 6.5 s | yakit 10.90 t | ters yatma  5.8 | kisiklik 0.25-0.48 | yonl. 15.0, donme 32.6/s | itki   34  -23 hava  -12
+  B sure 11.0+7.1          tamam 3/3 | Z0  864 m, X0  -189 m | 11.0 + 7.1 s | yakit 11.07 t | ters yatma  5.4 | kisiklik 0.25-0.43 | yonl. 15.0, donme 32.2/s | itki   34  -22 hava  -12
+  C egim 1                 tamam 2/3 | Z0  781 m, X0  -227 m | 11.0 + 6.8 s | yakit 11.62 t | ters yatma 25.1 | kisiklik 0.25-0.44 | yonl.  8.9, donme 24.9/s | itki   54  -36 hava  -17
+  C egim 4                 tamam 2/3 | Z0  792 m, X0  -249 m | 11.0 + 6.8 s | yakit 11.54 t | ters yatma 23.3 | kisiklik 0.25-0.42 | yonl.  8.2, donme 23.1/s | itki   54  -36 hava  -19
+  C egim 11                tamam 2/3 | Z0  793 m, X0  -313 m | 11.0 + 6.8 s | yakit 11.66 t | ters yatma 24.5 | kisiklik 0.25-0.42 | yonl.  6.3, donme 20.4/s | itki   63  -40 hava  -23
+  C X -11, vx 6            tamam 2/3 | Z0  806 m, X0  -275 m | 11.0 + 6.8 s | yakit 11.45 t | ters yatma 20.8 | kisiklik 0.25-0.40 | yonl.  7.6, donme 21.4/s | itki   56  -36 hava  -20
+  C X -4, vx 2             tamam 2/3 | Z0  792 m, X0  -282 m | 11.0 + 6.8 s | yakit 11.64 t | ters yatma 24.9 | kisiklik 0.25-0.42 | yonl.  6.9, donme 21.4/s | itki   60  -38 hava  -21
+  C Z 71.5, vz 18.6        tamam 2/3 | Z0  794 m, X0  -278 m | 11.0 + 6.8 s | yakit 11.52 t | ters yatma 22.3 | kisiklik 0.25-0.41 | yonl.  7.3, donme 21.1/s | itki   58  -37 hava  -21
+  C Z 86.7, vz 23.6        tamam 2/3 | Z0  819 m, X0  -274 m | 11.0 + 6.8 s | yakit 11.50 t | ters yatma 22.8 | kisiklik 0.25-0.41 | yonl.  7.4, donme 21.4/s | itki   57  -36 hava  -21
+(18) esitligi:
+  B hava 0.00            hiz degisimi 0.011 m/s; (18) 0.057, egzoz payi -0.050, hava payi 0.00; en buyuk donme/sinir orani 0.53
+  B ters yatma en az     hiz degisimi -0.000 m/s; (18) 10.631, egzoz payi -0.040, hava payi -10.59; en buyuk donme/sinir orani 0.48
+  C olcumle uyumlu       hiz degisimi 0.001 m/s; (18) 19.085, egzoz payi -0.042, hava payi -19.04; en buyuk donme/sinir orani 0.31
+yakinsama (C):
+  ayni kumanda, dugum araliginda  3 adim: X -0.2298, Z 1.3273, vz -1.6567, aci -0.02265 derece
+  ayni kumanda, dugum araliginda  6 adim: X 0.0000, Z 1.4000, vz -1.6500, aci 0.00000 derece
+  ayni kumanda, dugum araliginda 10 adim: X 0.0049, Z 1.4029, vz -1.6498, aci 0.00046 derece
+  ayni kumanda, dugum araliginda 20 adim: X 0.0054, Z 1.4033, vz -1.6498, aci 0.00050 derece
+  ayni kumanda, dugum araliginda 40 adim: X 0.0054, Z 1.4033, vz -1.6498, aci 0.00050 derece
+  bagimsiz cozucu (DOP853): X 0.0054, Z 1.4033, vz -1.6498, aci 0.00050 derece

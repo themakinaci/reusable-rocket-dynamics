@@ -1,0 +1,130 @@
+(14): x_s 0.05 m, v 0.5 m/s: N_max/mg 2.2287, formul 2.2287
+(14): x_s 0.10 m, v 1.0 m/s: N_max/mg 2.4210, formul 2.4210
+(14): x_s 0.70 m, v 0.8 m/s: N_max/mg 2.0456, formul 2.0456
+(16): t_r/T_n 0.25: N_max/mg 1.9003, formul 1.9003
+(16): t_r/T_n 0.50: N_max/mg 1.6366, formul 1.6366
+(16): t_r/T_n 1.50: N_max/mg 1.2122, formul 1.2122
+sonda durgun denge: cokme x k1/g ve N/mg: kv 1.000000 1.000000, zener 1.000000 1.000000
+zener, bagimsiz cozucuye (1 s) fark: 4.7e-13 m; adim 0.0501 s, alt 2 ile: 5.7e-07 m
+iki pim, simetrik: tek yayli modelden cokme farki 1.3e-04 m, pim farki 0.0e+00 N
+iki pim, kutle merkezi 0.2 m kacik: durgun aci 0.261 derece, pim paylari 0.515 0.485, toplam 1.00000 mg
+iki motorlu evre, sok araligi (m) ve kuvvet/agirlik: 19.57 s 4.08 1.32, 19.70 s 4.14 1.32, 19.83 s 4.17 1.33, 19.97 s 4.21 1.34, 20.10 s 4.23 1.37, 20.23 s 4.23 1.41, 20.37 s 4.25 1.43, 20.50 s 4.24 1.38, 20.63 s 4.01 1.28, 20.77 s 3.90 1.24, 20.90 s 3.86 1.24
+  us 1.26, baginti katsayisi 0.932 (11 okuma); tek motor: 21.18 s 4.60, 21.27 s 4.63, 21.35 s 4.60, 21.42 s 4.76, 21.69 s 5.04, 21.75 s 5.22, 21.85 s 5.48, 21.95 s 5.06, 21.99 s 5.00, 22.15 s 4.88
+olculen hiz (m/s) ve toplam yukari kuvvet/agirlik 1 - y''/g: 20.6 s 2.68 1.30, 20.8 s 2.17 1.24, 21.0 s 1.72 1.17, 21.2 s 1.63 0.89, 21.4 s 1.95 0.90, 21.6 s 1.98 1.05, 21.8 s 1.65 1.40, 22.0 s 0.76 1.41, 22.2 s 0.17 1.09, 22.4 s 0.48 0.75, 22.6 s 0.81 0.97, 22.8 s 0.67 1.15, 23.0 s 0.28 1.18, 23.2 s 0.12 0.95, 23.4 s 0.30 0.88, 23.6 s 0.40 1.08, 23.8 s 0.18 1.09
+son motor sondukten sonra (yalniz kollar) en buyuk 1.21, 22.97 s
+kol ucu yuk olcer: 22.6 s sonrasi baginti 0.94-1.00, artik 1.3-4.3 mm, agirlik basina egilme 0.11-0.28 m (18 secenek)
+  N/agirlik, ortanca [en kucuk, en buyuk]: 20.6 s 0.07 [-0.89, 0.35], 20.7 s 0.06 [-0.66, 0.23], 20.8 s 0.12 [-0.39, 0.26], 20.9 s 0.23 [-0.27, 0.37], 21.0 s 0.35 [-0.27, 0.49], 21.1 s 0.45 [-0.13, 0.57], 21.2 s 0.46 [-0.00, 0.57], 21.3 s 0.41 [0.03, 0.53], 21.4 s 0.32 [0.07, 0.44], 21.5 s 0.24 [0.12, 0.39], 21.6 s 0.19 [0.07, 0.33], 21.7 s 0.13 [0.02, 0.32], 21.8 s 0.26 [0.12, 0.45], 21.9 s 0.56 [0.31, 0.65], 22.0 s 0.65 [0.46, 0.73], 22.1 s 0.57 [0.47, 0.66], 22.2 s 0.47 [0.40, 0.62], 22.3 s 0.46 [0.40, 0.62], 22.4 s 0.58 [0.53, 0.69], 22.5 s 0.77 [0.69, 0.81], 22.6 s 0.94 [0.92, 0.97], 22.7 s 1.08 [1.07, 1.09], 22.8 s 1.18 [1.15, 1.20], 22.9 s 1.21 [1.19, 1.23], 23.0 s 1.17 [1.15, 1.18]
+  yuksuz donemde (20.6-21.3 s, gercekte 0): ortalama 0.18, karekok ortalama 0.35
+  gecikme -0.04 s: artik 6.1 mm, 22.0 s'de N/agirlik 0.57
+  gecikme 0.00 s: artik 3.7 mm, 22.0 s'de N/agirlik 0.66
+  gecikme 0.04 s: artik 3.7 mm, 22.0 s'de N/agirlik 0.63
+  gecikme 0.08 s: artik 5.9 mm, 22.0 s'de N/agirlik 0.49
+  gecikme 0.12 s: artik 8.1 mm, 22.0 s'de N/agirlik 0.23
+  ornek disi: (22.6, 23.4) s'de ayar, (23.4, 24.2) s'de tahmin: hata karekok ortalamasi 0.04, baginti 0.90, agirlik basina egilme 0.14 m
+  ornek disi: (23.4, 24.2) s'de ayar, (22.6, 23.4) s'de tahmin: hata karekok ortalamasi 0.14, baginti 0.94, agirlik basina egilme 0.10 m
+  terimlerin 22.0 ve 22.9 s arasindaki degisimi (m): uc 0.044, yuk terimi 0.090, yatay terim -0.025; 21.2 ile 22.9 s: uc -0.032, yatay terim -0.137
+  kollarin payi, kol ucundan, 21.8-22.2 s: ortanca 0.38 [0.27, 0.47]; sok araligindan 1 - itki/toplam (n 1.26-2.1): 0.23-0.36
+  kollarin payi, kol ucundan, 21.9-22.2 s: ortanca 0.43 [0.32, 0.50]; sok araligindan 1 - itki/toplam (n 1.26-2.1): 0.25-0.36
+  bu en buyuk degerin araligi (pencere 0.28-0.45 s, uzaklik varsayimi, konum hatasi): 1.23 [1.17, 1.33]
+  pencereye gore: 0.22 s 1.31 / 1.29, 0.28 s 1.22 / 1.23, 0.35 s 1.21 / 1.22, 0.45 s 1.19 / 1.20
+kol ucunun dusey yeri (m, asagi +): 21.0-21.3 s 0.074, 21.7-21.85 -0.057, 22.3-22.45 -0.042, 22.75-22.95 0.041, 23.4-23.6 -0.065; kol kokunde ayni anlar: -0.013 -0.013 -0.014 0.003 -0.010
+geminin inisi (m), uzaklik sabit: 21.8-22.2 s 0.32, 22.2-22.9 0.41, 22.2-23.6 0.59, 22.2-24.4 0.74
+geminin inisi (m), uzaklik yavasca degisiyor: 21.8-22.2 s 0.37, 22.2-22.9 0.44, 22.2-23.6 0.66, 22.2-24.4 0.85
+kv: en iyi log olabilirlik -10.7 / -10.8; iki ayri orneklemde k1 13.8 / 13.8
+  k1 (1/s2)                  13.81 [10.71, 16.61]
+  k2 (1/s2)                  59.30 [3.15, 964.47]
+  c (1/s)                    8.65 [6.08, 12.06]
+  durgun cokme g/k1 (m)      0.71 [0.59, 0.92]
+  temas ani (video s)        21.97 [21.86, 22.04]
+  temas hizi (m/s)           1.15 [0.84, 1.77]
+  itki/agirlik 21.30 s       0.93 [0.84, 0.99]
+  itki/agirlik 21.85 s       1.32 [1.14, 1.42]
+  N/agirlik 22.0 s           0.71 [0.00, 1.09]
+  N/agirlik 22.2 s           0.25 [0.11, 0.43]
+  N/agirlik en buyuk         1.11 [1.07, 1.45]
+  en buyuk yuk ani (s)       22.84 [21.87, 22.94]
+  kollarda alinan yol (m)    0.64 [0.55, 0.79]
+  kollarin payi 21.8-22.2 s  0.21 [0.13, 0.36]
+  kollarin payi 21.9-22.2 s  0.27 [0.18, 0.40]
+  temas, motor sonmeye baslamadan once 1.00 [1.00, 1.00]
+  uzunluk olcegi             0.94 [0.86, 1.04]
+  n                          2.11 [1.30, 2.39]
+  temas motor sonmeye baslamadan once: 0.976
+  olcum - model: ortanca artigin karekok ortalamasi 1.8 cm
+zener: en iyi log olabilirlik -7.6 / -7.8; iki ayri orneklemde k1 10.8 / 10.7
+  k1 (1/s2)                  10.69 [3.54, 15.02]
+  k2 (1/s2)                  59.30 [34.29, 698.75]
+  c (1/s)                    9.78 [6.57, 19.15]
+  durgun cokme g/k1 (m)      0.92 [0.65, 2.77]
+  temas ani (video s)        21.92 [21.85, 22.00]
+  temas hizi (m/s)           1.20 [0.91, 1.64]
+  itki/agirlik 21.30 s       0.94 [0.86, 1.00]
+  itki/agirlik 21.85 s       1.35 [1.21, 1.44]
+  N/agirlik 22.0 s           0.51 [0.03, 0.85]
+  N/agirlik 22.2 s           0.46 [0.15, 0.67]
+  N/agirlik en buyuk         1.26 [1.08, 1.35]
+  en buyuk yuk ani (s)       22.81 [22.68, 22.91]
+  kollarda alinan yol (m)    0.72 [0.59, 0.87]
+  kollarin payi 21.8-22.2 s  0.24 [0.15, 0.36]
+  kollarin payi 21.9-22.2 s  0.31 [0.20, 0.45]
+  temas, motor sonmeye baslamadan once 1.00 [1.00, 1.00]
+  uzunluk olcegi             0.97 [0.88, 1.07]
+  n                          2.17 [1.44, 2.39]
+  temas motor sonmeye baslamadan once: 0.982
+  olcum - model: ortanca artigin karekok ortalamasi 1.0 cm
+dayaniklilik:
+  kol ucu kullanilmadan              kv     k1 13.53 [10.23, 16.71] | cokme 0.72 [0.59, 0.96] | itki 21.85 1.33 [1.16, 1.44] | N_max 1.11 [1.06, 1.55] | temas 21.96 [21.87, 22.09] | N 22.0 0.65 [0.00, 1.08] | pay 21.9-22.2 0.28 [0.13, 0.41] | 21.8-22.2 0.21 [0.09, 0.35] | temas once 0.94 | en iyi logL -9.5
+  kol ucu kullanilmadan              zener  k1 8.80 [2.26, 14.63] | cokme 1.11 [0.67, 4.35] | itki 21.85 1.37 [1.20, 1.46] | N_max 1.27 [1.08, 1.35] | temas 21.93 [21.84, 22.05] | N 22.0 0.43 [0.00, 0.88] | pay 21.9-22.2 0.31 [0.11, 0.46] | 21.8-22.2 0.23 [0.08, 0.38] | temas once 0.97 | en iyi logL -5.7
+  hata 3 cm                          zener  k1 12.06 [5.22, 16.00] | cokme 0.81 [0.61, 1.88] | itki 21.85 1.33 [1.10, 1.44] | N_max 1.15 [1.07, 1.36] | temas 21.94 [21.82, 22.03] | N 22.0 0.60 [0.00, 0.99] | pay 21.9-22.2 0.30 [0.19, 0.45] | 21.8-22.2 0.23 [0.14, 0.40] | temas once 0.98 | en iyi logL -5.4
+  pencere 23.0 s'ye                  zener  k1 13.82 [2.53, 21.66] | cokme 0.71 [0.45, 3.87] | itki 21.85 1.33 [1.11, 1.43] | N_max 1.17 [1.03, 1.39] | temas 21.92 [21.75, 22.01] | N 22.0 0.56 [0.00, 0.97] | pay 21.9-22.2 0.30 [0.19, 0.44] | 21.8-22.2 0.23 [0.15, 0.40] | temas once 0.99 | en iyi logL -3.6
+  pencere 21.6 s'den                 zener  k1 10.71 [4.61, 14.84] | cokme 0.92 [0.66, 2.13] | itki 21.85 1.33 [0.92, 1.52] | N_max 1.25 [1.08, 1.35] | temas 21.92 [21.79, 22.01] | N 22.0 0.55 [0.00, 0.89] | pay 21.9-22.2 0.33 [0.18, 0.52] | 21.8-22.2 0.25 [0.13, 0.48] | temas once 0.97 | en iyi logL -7.6
+  yavas derinlik kaymasi             zener  k1 7.71 [2.05, 12.84] | cokme 1.27 [0.76, 4.79] | itki 21.85 1.40 [1.28, 1.49] | N_max 1.26 [1.08, 1.33] | temas 21.93 [21.87, 22.05] | N 22.0 0.42 [0.00, 0.83] | pay 21.9-22.2 0.31 [0.11, 0.43] | 21.8-22.2 0.23 [0.08, 0.33] | temas once 0.94 | en iyi logL -9.3
+  itki olcegi serbest                zener  k1 10.72 [3.52, 14.97] | cokme 0.91 [0.66, 2.78] | itki 21.85 1.34 [1.20, 1.44] | N_max 1.25 [1.08, 1.35] | temas 21.93 [21.85, 22.00] | N 22.0 0.52 [0.00, 0.88] | pay 21.9-22.2 0.31 [0.19, 0.43] | 21.8-22.2 0.24 [0.15, 0.35] | temas once 0.97 | en iyi logL -7.9
+  itki olcegi serbest                kv     k1 13.85 [8.39, 16.55] | cokme 0.71 [0.59, 1.17] | itki 21.85 1.31 [0.78, 1.42] | N_max 1.10 [1.07, 1.42] | temas 21.97 [21.57, 22.04] | N 22.0 0.72 [0.00, 1.10] | pay 21.9-22.2 0.26 [0.17, 0.56] | 21.8-22.2 0.20 [0.13, 0.54] | temas once 0.96 | en iyi logL -10.6
+  sekil duz                          zener  k1 12.10 [5.09, 16.85] | cokme 0.81 [0.58, 1.93] | itki 21.85 1.34 [1.22, 1.42] | N_max 1.24 [1.08, 1.39] | temas 21.98 [21.90, 22.35] | N 22.0 0.24 [0.00, 0.82] | pay 21.9-22.2 0.21 [0.00, 0.35] | 21.8-22.2 0.16 [0.00, 0.27] | temas once 0.48 | en iyi logL -9.9
+  sekil duz, kol ucu yok             zener  k1 12.10 [4.37, 17.96] | cokme 0.81 [0.55, 2.25] | itki 21.85 1.37 [1.24, 1.44] | N_max 1.28 [1.08, 1.42] | temas 22.07 [21.91, 22.48] | N 22.0 0.00 [0.00, 0.77] | pay 21.9-22.2 0.06 [0.00, 0.33] | 21.8-22.2 0.05 [0.00, 0.26] | temas once 0.25 | en iyi logL -6.0
+  sekil duz, kol ucu yok             kv     k1 15.74 [7.45, 20.43] | cokme 0.62 [0.48, 1.32] | itki 21.85 1.36 [1.24, 1.42] | N_max 1.10 [1.05, 3.02] | temas 22.37 [21.94, 22.56] | N 22.0 0.00 [0.00, 0.84] | pay 21.9-22.2 0.00 [0.00, 0.28] | 21.8-22.2 0.00 [0.00, 0.22] | temas once 0.19 | en iyi logL -8.3
+  sekil sabit, kol ucu yok           zener  k1 11.61 [5.59, 14.91] | cokme 0.84 [0.66, 1.75] | itki 21.85 1.10 [0.89, 1.19] | N_max 1.18 [1.08, 1.37] | temas 21.91 [21.76, 22.00] | N 22.0 0.74 [0.03, 1.10] | pay 21.9-22.2 0.38 [0.21, 0.53] | 21.8-22.2 0.31 [0.17, 0.49] | temas once 0.96 | en iyi logL -10.7
+  sekil sabit, kol ucu yok           kv     k1 12.76 [10.19, 15.85] | cokme 0.77 [0.62, 0.96] | itki 21.85 1.06 [0.92, 1.16] | N_max 1.29 [1.09, 1.81] | temas 21.91 [21.81, 22.00] | N 22.0 0.64 [0.45, 1.04] | pay 21.9-22.2 0.36 [0.23, 0.44] | 21.8-22.2 0.30 [0.18, 0.45] | temas once 0.98 | en iyi logL -12.1
+  sekil serbest                      zener  k1 8.61 [2.24, 14.50] | cokme 1.14 [0.68, 4.37] | itki 21.85 1.34 [1.22, 1.44] | N_max 1.27 [1.09, 1.35] | temas 21.91 [21.83, 22.00] | N 22.0 0.53 [0.06, 0.81] | pay 21.9-22.2 0.34 [0.17, 0.48] | 21.8-22.2 0.26 [0.13, 0.39] | temas once 0.97 | en iyi logL -6.4
+  sekil serbest, kol ucu yok         zener  k1 7.41 [1.98, 15.19] | cokme 1.32 [0.65, 4.96] | itki 21.85 1.35 [1.17, 1.44] | N_max 1.26 [1.08, 1.36] | temas 21.91 [21.81, 22.19] | N 22.0 0.48 [0.00, 0.84] | pay 21.9-22.2 0.33 [0.00, 0.53] | 21.8-22.2 0.25 [0.00, 0.44] | temas once 0.92 | en iyi logL -3.9
+  sekil serbest, kol ucu yok         kv     k1 13.68 [10.00, 18.84] | cokme 0.72 [0.52, 0.98] | itki 21.85 1.33 [1.14, 1.43] | N_max 1.11 [1.06, 1.98] | temas 21.97 [21.85, 22.52] | N 22.0 0.58 [0.00, 1.01] | pay 21.9-22.2 0.27 [0.00, 0.42] | 21.8-22.2 0.21 [0.00, 0.38] | temas once 0.78 | en iyi logL -8.3
+  sekil sinirli                      zener  k1 11.93 [5.14, 15.24] | cokme 0.82 [0.64, 1.91] | itki 21.85 1.22 [1.05, 1.26] | N_max 1.17 [1.08, 1.33] | temas 21.89 [21.64, 21.97] | N 22.0 0.73 [0.48, 1.01] | pay 21.9-22.2 0.39 [0.28, 0.53] | 21.8-22.2 0.31 [0.22, 0.46] | temas once 0.99 | en iyi logL -12.7
+  sekil sinirli                      kv     k1 13.09 [10.06, 15.71] | cokme 0.75 [0.62, 0.98] | itki 21.85 1.20 [1.05, 1.25] | N_max 1.20 [1.09, 1.62] | temas 21.90 [21.82, 21.98] | N 22.0 0.59 [0.47, 1.09] | pay 21.9-22.2 0.35 [0.27, 0.43] | 21.8-22.2 0.30 [0.21, 0.42] | temas once 1.00 | en iyi logL -13.7
+  sekil sinirli, kol ucu yok         zener  k1 10.96 [3.59, 14.66] | cokme 0.89 [0.67, 2.73] | itki 21.85 1.22 [1.13, 1.26] | N_max 1.22 [1.08, 1.34] | temas 21.89 [21.82, 21.96] | N 22.0 0.76 [0.49, 1.05] | pay 21.9-22.2 0.41 [0.30, 0.51] | 21.8-22.2 0.33 [0.23, 0.43] | temas once 0.99 | en iyi logL -10.0
+ileri hesap, N_max/mg:
+  motor temasta birden kapanir                     v 0.0 m/s: kv 1.11 [1.07, 1.17], zener 1.38 [1.09, 1.68] | en buyuk cokme (m) kv 0.70, zener 0.87
+  motor temasta birden kapanir                     v 0.5 m/s: kv 1.12 [1.07, 1.18], zener 1.42 [1.10, 1.72] | en buyuk cokme (m) kv 0.70, zener 0.87
+  motor temasta birden kapanir                     v 1.0 m/s: kv 1.14 [1.10, 1.21], zener 1.54 [1.15, 1.84] | en buyuk cokme (m) kv 0.70, zener 0.87
+  motor temasta birden kapanir                     v 1.7 m/s: kv 1.49 [1.26, 2.01], zener 1.83 [1.41, 2.05] | en buyuk cokme (m) kv 0.70, zener 0.87
+  motor temasta birden kapanir                     v 2.5 m/s: kv 2.19 [1.58, 2.95], zener 2.24 [1.88, 2.47] | en buyuk cokme (m) kv 0.70, zener 0.87
+  motor temasta birden kapanir                     v 3.5 m/s: kv 3.07 [2.20, 4.13], zener 2.77 [2.38, 3.22] | en buyuk cokme (m) kv 0.71, zener 0.87
+  motor agirligi tasir, 0.5 s sonra 0.3 s'de soner v 0.0 m/s: kv 1.11 [1.06, 1.16], zener 1.31 [1.08, 1.58] | en buyuk cokme (m) kv 0.70, zener 0.86
+  motor agirligi tasir, 0.5 s sonra 0.3 s'de soner v 0.5 m/s: kv 1.10 [1.06, 1.16], zener 1.35 [1.08, 1.71] | en buyuk cokme (m) kv 0.70, zener 0.86
+  motor agirligi tasir, 0.5 s sonra 0.3 s'de soner v 1.0 m/s: kv 1.10 [1.07, 1.19], zener 1.39 [1.08, 1.78] | en buyuk cokme (m) kv 0.70, zener 0.86
+  motor agirligi tasir, 0.5 s sonra 0.3 s'de soner v 1.7 m/s: kv 1.49 [1.14, 2.01], zener 1.49 [1.14, 1.97] | en buyuk cokme (m) kv 0.70, zener 0.86
+  motor agirligi tasir, 0.5 s sonra 0.3 s'de soner v 2.5 m/s: kv 2.19 [1.57, 2.95], zener 1.75 [1.37, 2.25] | en buyuk cokme (m) kv 0.70, zener 0.86
+  motor agirligi tasir, 0.5 s sonra 0.3 s'de soner v 3.5 m/s: kv 3.07 [2.20, 4.13], zener 2.21 [1.38, 3.00] | en buyuk cokme (m) kv 0.70, zener 0.85
+iki pim (kv, ortanca degerler, 0.8 m/s, motor 0.5 s sonra soner):
+  simetrik                     l 15 m: pim yukleri en buyuk 0.550 ve 0.550 mg, en buyuk egim 0.00 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  raylar 5 cm farkli           l 15 m: pim yukleri en buyuk 0.545 ve 0.554 mg, en buyuk egim 0.34 derece, ikinci pimin yuklenmesi 0.07 s sonra
+  raylar 5 cm farkli           l 12 m: pim yukleri en buyuk 0.544 ve 0.555 mg, en buyuk egim 0.36 derece, ikinci pimin yuklenmesi 0.07 s sonra
+  raylar 5 cm farkli           l 18 m: pim yukleri en buyuk 0.545 ve 0.553 mg, en buyuk egim 0.33 derece, ikinci pimin yuklenmesi 0.07 s sonra
+  raylar 10 cm farkli          l 15 m: pim yukleri en buyuk 0.540 ve 0.558 mg, en buyuk egim 0.68 derece, ikinci pimin yuklenmesi 0.17 s sonra
+  raylar 10 cm farkli          l 12 m: pim yukleri en buyuk 0.539 ve 0.559 mg, en buyuk egim 0.71 derece, ikinci pimin yuklenmesi 0.17 s sonra
+  raylar 10 cm farkli          l 18 m: pim yukleri en buyuk 0.541 ve 0.557 mg, en buyuk egim 0.66 derece, ikinci pimin yuklenmesi 0.17 s sonra
+  raylar 20 cm farkli          l 15 m: pim yukleri en buyuk 0.540 ve 0.562 mg, en buyuk egim 1.31 derece, ikinci pimin yuklenmesi 0.69 s sonra
+  raylar 20 cm farkli          l 12 m: pim yukleri en buyuk 0.536 ve 0.564 mg, en buyuk egim 1.38 derece, ikinci pimin yuklenmesi 0.69 s sonra
+  raylar 20 cm farkli          l 18 m: pim yukleri en buyuk 0.543 ve 0.561 mg, en buyuk egim 1.25 derece, ikinci pimin yuklenmesi 0.69 s sonra
+  donme 1 derece/s             l 15 m: pim yukleri en buyuk 0.582 ve 0.522 mg, en buyuk egim 0.62 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  donme 1 derece/s             l 12 m: pim yukleri en buyuk 0.583 ve 0.521 mg, en buyuk egim 0.62 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  donme 1 derece/s             l 18 m: pim yukleri en buyuk 0.580 ve 0.524 mg, en buyuk egim 0.61 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  donme 2 derece/s             l 15 m: pim yukleri en buyuk 0.620 ve 0.543 mg, en buyuk egim 1.26 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  donme 2 derece/s             l 12 m: pim yukleri en buyuk 0.623 ve 0.540 mg, en buyuk egim 1.27 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  donme 2 derece/s             l 18 m: pim yukleri en buyuk 0.618 ve 0.545 mg, en buyuk egim 1.25 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  kutle merkezi 0.2 m kacik    l 15 m: pim yukleri en buyuk 0.560 ve 0.540 mg, en buyuk egim 0.37 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  kutle merkezi 0.2 m kacik    l 12 m: pim yukleri en buyuk 0.560 ve 0.539 mg, en buyuk egim 0.39 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  kutle merkezi 0.2 m kacik    l 18 m: pim yukleri en buyuk 0.560 ve 0.540 mg, en buyuk egim 0.35 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  kutle merkezi 0.5 m kacik    l 15 m: pim yukleri en buyuk 0.577 ve 0.525 mg, en buyuk egim 0.93 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  kutle merkezi 0.5 m kacik    l 12 m: pim yukleri en buyuk 0.577 ve 0.525 mg, en buyuk egim 0.99 derece, ikinci pimin yuklenmesi 0.00 s sonra
+  kutle merkezi 0.5 m kacik    l 18 m: pim yukleri en buyuk 0.576 ve 0.525 mg, en buyuk egim 0.87 derece, ikinci pimin yuklenmesi 0.00 s sonra

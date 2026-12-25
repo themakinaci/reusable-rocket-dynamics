@@ -1,0 +1,49 @@
+1) Is ve yakit: rastgele itki profilleri (m0 = 126 t, c = 3210 m/s, v0 = 60 m/s)
+   300 profil: |W|/E0 araligi 0.9611-0.9858; Dv esitligi en buyuk hata 7.4e-12 m/s; t_f - t_min en kucuk 1.4342 s
+2) En kisa inis, kart degerleri (A = 2g, v0 = 60.3)
+   sabit kutle: h_b = 185.3 m, sure 6.15 s, |W| = 364 MJ (m = 100 t)
+3) Gecikme ve itki eksigi, yakalama duzeyine varis hizi (A = 2g)
+   gecikme 0.01 s -> 4.87 m/s
+   gecikme 0.05 s -> 10.90 m/s
+   gecikme 0.10 s -> 15.44 m/s
+   gecikme 0.50 s -> 35.09 m/s
+   itki eksigi %0.1 -> 2.70 m/s
+   itki eksigi %1.0 -> 8.53 m/s
+   itki eksigi %5.0 -> 19.07 m/s
+   gecikme siniri 2.55 s, atesleme olmazsa 85.3 m/s
+   pay: h_b = 291.7 m, h_a = 320 m, v_a = 71.9 m/s, en buyuk gecikme 0.38 s
+4) Ayni baslangictan (h = 400 m, v0 = 60 m/s, m0 = 126 t, T_max = 2 m0 g, c = 3210 m/s) yavas inisin bedeli
+   en kisa: serbest dusus 1.66 s + yakma 7.42 s = 9.08 s, yakit 5.72 t
+   t_f = 12 s: yakit 6.79 t (fazla 1.07 t)
+   t_f = 15 s: yakit 7.87 t (fazla 2.16 t)
+   t_f = 18 s: yakit 8.95 t (fazla 3.24 t)
+   t_f = 24 s: yakit 11.08 t (fazla 5.36 t)
+5) Yakalama yuku N_max/(mg): formul ve ODE (m = 126 t)
+   durgun cokme 0.05 m, v = 0.0 m/s: 2.000  (ODE 2.000)
+   durgun cokme 0.05 m, v = 0.5 m/s: 2.229  (ODE 2.229)
+   durgun cokme 0.05 m, v = 1.0 m/s: 2.743  (ODE 2.743)
+   durgun cokme 0.10 m, v = 0.0 m/s: 2.000  (ODE 2.000)
+   durgun cokme 0.10 m, v = 0.5 m/s: 2.120  (ODE 2.120)
+   durgun cokme 0.10 m, v = 1.0 m/s: 2.421  (ODE 2.421)
+   durgun cokme 0.30 m, v = 0.0 m/s: 2.000  (ODE 2.000)
+   durgun cokme 0.30 m, v = 0.5 m/s: 2.042  (ODE 2.042)
+   durgun cokme 0.30 m, v = 1.0 m/s: 2.157  (ODE 2.157)
+   dogal periyot 0.634 s
+   v = 1 m/s, kalan itki orani 0.0: 2.421 (ODE 2.421)
+   v = 1 m/s, kalan itki orani 0.5: 1.627 (ODE 1.627)
+   v = 0, itki 0.25 periyotta kisilirsa: 1.900 (ODE 1.900)
+   v = 0, itki 0.50 periyotta kisilirsa: 1.637 (ODE 1.637)
+   v = 0, itki 1.00 periyotta kisilirsa: 1.000 (ODE 1.000)
+   v = 0, itki 1.50 periyotta kisilirsa: 1.212 (ODE 1.212)
+   v = 0, itki 3.30 periyotta kisilirsa: 1.078 (ODE 1.078)
+6) Itki/agirlik, m = 126 t, Raptor 3 deniz duzeyi 250 tf, en dusuk %40 (varsayim)
+   3 motor: tam 5.95, en dusuk 2.38
+   2 motor: tam 3.97, en dusuk 1.59
+   1 motor: tam 1.98, en dusuk 0.79
+7) Zaman adimi (v = 1, cokme 0.1 m): N/(mg) ['2.421041', '2.421044', '2.421045']
+8) Yukselme iceren inis: (6) bozulabilir (m0 = 126 t, c = 3210 m/s, T_max = 2 m0 g)
+   h = 100, v0 = 0, 3.5 s tam itki: -W = 117.31 MJ, m_f e0 = 117.55, m0 e0 = 123.61
+   h = 400, v0 = 60, 6.5 s tam itki: -W = 702.40 MJ, m_f e0 = 673.14, m0 e0 = 721.22
+   h = 10, v0 = 0, 10.0 s tam itki: -W = -39.83 MJ, m_f e0 = 10.92, m0 e0 = 12.36
+9) Teorem 4: H kesin artan; H(t*) = 400.000 m (beklenen 400)
+BUTUN DENETIMLER GECTI
