@@ -1,4 +1,4 @@
-"""M3 calistirma: sinamalar, videodaki hareketten geriye kol ozellikleri, ileri hesap, iki pim. numpy, scipy. Iki cekirdekte yaklasik 20 dakika.
+"""M3 calistirma: sinamalar, olculen hareketten kol ozellikleri (ters problem), ileri hesap, iki pim. numpy, scipy. Iki cekirdekte yaklasik 20 dakika.
 Girdi: olcum_temas.json. Ciktilar: sonuc/m3_cikti.txt, sonuc/m3_sonuc.npz."""
 import json, os, sys
 for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS"): os.environ[k] = "1"
@@ -15,7 +15,7 @@ AD = ["lk1", "lk2", "lc", "yt", "y0", "v0", "ol", "ta", "tb", "n", "olc", "dus"]
 LO = np.array([.5, 1., -1, -1.2, -3, .5, .6, 21.9, 22.3, 1.0, .85, -.6]); HI = np.array([5., 7., 6, .5, 1, 3., 1.5, 22.4, 22.7, 2.4, 1.15, .3])
 
 def kalibre():
-    """Iki motorlu evrede kuvvet/agirlik (videodaki yavaslama) ile sok araligi: olcek ve us. Tek motorlu evrede aralik egrisi."""
+    """Iki motorlu evrede kuvvet/agirlik (olculen yavaslama) ile sok araligi: olcek ve us. Tek motorlu evrede aralik egrisi."""
     a = 1 - savgol_filter(Y0, 25, 2, 2)*fs*fs/G; s = SOK[SOK[:, 0] < 20.95]; q = np.interp(s[:, 0], T, a); n, b = np.polyfit(np.log(s[:, 1]), np.log(q), 1); tek = SOK[SOK[:, 0] > 21.15]
     return s, q, n, np.corrcoef(np.log(s[:, 1]), np.log(q))[0, 1], np.exp(np.mean(np.log(s[:, 1]))), np.exp(np.mean(np.log(q))), (lambda z: np.interp(z, tek[:, 0], tek[:, 1])), tek
 KAL = kalibre(); L0, W0, EGRI, TEK = KAL[4:]
@@ -75,7 +75,7 @@ def ornekle(x):
 
 def ozet(yasa, Z, sekil="ham"):
     X = Z[:, np.random.default_rng(1).choice(Z.shape[1], min(3000, Z.shape[1]), False)]; t = np.arange(TS[0], 24.5, .005); Y, th, q = model(yasa, X, t, 1, sekil); ii = lambda z: int(np.argmin(abs(t - z))); N = Y[2]; k = np.argmax(N > 1e-3, 0); M = np.array([th(z)*np.ones(X.shape[1]) for z in t]); pay = lambda a: (lambda i: N[i].sum(0)/(N + M)[i].sum(0))((t >= a - 1e-9) & (t <= 22.2 + 1e-9))
-    return dict(t=t, Y=Y, S={"k1 (1/s2)": np.exp(q["lk1"]), "k2 (1/s2)": np.exp(q["lk2"]), "c (1/s)": np.exp(q["lc"]), "durgun cokme g/k1 (m)": G/np.exp(q["lk1"]), "temas ani (video s)": t[k], "temas hizi (m/s)": Y[1][k, np.arange(X.shape[1])], "itki/agirlik 21.30 s": th(21.3)*np.ones(X.shape[1]), "itki/agirlik 21.85 s": th(21.85)*np.ones(X.shape[1]),
+    return dict(t=t, Y=Y, S={"k1 (1/s2)": np.exp(q["lk1"]), "k2 (1/s2)": np.exp(q["lk2"]), "c (1/s)": np.exp(q["lc"]), "durgun cokme g/k1 (m)": G/np.exp(q["lk1"]), "temas ani (kayit s)": t[k], "temas hizi (m/s)": Y[1][k, np.arange(X.shape[1])], "itki/agirlik 21.30 s": th(21.3)*np.ones(X.shape[1]), "itki/agirlik 21.85 s": th(21.85)*np.ones(X.shape[1]),
         "N/agirlik 22.0 s": N[ii(22.)], "N/agirlik 22.2 s": N[ii(22.2)], "N/agirlik en buyuk": N.max(0), "en buyuk yuk ani (s)": t[N.argmax(0)], "kollarda alinan yol (m)": np.array([np.interp(23.6, t, a) for a in Y[0].T]) - q["yt"], "kollarin payi 21.8-22.2 s": pay(21.8), "kollarin payi 21.9-22.2 s": pay(21.9), "temas, motor sonmeye baslamadan once": 1.*(t[k] < q["ta"]), "uzunluk olcegi": q["olc"], "n": q["n"]})
 yuz = lambda v: "%.2f [%.2f, %.2f]" % (np.median(v), *np.percentile(v, [2.5, 97.5]))
 
@@ -90,7 +90,7 @@ def sinamalar(yaz):
     Y = iki_pim(m, k, c, I, l, b, 0, 0, 0, sf, np.arange(0, 40, .02), x_kac=.2); yaz("iki pim, kutle merkezi 0.2 m kacik: durgun aci %.3f derece, pim paylari %.3f %.3f, toplam %.5f mg" % (np.degrees(Y[1, -1]), *(Y[2:, -1]/m/G), Y[2:, -1].sum()/m/G))
 
 def ileri(S, yaz):
-    """Videodan bulunan kol ozellikleriyle baska temas hizlari ve motor kapanislari. Yuk: N_max/mg."""
+    """Kestirilen kol ozellikleriyle baska temas hizlari ve motor kapanislari. Yuk: N_max/mg."""
     r = np.random.default_rng(2); X = {y: S[y][:, r.choice(S[y].shape[1], 400, False)] for y in S}; t = np.arange(0, 4, .005); R = {}
     for ad, th in (("motor temasta birden kapanir", lambda v: (lambda z: 0.)), ("motor agirligi tasir, 0.5 s sonra 0.3 s'de soner", lambda v: (lambda z: np.clip((.8 - z)/.3, 0, 1)))):
         for v in (0, .5, 1, 1.7, 2.5, 3.5):
@@ -119,6 +119,6 @@ if __name__ == "__main__":
             q = [r for r in R if r[0] == "ana" and r[1] == y]; S[y] = np.concatenate([r[2] for r in q], 1); C[y] = ozet(y, S[y]); yaz("%s: en iyi log olabilirlik %.1f / %.1f; iki ayri orneklemde k1 %.1f / %.1f" % (y, q[0][3], q[1][3], *(np.median(np.exp(r[2][0])) for r in q))); [yaz("  %-26s %s" % (a, yuz(b))) for a, b in C[y]["S"].items()]; yaz("  temas motor sonmeye baslamadan once: %.3f" % C[y]["S"]["temas, motor sonmeye baslamadan once"].mean()); X = S[y][:, np.random.default_rng(4).choice(S[y].shape[1], 400)]; Y, _, p = model(y, X); yaz("  olcum - model: ortanca artigin karekok ortalamasi %.1f cm" % (100*np.sqrt(np.mean(np.median(Y[0]/p["olc"] - Y0[SEC][:, None], 1)**2))))
         yaz("dayaniklilik:")
         for ad, y, Z, e, sek in R:
-            if ad != "ana": q = ozet(y, Z, sek)["S"]; yaz("  %-34s %-6s k1 %s | cokme %s | itki 21.85 %s | N_max %s | temas %s | N 22.0 %s | pay 21.9-22.2 %s | 21.8-22.2 %s | temas once %.2f | en iyi logL %.1f" % (ad, y, *(yuz(q[a]) for a in ("k1 (1/s2)", "durgun cokme g/k1 (m)", "itki/agirlik 21.85 s", "N/agirlik en buyuk", "temas ani (video s)", "N/agirlik 22.0 s", "kollarin payi 21.9-22.2 s", "kollarin payi 21.8-22.2 s")), q["temas, motor sonmeye baslamadan once"].mean(), e))
+            if ad != "ana": q = ozet(y, Z, sek)["S"]; yaz("  %-34s %-6s k1 %s | cokme %s | itki 21.85 %s | N_max %s | temas %s | N 22.0 %s | pay 21.9-22.2 %s | 21.8-22.2 %s | temas once %.2f | en iyi logL %.1f" % (ad, y, *(yuz(q[a]) for a in ("k1 (1/s2)", "durgun cokme g/k1 (m)", "itki/agirlik 21.85 s", "N/agirlik en buyuk", "temas ani (kayit s)", "N/agirlik 22.0 s", "kollarin payi 21.9-22.2 s", "kollarin payi 21.8-22.2 s")), q["temas, motor sonmeye baslamadan once"].mean(), e))
         yaz("ileri hesap, N_max/mg:"); I = ileri(S, yaz); yaz("iki pim (kv, ortanca degerler, 0.8 m/s, motor 0.5 s sonra soner):"); pimler(S, yaz)
         b = lambda Y: np.percentile(Y, [2.5, 50, 97.5], 1); np.savez(os.path.join(YER, "sonuc", "m3_sonuc.npz"), t=C["kv"]["t"], **{y + "_" + a: b(C[y]["Y"][i]/(C[y]["S"]["uzunluk olcegi"] if i < 2 else 1)) for y in C for i, a in enumerate(("y", "v", "N"))}, **{y + "_X": S[y][:, ::50] for y in S}, ileri=np.array([[k[1], k[0].startswith("motor a"), *np.percentile(v["kv"], [2.5, 50, 97.5]), *np.percentile(v["zener"], [2.5, 50, 97.5])] for k, v in I.items()], float))

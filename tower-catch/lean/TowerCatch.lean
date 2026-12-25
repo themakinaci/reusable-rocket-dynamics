@@ -1,4 +1,4 @@
--- Ust kademenin dusey inisi ve kuleyle yakalanmasi: is, yakit, en kisa inis suresi ve
+-- Ust kademenin dusey inisi ve kule kollariyla yakalanmasi: is, yakit, en kisa inis suresi ve
 -- itki tekligi, azalan kutlede optimal inis ve yukseklik siniri, gecikme/pay cebiri,
 -- yakalama yuku ve donuste ters yatma gerekliligi.
 -- Derleme: lake build

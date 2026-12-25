@@ -1,4 +1,4 @@
-"""Temas aninin olcumu, Flight 16 (Ship 43), SpaceX'in 27 s'lik videosu (3840 x 2160, 59.94 kare/s), 19.5-24.5 s. numpy, scipy, opencv; ffmpeg.
+"""Temas aninin olcumu, Flight 16 (Ship 43), SpaceX'in 27 s'lik goruntu kaydi (3840 x 2160, 59.94 kare/s), 19.5-24.5 s. numpy, scipy, opencv; ffmpeg.
 python olcum_temas.py video.mp4      Cikti: olcum_temas.json. Iki cekirdekte yaklasik 5 dakika. Kamera sabitleri ve geminin 22.0 s'deki konumu olcum.py'den (M1).
 1. Kule, kol ve govde noktalari 22.0 s'deki kareye gore izlenir (Lucas-Kanade, ileri-geri denetimli).
 2. Her kare, kuledeki noktalarla yalniz donme ve yakinlastirma kullanilarak 22.0 s'deki kareye hizalanir.

@@ -1,16 +1,16 @@
-# Kuleyle yakalama: Starship nasıl iner, kollar ne kadar yük taşır?
+# Starship üst kademesinin kule kollarıyla yakalanması: iniş dinamiği ve kol yükü
 
-![Kuleyle yakalama](output/tower-catch.png)
+![Kule kollarıyla yakalama](output/tower-catch.png)
 
-Halka açık görüntülerden bir Starship yakalamasının (Flight 16, Ship 43) ölçülmesi ve modellenmesi. Önce idealleştirilmiş iniş ispatlarla çözülür, sonra varsayımlar üç sayısal modelde tek tek kaldırılır, en sonda her sonuç videoyla karşılaştırılır.
+Flight 16'da Ship 43'ün kule kollarıyla yakalanması (tower catch), yayımlanmış görüntü kaydının analiziyle ölçülür ve modellenir. Önce idealleştirilmiş düşey iniş analitik olarak çözülür ve ispatlanır, ardından varsayımlar üç sayısal modelde sırayla kaldırılır, son olarak her sonuç ölçümle karşılaştırılır.
 
-**Kısaca:**
-- Aynı başlangıçtan yapılan inişlerde yakıtı yalnız iniş süresi belirler. En az yakıtlı iniş, serbest düşüş ve ardından tam itkidir; hataya payı olmadığından uçuşta kullanılamaz (Bölüm 3–6).
-- Dönüşte kazanılan yatay hız, gemi dikeyi aşıp ters yöne yatarak silinir (Bölüm 8a).
-- Videoda iki motorlu fren sırasında yukarı kuvvet ağırlığın 1.28 katıdır [1.23–1.34]. Motorlar söndükten sonra kollarda ölçülen en büyük kuvvet (yaklaşık 0.3 s'lik pencerede) ağırlığın 1.23 katıdır [1.17–1.33].
-- Bu videodan geminin kütlesi, yaktığı yakıt ve kolların sertliği bulunamaz (Bölüm 11).
+**Başlıca sonuçlar:**
+- Başlangıç koşulları aynı olan inişlerde harcanan yakıt yalnız iniş süresine bağlıdır. En az yakıtlı çözüm, serbest düşüş ve ardından tam itkidir; ateşleme gecikmesine ve itki eksiğine karşı pay içermez (Bölüm 3–6).
+- Hava kuvveti yokken ve dönüş yeterince yavaşken, dönüşte kazanılan yatay hızın sıfırlanması gövdenin dikeyi aşmasını gerektirir (Teorem 5, Bölüm 8a).
+- İki motorlu fren evresinde ölçülen düşey kuvvet/ağırlık oranı 1.28'dir [1.23–1.34]. Motorlar kapandıktan sonra ölçülen en büyük kol kuvveti/ağırlık oranı, yaklaşık 0.3 s'lik zaman penceresinde 1.23'tür [1.17–1.33].
+- Geminin kütlesi, harcadığı yakıt ve kolların sertliği bu kayıttan belirlenemez (Bölüm 11).
 
-SpaceX'in tasarımı, yükleri ya da denetim yöntemi hakkında bilgi verilmez; sonuçlar buradaki modellere ve halka açık görüntülere aittir.
+SpaceX'in tasarımı, yükleri ya da denetim yöntemi hakkında bilgi verilmez; sonuçlar buradaki modellere ve yayımlanmış görüntü kaydına aittir.
 
 ## Soru
 Bir üst kademe, yakalama düzeyinden h kadar yukarıda ve aşağı yönlü v₀ hızıyla alçalmaktadır. Motorları onu yakalama düzeyinde durdurur, kulenin kolları ağırlığını devralır.
@@ -21,8 +21,8 @@ Bir üst kademe, yakalama düzeyinden h kadar yukarıda ve aşağı yönlü v₀
 - (d) Bu iniş küçük hatalara ne kadar dayanır?
 - (e) Kollara binen en büyük yük nedir?
 
-## Kabaca hesap
-Yuvarlak değerlerle büyüklük mertebeleri: m = 100 t, ρ = 1.2 kg/m³, C_d = 1, A_g = 450 m² (gövdenin yan alanı). Bunlar yuvarlak örnek değerlerdir: Önceki uçuşların yayınlarında süzülme hızı 94–98 m/s dolayında okunmuştur, yani gerçek C_dA burada alınandan küçüktür.
+## Büyüklük mertebeleri
+Yuvarlak değerler: m = 100 t, ρ = 1.2 kg/m³, C_d = 1, A_g = 450 m² (gövdenin yan alanı). Bunlar örnek değerlerdir: Önceki uçuşların yayınlarında süzülme hızı 94–98 m/s dolayında okunmuştur, yani gerçek C_dA burada alınandan küçüktür.
 
 - **Limit hız.** Yatay süzülmede sürükleme ağırlığı dengeler: v_t = √(2mg/(ρC_dA_g)) ≈ 60.3 m/s (217 km/sa).
 - **Hava kütlesi.** Gemi saniyede ρA_gv_t ≈ 32.6 t havanın içinden geçer. Sürükleme (C_d/2)·(32.6 t/s)·(60.3 m/s) ≈ 0.98 MN'dir, geminin ağırlığı kadar.
@@ -158,7 +158,7 @@ Sayısal sınama: 300 rastgele profilin hiçbiri, aynı başlangıcın en kısa 
 | | 18 | 8.95 | 3.24 |
 | | 24 | 11.08 | 5.36 |
 
-## 6. En kısa iniş neden kullanılmaz? (d)
+## 6. En kısa inişin hatalara duyarlılığı (d)
 En kısa inişte ateşlemeden sonra itki zaten en büyüktür; geç kalan ya da eksik iten motorun açığını kapatacak pay yoktur. Sabit A ile hesaplanır.
 
 **Gecikme.** Ateşleme δ kadar gecikirse hız v_i + gδ, kalan yol h_b − v_iδ − gδ²/2 olur. Yakalama düzeyine varış hızı v_c için
@@ -249,7 +249,7 @@ Gemi pimler etrafında serbestçe dönebilsin. Kütle merkezi pim ekseninden ℓ
 
 ℓ > 0 ise φ = 0 dengesi (Lyapunov anlamında) kararlıdır, küçük salınımın açısal frekansı √(mgℓ/I)'dır. ℓ < 0 ise kararsızdır. Yakalama noktalarının kütle merkezinin üstünde olması bu yüzden gerekir.
 
-## 8a. Dönüşte ters yatma neden gerekir?
+## 8a. Dönüşte ters yatmanın gerekliliği
 Gemi yatay süzülmeden dikey konuma motorla döner. Soru: Neden dikeyde durmayıp bir süre ters yöne yatar?
 
 Düşey düzlemde rijit gövde alınır. φ: eksenin dikeyle açısı, burun +x yönündeyken pozitif; ω = φ′; δ: motorun gövdeye göre yönlendirme açısı; ℓ: kütle merkezinin motora uzaklığı; eylemsizlik momenti κm; κ, ℓ > 0 sabit. Atılan yakıtın gövdenin dönmesinden taşıdığı momentum ihmal edilir (aşağıda geri eklenir). Hava kuvveti yoksa
@@ -280,7 +280,7 @@ Her model bir öncekinin bir varsayımını kaldırır ve özel halde ona ya da 
 | M2 | düşey düzlemde rijit gövde, itki yönlendirmesi, hava kuvveti ve momenti | [sim/M2.md](sim/M2.md) |
 | M3 | kollara oturma: yay ve sönüm, iki pim, kademeli motor kapanışı | [sim/M3.md](sim/M3.md) |
 
-**M1: Neden daha sert frenlemiyor?** En düşük itki %25 alınırsa ölçülen iniş (2.76 m/s²: gemiyi 77 m ve 20.5 m/s'den son 1.4 m'ye 1.65 m/s ile getiren sabit yavaşlama; Bölüm 10'daki 2.7 m/s² ise ölçülen yüksekliklere sabit yavaşlamalı eğri uydurularak bulundu), en sert taranan inişten yaklaşık 0.9 t fazla yakar. Karşılığında iki motordan biri söndüğünde kollara 3 m/s'den hızlı varma oranı %2'dir; 8 m/s²'lik frende %50. En düşük itki %35 dolayındaysa sert fren seçeneği büyük ölçüde kalkar ve yavaş inişi motorun alt sınırı açıklar. Veri bu iki açıklamayı ayıramaz.
+**M1: Fren ivmesi ve motor arızası.** En düşük itki %25 alınırsa ölçülen iniş (2.76 m/s²: gemiyi 77 m ve 20.5 m/s'den son 1.4 m'ye 1.65 m/s ile getiren sabit yavaşlama; Bölüm 10'daki 2.7 m/s² ise ölçülen yüksekliklere sabit yavaşlamalı eğri uydurularak bulundu), en sert taranan inişten yaklaşık 0.9 t fazla yakar. Karşılığında iki motordan biri söndüğünde kollara 3 m/s'den hızlı varma oranı %2'dir; 8 m/s²'lik frende %50. En düşük itki %35 dolayındaysa sert fren seçeneği büyük ölçüde kalkar ve yavaş inişi motorun alt sınırı açıklar. Veri bu iki açıklamayı ayıramaz.
 
 ![Son 77 metre](output/landing-burn.png)
 
@@ -290,24 +290,24 @@ Her model bir öncekinin bir varsayımını kaldırır ve özel halde ona ya da 
 
 ![Dönüş ve iniş](output/tower-catch.gif)
 
-**M3: Kollara oturma.** Kol özellikleri videodaki hareketten geriye gidilerek arandı. Gemi 22.2 s'de neredeyse durur, son motor sönerken yeniden iner ve 23.6 s'ye kadar yaklaşık 0.6 m alçalır. Son motorun itkisi 21.85 s'den sonra azaldıysa (alevdeki şok aralığı bunu gösterir) kollar 21.9–22.0 s'de, motor sönmeden önce yük almaya başlar ve 21.9–22.2 s arasında yukarı kuvvetin dörtte biri ile beşte ikisi arasını verir. Sertlik iyi belirlenmez.
+**M3: Kollara oturma.** Kol özellikleri, ölçülen hareketten ters problem (inverse problem) çözülerek kestirildi. Gemi 22.2 s'de neredeyse durur, son motor sönerken yeniden iner ve 23.6 s'ye kadar yaklaşık 0.6 m alçalır. Son motorun itkisi 21.85 s'den sonra azaldıysa (alevdeki şok aralığı bunu gösterir) kollar 21.9–22.0 s'de, motor sönmeden önce yük almaya başlar ve 21.9–22.2 s arasında yukarı kuvvetin dörtte biri ile beşte ikisi arasını verir. Sertlik iyi belirlenmez.
 
 ![Kollara oturma](output/catch.png)
 
 ## 10. Araç verileri ve güven düzeyi
 | Büyüklük | Değer | Durum |
 |---|---|---|
-| Uzunluk | 52.1 m | SpaceX araç sayfası; videoda ölçek olarak kullanılır |
+| Uzunluk | 52.1 m | SpaceX araç sayfası; görüntü ölçümünde ölçek olarak kullanılır |
 | İnişteki kütle | 126–150 t | 126 t, Block 3 kuru kütlesi için yayımlanmış olası üst sınır [1]; kalan yakıt için ölçüm yok, aralık varsayımdır |
 | Raptor 3 deniz düzeyi itkisi | 250 tf | [2]; başka kaynaklarda 280 tf hedefi geçer |
 | c | 3210 m/s (327 s) | Raptor 2 dönemine ait deniz düzeyi değeri [3]; Raptor 3 için birincil kaynakta bulunamadı |
 | En düşük itki | %25–40 | %40 ikincil kaynakta, sürüm belirtilmeden [3]; %25 akademik bir modelde [9]. Raptor 3 için resmi değer bulunamadı |
 | Kollara varış hızı | 1.6–2.0 m/s (21.2–21.6 s); temas anında yaklaşık 1.2 m/s [0.8 – 1.8] | ilki aşağıdaki ölçüm, ikincisi M3 modeli; Flight 16 |
-| Kol sertliği | yok | yayımlanmış değer bulunmadı; videodan bulunan aralık M3'te |
+| Kol sertliği | yok | yayımlanmış değer bulunmadı; ters problemden kestirilen aralık M3'te |
 
-**Motor olayları, Flight 16 (Ship 43).** Planlanan çizelge [4] ile SpaceX'in yayımladığı 27 s'lik videodan [6] gözle okunan anlar (±0.3 s, ateşlemeden itibaren):
+**Motor olayları, Flight 16 (Ship 43).** Planlanan çizelge [4] ile SpaceX'in yayımladığı 27 s'lik görüntü kaydından [6] gözle okunan anlar (±0.3 s, ateşlemeden itibaren):
 
-| olay | plan (T+) | plan, ateşlemeden (s) | video (s) |
+| olay | plan (T+) | plan, ateşlemeden (s) | ölçüm (s) |
 |---|---|---|---|
 | ateşleme | 22:31:51 | 0 | 0 |
 | 3 → 2 motor | 22:32:01 | 10 | 11.0 |
@@ -315,15 +315,15 @@ Her model bir öncekinin bir varsayımını kaldırır ve özel halde ona ya da 
 | yakalama ışığının sürekli yanması | – | – | yaklaşık 17.8 |
 | kapanış | 22:32:09 | 18 | 18.9 |
 
-Yakalama ışığı 27 s'lik videodan değil, yayın görüntüsünden [8] okunup motor anlarıyla eşlenmiştir. Video planla 1 s içinde uyumludur; bu, videonun gerçek hızda olduğunu da destekler. Flight 15'in planlanan yakması da 18 s'dir (T+22:32:16 – 22:32:34) [7]. Plan değerleri gerçekleşen süre diye yazılmaz.
+Yakalama ışığı 27 s'lik kayıttan değil, canlı yayın görüntüsünden [8] okunup motor anlarıyla eşlenmiştir. Ölçülen anlar planla 1 s içinde uyumludur; bu, kaydın gerçek hızda olduğunu da destekler. Flight 15'in planlanan yakması da 18 s'dir (T+22:32:16 – 22:32:34) [7]. Plan değerleri gerçekleşen süre diye yazılmaz.
 
-**Alçalma, Flight 16.** 27 s'lik videodan [6] geminin üç boyutlu yolu çıkarıldı. Ateşleme bu videoda 3.4 s'dedir. Betik `sim/olcum.py`, okumalar `sim/olcum_veri.json`.
+**Alçalma, Flight 16.** Geminin üç boyutlu yörüngesi, 27 s'lik kaydın [6] görüntü analiziyle belirlendi. Ateşleme, kayıt zamanıyla 3.4 s'dedir. Betik `sim/olcum.py`, okumalar `sim/olcum_veri.json`.
 
 *Kamera.* Kamera yerinde durup döner. Kuledeki yüzlerce noktanın kareler arasında eşlenmesi her karenin dönmesini ve yakınlaştırmasını verir (ortanca artık 0.3 px, 1920 px genişlikte). Yakınlaştırma sabit değildir, yaklaşık %5 oynar; sabit odak varsayımında artık iki katına çıkar. Geminin görüntüdeki büyümesinin asıl nedeni bakış açısının değişmesidir: Kuyruğun genişliği yalnız %26, görünen boyu %60 büyür.
 
 *Ölçek.* Odak ve merceğin bozulması kuleden tek başına ayrılamaz. Ölçeği geminin bilinen boyu (52.1 m) ve çapı (9 m) bağlar. Her karede burnun ucu ile kuyruktaki dairenin elipsi okunur: 7 okuma, 5 bilinmeyen (kuyruğun yeri ve gövdenin iki yöndeki eğimi). Odak 2200–4800 px aralığında taranır, en küçük ki-kare 3180 px dolayındadır. 17 karenin ortak çözümünde okumaların ki-karesi 38.9, serbestlik derecesi 31'dir. Son üç karede geminin 1° içinde dik olduğu ayrıca varsayılır; bu koşulun ki-kareye katkısı 0.3'tür ve yukarıdaki sayılara katılmamıştır. Ki-kare, seçilen okuma hatası ölçeğine (1920 px genişlikte yaklaşık 1 px) göredir: Okumaların tek bir geometriyle bu düzeyde uyuştuğunu gösterir, ölçeğin kendisini doğrulamaz. Kamera kuleden yaklaşık 220 m [170 – 300] uzakta, kuyruk yakalamada yaklaşık 105 m [80 – 150] yukarıdadır.
 
-| video (s) | 14.5 | 15.5 | 16.5 | 17.5 | 18.5 | 19.5 | 20.5 | 21.5 |
+| kayıt zamanı (s) | 14.5 | 15.5 | 16.5 | 17.5 | 18.5 | 19.5 | 20.5 | 21.5 |
 |---|---|---|---|---|---|---|---|---|
 | yakalama konumuna göre yükseklik (m) | 76 | 55 | 39 | 27 | 16 | 8 | 2 | 0 |
 
@@ -341,7 +341,7 @@ Aralıklar 500 yinelemedendir. *Aralıkta olanlar:* bütün okumalara ve elips e
 
 *Son saniyeler.* Gövdedeki 500 noktanın 59.94 kare/s ile izlenmesi (`sim/olcum_temas.py`, M3) iniş hızını 21.2 s'de 1.6, 21.6 s'de 2.0 m/s verir (ölçek belirsizliği yaklaşık %5). Gemi 22.2 s'de neredeyse durur, son motor 22.2 – 22.5 s arasında sönerken yeniden iner ve 23.6 s'ye kadar yaklaşık 0.6 m alçalır (geminin kameraya uzaklığı sabit sayılırsa 0.59, yavaşça değişirse 0.66 m).
 
-**Yayın göstergesi geciklidir.** SpaceX yayınındaki 0.1 km basamaklı yükseklik göstergesi [8] son iki basamak geçişi arasında 100 m düşüş gösterir; video aynı anlar arasında 42 m verir. İki kayıt, motor anları arasındaki ortalama 0.7 s farkla (0.8, 0.6, 0.7 s) eşlenmiştir. Gösterge yaklaşık 4 s [3.3 – 4.5] geç sayılırsa kayıtlar uyuşur. Bu kaba bir değerdir: Kaydırılmış gösterge okumalarından yalnız biri videonun ölçülen aralığına düşer. Gösterge motor olaylarıyla aynı anda okunmuş gibi kullanılmaz.
+**Yayın göstergesi geciklidir.** SpaceX yayınındaki 0.1 km basamaklı yükseklik göstergesi [8] son iki basamak geçişi arasında 100 m düşüş gösterir; görüntü analizi aynı anlar arasında 42 m verir. İki kayıt, motor anları arasındaki ortalama 0.7 s farkla (0.8, 0.6, 0.7 s) eşlenmiştir. Gösterge yaklaşık 4 s [3.3 – 4.5] geç sayılırsa kayıtlar uyuşur. Bu kaba bir değerdir: Kaydırılmış gösterge okumalarından yalnız biri ölçülen aralığa düşer. Gösterge motor olaylarıyla aynı anda okunmuş gibi kullanılmaz.
 
 **Yol ve açı.** Geminin art arda konumlarını gösteren bileşik fotoğrafta (kaynağı ve uçuşu belirlenemedi; görsel burada yer almaz) gemi boyuyla ölçek 0.42 m/px'tir. Gemi ateşleme dolayında yakalama konumundan yaklaşık 680 m yukarıda ve 340 m yandadır. Yataydan (dikeyden 85°) döner, dikeyi aşıp ters yöne yaklaşık 33° yatar ve kuleye yaklaşırken dikleşir. Ters yatma, itkiyle yatay hızı söndürür. Bu ölçüde perspektif düzeltmesi yoktur; uzaklıklar mertebe olarak okunur. Kareler eşit zaman aralıklı olmadığından bu fotoğraftan hız çıkarılmaz.
 
@@ -349,13 +349,13 @@ Aralıklar 500 yinelemedendir. *Aralıkta olanlar:* bütün okumalara ve elips e
 
 Tek motor kalınca aynı kısıklıkta çalışsaydı ağırlığın yaklaşık üçte ikisini taşır, gemi duruncaya kadarki sürede yaklaşık 2 m/s hızlanırdı. Ölçülen hız yalnız 0.4 m/s dolayında artar, sonra düşer. Alevdeki şok aralığının uzaması kalan motorun itkisinin artırıldığını gösterir (M3). Şok aralığı 21.85 s'den sonra yeniden kısalır, yani itki azalır. Bu azalma gerçekse M3 modellerinde temas 21.9–22.0 s'de, son motor sönmeden öncedir ve 21.9–22.2 s arasında yukarı kuvvetin dörtte biri ile beşte ikisi arasını kollar verir. İtki sönene kadar yüksek kaldıysa temas daha geç, pay daha küçük olabilir. Bu pay modele bağlıdır, doğrudan ölçülmemiştir.
 
-## 11. Modeller ve video
+## 11. Modellerin ölçümle karşılaştırılması
 Her satırda karşılaştırmanın ne kadar değer taşıdığı yazılır:
 - **Girdi:** Model bu ölçümü zaten kullanıyor. Uyuşma bir şey kanıtlamaz.
 - **Sınama:** Ölçüm modele verilmedi, karşılaştırma modeli yanlışlayabilirdi.
 - **Uydurma:** Bilinmeyenler bu ölçümden bulundu. Uyuşma yalnız modelin hareketi anlatabildiğini gösterir.
 
-### 11.1 Videodan ölçülenler
+### 11.1 Ölçülen büyüklükler
 | Büyüklük | Değer | Kaynak |
 |---|---|---|
 | Ateşleme, 3 → 2, 2 → 1, 1 → 0 | 3.4, 14.4, 21.1–21.3, 22.2–22.5 s | gözle okuma, M3 |
@@ -367,7 +367,7 @@ Her satırda karşılaştırmanın ne kadar değer taşıdığı yazılır:
 | 22.2–23.6 s arasında son alçalma | 0.59–0.66 m | M3 |
 | Motorlar sönükken ölçülen en büyük kol kuvveti/ağırlık, ~0.3 s'lik pencerede | 1.23 [1.17–1.33] | M3 |
 
-### 11.2 Modellerin videoyla farkı
+### 11.2 Model–ölçüm farkları
 | Model | Karşılaştırılan | Fark | Değeri |
 |---|---|---|---|
 | M1 | 14.5 s'den sonra yükseklik | rms 0.8 m, en çok 1.2 m | girdi (başlangıç ve yavaşlama ölçümden) |
@@ -380,15 +380,15 @@ Her satırda karşılaştırmanın ne kadar değer taşıdığı yazılır:
 | M3 | motorlar sönükken en büyük kol kuvveti/ağırlık | 1.26 / 1.11 ve 1.23 | uydurma; aynı hareketten |
 | M3 | 21.85 s'de itki/ağırlık | 1.35 / 1.32 ve şok aralığından 0.95–1.21 | iki veri arasındaki çelişki (şok aralığı modele şekil ve önsel olarak girer, konum verisi itkiyi yukarı çeker); **fark kapanmadı** |
 
-### 11.3 Çözümün sonuçları videoyla ne kadar ilişkili?
-| Sonuç | Videoda | Okuma |
+### 11.3 Analitik sonuçların ölçümle ilişkisi
+| Sonuç | Ölçüm | Değerlendirme |
 |---|---|---|
 | En kısa iniş: serbest düşüş, sonra tam itki (Teorem 3, 4) | Motorlar 3 → 2 → 1 sırayla kapanır, yakma yaklaşık 19 s sürer | Uçuş en kısa iniş değildir. Teorem alt sınırı verir; uçuş bu sınırla çelişmez, onu sınamaz da |
-| Dönüşün ideal bedeli (M2) | Yakıt videodan ölçülemez | İdeal iniş 5.7 s ve 6.61 t; videodaki sürelerle çözümler 11.0–12.1 t. İkisi de model sonucudur |
+| Dönüşün ideal bedeli (M2) | Yakıt ölçülemez | İdeal iniş 5.7 s ve 6.61 t; ölçülen sürelerle çözümler 11.0–12.1 t. İkisi de model sonucudur |
 | Ters yatma gerekir (Teorem 5) | Bileşik fotoğrafta yaklaşık 33° ters yatma | Uyumlu. Teorem havasız durum içindir ve büyüklük vermez |
 | Sönümsüz kolda yük, v = 0, kapanma 0.2–0.4 s: (16) | 1.23 | Formül, M3'te bulunan çökmelerle (0.71 ve 0.92 m) 1.91–1.98 verir. Ölçülen yük çok küçüktür: sönüm ve kademeli devir göz ardı edilemez |
 
-### 11.4 Ne söylenebilir, ne söylenemez?
+### 11.4 Sonuçların geçerlilik düzeyi
 **Ölçümün desteklediği:**
 - İki motorlu frende kuvvet ağırlığın yaklaşık 1.28 katıdır.
 - Son motorun itkisi tek kalınca artırılmıştır (alevdeki şok aralığı).
@@ -400,20 +400,20 @@ Her satırda karşılaştırmanın ne kadar değer taşıdığı yazılır:
 - Yumuşak frenin nedeni: motor arızasına karşı pay da, motorların en düşük itkisi de açıklayabilir (M1).
 - Ters yatmanın büyüklüğü: ilk yatay hıza ve seçilen kumandaya bağlıdır (M2).
 
-**Bu veriyle söylenemeyen:**
+**Bu veriyle belirlenemeyen:**
 - Geminin kütlesi, yaktığı yakıt, motor başına itki yüzdesi. Kuvvet/ağırlık oranından yalnız kütleye bağlı bir ilişki çıkar: 250 tf için 126 t'da %32, 140 t'da %36, 150 t'da %38.
 - Kolların sertliği (ağırlık altında çökme iki yayda 0.7–2.8 m).
 - Yaklaşık 0.3 s'den kısa bir çarpma darbesi olup olmadığı.
 - SpaceX'in denetim yöntemi ya da tasarım gerekçesi.
 
 ## 12. Sınırlar
-- Tek uçuş, tek resmi video. Ölçek geminin bilinen boyu ve çapından gelir; bağımsız bir uzunlukla denetlenmedi.
+- Tek uçuş, tek resmi görüntü kaydı. Ölçek geminin bilinen boyu ve çapından gelir; bağımsız bir uzunlukla denetlenmedi.
 - M1, M2 ve M3 ayrı ayrı kuruldu, uç uca tek bir benzetim değildir. M1 inişi 1.65 m/s'lik yaklaşma hızında bitirir; M3'te temas anındaki hız yaklaşık 1.2 m/s'dir, çünkü motor arada yavaşlatmayı sürdürür.
 - M2 ateşlemede 140 t ile başlar ve 14.4 s'de 132 t'a iner; M1 14.5 s'de 140 t alır.
 - (14)–(16) sönümsüz kol içindir.
 - Kütle, motor itkisinin alt sınırı, kütle merkezi ve hava katsayıları Block 3 için yayımlanmadığından varsayımdır; duyarlılıkları model belgelerindedir.
 
-**Doğrulama düzeyi.** İspatlar metinde verilmiştir; bir bölümü Lean 4 ile de ispatlandı (Bölüm 13). Formüller `sim/kontrol.py` ile sayısal olarak sınandı. Teoremler ölçümle sınanmadı. Modellerin videoyla hangi ölçüde sınandığı Bölüm 11'dedir. Çalışma hakem denetiminden geçmemiştir. Teorem 3 ve 4 bilinen en az yakıtlı yumuşak iniş probleminin çözümüyle [5] uyumludur; buradaki ispat temel eşitsizliklerle verilmiştir. Yeni bir sonuç iddiası yoktur.
+**Doğrulama düzeyi.** İspatlar metinde verilmiştir; bir bölümü Lean 4 ile de ispatlandı (Bölüm 13). Formüller `sim/kontrol.py` ile sayısal olarak sınandı. Teoremler ölçümle sınanmadı. Modellerin ölçümle hangi ölçüde sınandığı Bölüm 11'dedir. Çalışma hakem denetiminden geçmemiştir. Teorem 3 ve 4 bilinen en az yakıtlı yumuşak iniş probleminin çözümüyle [5] uyumludur; buradaki ispat temel eşitsizliklerle verilmiştir. Yeni bir sonuç iddiası yoktur.
 
 ## 13. Biçimsel ispat (Lean 4, `lean/TowerCatch.lean`)
 
@@ -456,7 +456,7 @@ python sim/olcum_temas.py video.mp4    # son saniyelerin ölçümü; opencv ve f
 cd lean && lake exe cache get && lake build
 ```
 
-Gerekenler: numpy, scipy, matplotlib. Klasör ayrı indirilirse depo kökündeki `common/` de gerekir. Video SpaceX'e aittir, depoda yoktur; bağlantısı kaynaklardadır [6]. Videodan okunan değerler `sim/olcum_veri.json` ve `sim/olcum_temas.json` içindedir. `solve.py` uzun hesapları yinelemez, `sim/sonuc/` altındaki çıktıları çizer.
+Gerekenler: numpy, scipy, matplotlib. Klasör ayrı indirilirse depo kökündeki `common/` de gerekir. Görüntü kaydı SpaceX'e aittir, depoda yoktur; bağlantısı kaynaklardadır [6]. Kayıttan okunan değerler `sim/olcum_veri.json` ve `sim/olcum_temas.json` içindedir. `solve.py` uzun hesapları yinelemez, `sim/sonuc/` altındaki çıktıları çizer.
 
 ## Kaynaklar
 1. "Using Starship to send heavy payloads directly to Europa", Scientific Reports (2026), Ek B. https://www.nature.com/articles/s41598-026-82470-1
@@ -471,4 +471,4 @@ Gerekenler: numpy, scipy, matplotlib. Klasör ayrı indirilirse depo kökündeki
 
 ---
 
-**English summary.** Measurement and modelling of a Starship tower catch (Flight 16, Ship 43) from public footage. For an idealized vertical landing, propellant use depends only on landing time, and the minimum-time (hence minimum-propellant) landing is free fall followed by full thrust, also with decreasing mass; its lack of margin against ignition delay and thrust deficit is quantified. Without air forces, and if the turn is slow enough, the flip must overshoot the vertical to cancel the horizontal velocity it creates. Three numerical models relax the assumptions: vertical descent with engine failure (M1), planar rigid-body flip (M2) and contact with the arms (M3). From the video, the upward force during the two-engine burn is 1.28 times the weight [1.23–1.34], and the peak arm force measured after engine shutdown, over a window of about 0.3 s, is 1.23 times the weight [1.17–1.33]; a shorter impact peak would not be seen. Each comparison is labelled by how independent it is; the arm model needs a higher final thrust than the plume shock spacing suggests, and this difference remains open. Vehicle mass, propellant use and arm stiffness cannot be determined from this footage. 23 theorems are formally proved in Lean 4 with Mathlib. The work has not been peer reviewed and is not affiliated with SpaceX. License: code MIT, other content CC BY 4.0.
+**English summary.** Measurement and modelling of a Starship tower catch (Flight 16, Ship 43) from public footage. For an idealized vertical landing, propellant use depends only on landing time, and the minimum-time (hence minimum-propellant) landing is free fall followed by full thrust, also with decreasing mass; its lack of margin against ignition delay and thrust deficit is quantified. Without air forces, and if the turn is slow enough, the flip must overshoot the vertical to cancel the horizontal velocity it creates. Three numerical models relax the assumptions: vertical descent with engine failure (M1), planar rigid-body flip (M2) and contact with the arms (M3). In the footage, the upward force during the two-engine burn is 1.28 times the weight [1.23–1.34], and the peak arm force measured after engine shutdown, over a window of about 0.3 s, is 1.23 times the weight [1.17–1.33]; a shorter impact peak would not be seen. Each comparison is labelled by how independent it is; the arm model needs a higher final thrust than the plume shock spacing suggests, and this difference remains open. Vehicle mass, propellant use and arm stiffness cannot be determined from this footage. 23 theorems are formally proved in Lean 4 with Mathlib. The work has not been peer reviewed and is not affiliated with SpaceX. License: code MIT, other content CC BY 4.0.

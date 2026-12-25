@@ -1,4 +1,4 @@
-"""Starship'in kuleyle yakalanmasi: sekiller ve hizli denetimler.
+"""Starship ust kademesinin kule kollariyla yakalanmasi: sekiller ve hizli denetimler.
 
 python solve.py            PNG'ler + GIF
 python solve.py --no-gif   yalnizca PNG'ler
@@ -21,7 +21,7 @@ from common import style as st  # noqa: E402
 
 OUT = HERE / "output"
 SONUC = HERE / "sim" / "sonuc"
-ATES = 3.4                       # videoda atesleme (s)
+ATES = 3.4                       # atesleme, kayit zamani (s)
 IZ = "#FFC857"                   # vurgu: olcum noktalari
 
 YOL = {k: {a: np.array(b) for a, b in v.items()} for k, v in json.loads((SONUC / "yollar.json").read_text()).items()}
@@ -89,13 +89,13 @@ def sutun(fig, baslik, alt, adimlar, notlar=()):
 
 
 ANA = [
-    ("Soru", ["Gemi kuleye nasıl iner, kollar ne kadar yük taşır?"], []),
-    ("Yakıt", ["Aynı başlangıçtan yakıtı yalnız iniş süresi belirler:"], [r"$c\,\ln(m_0/m_f)=v_0+g\,t_f$"]),
-    ("Ters yatma", ["Dönüşte kazanılan yatay hızı silmek için gemi", "dikeyi aşıp ters yöne yatar."], []),
-    ("Fren", ["Videodan: iki motorla yukarı kuvvet, ağırlığın", "1.28 katı [1.23–1.34]."], []),
-    ("Yakalama", ["Motorlar sönünce kollarda ölçülen en büyük", "kuvvet, ağırlığın 1.23 katı [1.17–1.33]."], []),
+    ("Soru", ["En az yakıtlı iniş hangisidir, kollara ne kadar", "yük biner?"], []),
+    ("Yakıt", ["Başlangıç koşulları aynıysa yakıt yalnız iniş", "süresine bağlıdır:"], [r"$c\,\ln(m_0/m_f)=v_0+g\,t_f$"]),
+    ("Ters yatma", ["Yatay hızın sıfırlanması, havasız modelde", "gövdenin dikeyi aşmasını gerektirir."], []),
+    ("Fren", ["İki motorla ölçülen kuvvet/ağırlık oranı", "1.28 [1.23–1.34]."], []),
+    ("Yakalama", ["Motorlar kapalıyken en büyük kol kuvveti/ağırlık", "1.23 [1.17–1.33], yaklaşık 0.3 s pencerede."], []),
 ]
-ANA_NOT = ["Yol: ölçümle uyumlu model çözümü; üst bölümü videodan ölçülmedi.", "Flight 16 (Ship 43), SpaceX'in 23.12.2026 videosu."]
+ANA_NOT = ["Yörünge: ölçümle uyumlu model çözümü; üst bölümü ölçülmedi.", "Ölçüm: Flight 16 (Ship 43) görüntü kaydı, SpaceX, 23.12.2026."]
 
 
 def ana_sekil():
@@ -109,7 +109,7 @@ def ana_sekil():
         yaz(ax, f("x", t) + dx, f("z", t) + 8, f"{t:g} s", st.MUTED)
     ax.fill(*gemi(0, f("z", 17.8), 0), color=st.INK, lw=0)
     yaz(ax, 40, 62, "17.8 s", st.MUTED)
-    sutun(fig, "Kuleyle yakalama", "Starship iner, kule havada tutar", ANA, ANA_NOT)
+    sutun(fig, "Kule kollarıyla yakalama", "Starship üst kademesi: iniş dinamiği ve kol yükü", ANA, ANA_NOT)
     st.save_png(fig, OUT / "tower-catch.png")
 
 
@@ -122,7 +122,7 @@ def donus_gif():
     g = ax.fill([0, 0, 0], [0, 0, 0], color=st.INK, lw=0, zorder=3)[0]
     a = ax.fill([0, 0, 0], [0, 0, 0], color=IZ, lw=0, zorder=2)[0]
     d = yaz(ax, 170, 800, "", size=20, va="top")
-    sutun(fig, "Kuleyle yakalama", "Starship iner, kule havada tutar", ANA, ANA_NOT)
+    sutun(fig, "Kule kollarıyla yakalama", "Starship üst kademesi: iniş dinamiği ve kol yükü", ANA, ANA_NOT)
 
     def kare(i):
         t = min(i / 20 * 1.5, 17.8)
@@ -163,14 +163,14 @@ def fren_sekli():
     ax.plot(*yol.T, color=st.MUTED, lw=2, ls="--")
     k = t >= 14.4
     ax.errorbar(t[k][:16] - 14.4, H[k][:16], yerr=2 * OLC["sH"][k][:16], fmt="o", color=IZ, ms=6, lw=1.4, zorder=4)
-    yaz(ax, 3.9, 38, "videodan ölçüm (±2σ)", IZ)
+    yaz(ax, 3.9, 38, "ölçüm (±2σ)", IZ)
     yaz(ax, 3.9, 32, "model, ölçülen yavaşlama")
     yaz(ax, 0.15, 14, "en kısa iniş\n(Teorem 4)", st.MUTED)
-    sutun(fig, "Son 77 metre", "Neden daha sert frenlemiyor?", [
+    sutun(fig, "Son 77 metre", "Fren ivmesi ve motor arızası", [
         ("En kısa iniş", ["Serbest düşüş, sonra tam itki: 3.2 s, 2.2 t yakıt."], []),
         ("Bedeli", ["Ateşleme 0.1 s gecikirse 60 m/s'den inen gemi", "kollara 15 m/s ile varır."], [r"$v_c=\sqrt{A\,\delta\,(2v_i+g\,\delta)}$"]),
         ("Ölçülen iniş", ["7.7 s, modelde 4.0 t yakıt. Ortalama", "yavaşlama 2.76 m/s²."], []),
-        ("Motor arızasına pay", ["En düşük itki %25 ise ölçülen frende arızalı", "inişlerin %2'si, 8 m/s² frende %50'si kollara", "3 m/s'den hızlı varır."], []),
+        ("Motor arızası", ["En düşük itki %25 ise ölçülen frende arızalı", "inişlerin %2'si, 8 m/s² frende %50'si kollara", "3 m/s'den hızlı varır."], []),
     ], ["Model 140 t alır; başlangıç ve yavaşlama ölçümdendir.", "En düşük itki %35 dolayındaysa yavaş fren seçim değil,", "motorun alt sınırıdır. Veri ikisini ayıramaz."])
     st.save_png(fig, OUT / "landing-burn.png")
     return d, r
@@ -182,16 +182,16 @@ def egim_sekli():
     for k, ls, c, lw in (("A", ":", st.MUTED, 2), ("B", "--", st.MUTED, 2), ("C", "-", st.INK, 2.8)):
         ax.plot(YOL[k]["t"], np.degrees(YOL[k]["aci"]), ls=ls, color=c, lw=lw)
     ax.plot(OLC["t"] - ATES, -OLC["egim"], "o", color=IZ, ms=6, zorder=4)
-    yaz(ax, 8.6, 62, "videodan eğimin büyüklüğü", IZ)
+    yaz(ax, 8.6, 62, "ölçüm: eğimin büyüklüğü, −|φ|", IZ)
     yaz(ax, 8.6, 54, "C: ölçümle uyumlu")
     yaz(ax, 8.6, 46, "B: ters yatması en az (kesik)", st.MUTED)
     yaz(ax, 8.6, 38, "A: eğim koşulu yok (noktalı)", st.MUTED)
-    sutun(fig, "Dikeyi aşmak", "Gemi neden ters yöne yatar?", [
+    sutun(fig, "Dikeyin aşılması", "Dönüşte yatay hızın sıfırlanması", [
         ("Yatay hız", ["İtki, dönüşün başında gemiyi burnunun", "yönüne iter."], [r"$\dot v_x=\frac{T}{m}\sin(\varphi+\delta)$"]),
         ("Teorem", ["Hava yoksa, dönüş yeterince yavaşsa ve yatay hız", "sonda sıfırsa bir an φ < 0 olur."], []),
-        ("Ne kadar?", ["Zorunluluk büyüklüğü belirlemez: aynı sürelerde", "5° de olur (B), 22° de (C)."], []),
+        ("Büyüklük", ["Zorunluluk büyüklüğü belirlemez: aynı sürelerde", "5° de olur (B), 22° de (C)."], []),
         ("Bedeli", ["Dönüş, dik inişe göre yaklaşık 1.8 t yakıt ve", "315 m yükseklik ister."], []),
-    ], ["Videoda eğimin yönü değil, yalnız büyüklüğü karşılaştırıldı.", "A uçuşu anlatmaz: 11. saniyede 29° eğik olurdu, ölçülen 7.5°."])
+    ], ["Ölçümle eğimin yönü değil, yalnız büyüklüğü karşılaştırıldı.", "A uçuşu anlatmaz: 11. saniyede 29° eğik olurdu, ölçülen 7.5°."])
     st.save_png(fig, OUT / "flip.png")
 
 
@@ -206,25 +206,25 @@ def temas_sekli():
     j = z < 23.6
     fig = st.canvas()
     a = eksen(fig, (170, 120, 790, 365), (21, 24.2), (-0.9, 1.9), [], (0, 1), "", "yükseklik (m)")
-    b = eksen(fig, (170, 450, 790, 740), (21, 24.2), (-0.05, 1.75), (21, 22, 23, 24), (0, 0.5, 1, 1.5), "video zamanı (s)", "yukarı kuvvet / ağırlık")
+    b = eksen(fig, (170, 450, 790, 740), (21, 24.2), (-0.05, 1.75), (21, 22, 23, 24), (0, 0.5, 1, 1.5), "kayıt zamanı (s)", "yukarı kuvvet / ağırlık")
     for x in (a, b):
         x.axvspan(22.2, 22.5, color=st.FAINT, alpha=0.35, lw=0)
     a.plot(T[k][::3], y0 - Y[k][::3], "o", color=IZ, ms=3.5)
     a.plot(z[j], y0 - M3["zener_y"][1][j], color=st.INK, lw=2)
     yaz(a, 22.35, 1.55, "son motor\nsöner", st.MUTED, ha="center")
-    yaz(a, 22.75, 1.0, "videodan", IZ)
+    yaz(a, 22.75, 1.0, "ölçüm", IZ)
     yaz(a, 22.75, 0.55, "model")
     b.plot(T[k], F[k], color=IZ, lw=2)
     b.fill_between(z, M3["zener_N"][0], M3["zener_N"][2], color=st.INK, alpha=0.18, lw=0)
     b.plot(z, M3["zener_N"][1], color=st.INK, lw=2.4)
-    yaz(b, 21.05, 1.42, "toplam, videodan", IZ)
-    yaz(b, 23.05, 0.62, "kollar, model\n(%95 aralık)")
-    sutun(fig, "Kollara oturma", "Motor bırakır, kollar devralır", [
+    yaz(b, 22.95, 1.55, "toplam kuvvet, ölçüm", IZ)
+    yaz(b, 23.05, 0.62, "kol kuvveti, model\n(%95 aralık)")
+    sutun(fig, "Kollara oturma", "Yükün motordan kollara geçişi", [
         ("Ölçüm", ["Gövdede 500 nokta, saniyede 60 kare."], []),
         ("Durma", ["Gemi 22.2 s'de neredeyse durur, son motor", "sönerken yeniden iner: yaklaşık 0.6 m."], []),
-        ("En büyük yük", ["Motorlar sönükken ölçülen (0.3 s'lik pencere):", "ağırlığın 1.23 katı [1.17–1.33]."], []),
+        ("En büyük yük", ["Motorlar kapalıyken kol kuvveti/ağırlık 1.23", "[1.17–1.33], yaklaşık 0.3 s pencerede."], []),
         ("Sönüm", ["Motor birden kapansa ve sönüm olmasaydı"], [r"$N_{\max}/mg=1+\sqrt{1+v^2/(g\,x_s)}\;\geq\;2$"]),
-    ], ["Model: iki yay ve bir sönümleyici; özellikleri videodan geriye", "gidilerek bulundu, sertlik iyi belirlenmiyor. Temasın 21.9 s'de", "başlaması, itkinin 21.85 s'den sonra azalmasına bağlı."])
+    ], ["Model: iki yay ve bir sönümleyici; özellikleri ters problemden", "kestirildi, sertlik iyi belirlenmiyor. Temasın 21.9 s'de", "başlaması, itkinin 21.85 s'den sonra azalmasına bağlı."])
     st.save_png(fig, OUT / "catch.png")
     i = T > 22.55
     return F[i].max(), np.interp(23.6, T, Y) - y0
