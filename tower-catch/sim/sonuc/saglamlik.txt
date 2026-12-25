@@ -1,0 +1,36 @@
+M2, C cozumu: 40 baslangic, kosullari saglayan 12, en iyi amac degeri 0.1993, ona %2 icinde varan 9; bunlarda ters yatma 21.9-22.5 derece
+  kosullari saglayan butun cozumlerde: ters yatma 18.6-23.2 derece, atesleme yuksekligi 767-838 m, yakit 11.1-11.6 t
+M3, kv: 240 yuruyucu, saklanan bolum 20000 adim
+  lk1  otokorelasyon suresi >=  6846 adim, etkin ornek ~701, dort parcada R-hat 1.0000
+  lk2  otokorelasyon suresi    140 adim, etkin ornek ~34340, dort parcada R-hat 1.0000
+  lc   otokorelasyon suresi >= 10536 adim, etkin ornek ~456, dort parcada R-hat 1.0001
+  yt   otokorelasyon suresi >= 26927 adim, etkin ornek ~178, dort parcada R-hat 1.0001
+  y0   otokorelasyon suresi    131 adim, etkin ornek ~36703, dort parcada R-hat 1.0001
+  v0   otokorelasyon suresi    171 adim, etkin ornek ~28114, dort parcada R-hat 1.0001
+  ol   otokorelasyon suresi >=  6084 adim, etkin ornek ~789, dort parcada R-hat 1.0000
+  ta   otokorelasyon suresi    141 adim, etkin ornek ~33939, dort parcada R-hat 1.0000
+  tb   otokorelasyon suresi    131 adim, etkin ornek ~36517, dort parcada R-hat 1.0001
+  n    otokorelasyon suresi    241 adim, etkin ornek ~19881, dort parcada R-hat 1.0000
+  olc  otokorelasyon suresi    137 adim, etkin ornek ~34965, dort parcada R-hat 1.0000
+  agirlik altinda cokme (m)  0.708 [0.590, 0.883] | ilk yari 0.708 [0.589, 0.883] | ikinci yari 0.709 [0.590, 0.883]
+  temas ani (kayit s)        21.967 [21.867, 22.042] | ilk yari 21.967 [21.867, 22.042] | ikinci yari 21.967 [21.862, 22.042]
+  temas hizi (m/s)           1.143 [0.833, 1.674] | ilk yari 1.143 [0.833, 1.669] | ikinci yari 1.144 [0.832, 1.679]
+  en buyuk kol yuku/agirlik  1.106 [1.070, 1.446] | ilk yari 1.106 [1.070, 1.447] | ikinci yari 1.106 [1.070, 1.445]
+  kollarin payi 21.9-22.2 s  0.269 [0.176, 0.387] | ilk yari 0.269 [0.176, 0.386] | ikinci yari 0.269 [0.175, 0.388]
+M3, zener: 240 yuruyucu, saklanan bolum 20000 adim
+  lk1  otokorelasyon suresi   1631 adim, etkin ornek ~2942, dort parcada R-hat 1.0001
+  lk2  otokorelasyon suresi    524 adim, etkin ornek ~9166, dort parcada R-hat 1.0001
+  lc   otokorelasyon suresi >= 13624 adim, etkin ornek ~352, dort parcada R-hat 1.0002
+  yt   otokorelasyon suresi >= 29053 adim, etkin ornek ~165, dort parcada R-hat 1.0001
+  y0   otokorelasyon suresi    265 adim, etkin ornek ~18088, dort parcada R-hat 1.0000
+  v0   otokorelasyon suresi >=  4452 adim, etkin ornek ~1078, dort parcada R-hat 1.0000
+  ol   otokorelasyon suresi >= 10096 adim, etkin ornek ~475, dort parcada R-hat 1.0000
+  ta   otokorelasyon suresi    321 adim, etkin ornek ~14975, dort parcada R-hat 1.0001
+  tb   otokorelasyon suresi    306 adim, etkin ornek ~15696, dort parcada R-hat 1.0000
+  n    otokorelasyon suresi >=  4886 adim, etkin ornek ~982, dort parcada R-hat 1.0000
+  olc  otokorelasyon suresi    260 adim, etkin ornek ~18431, dort parcada R-hat 1.0000
+  agirlik altinda cokme (m)  0.927 [0.650, 3.762] | ilk yari 0.925 [0.649, 3.707] | ikinci yari 0.929 [0.651, 3.819]
+  temas ani (kayit s)        21.922 [21.852, 22.002] | ilk yari 21.922 [21.852, 22.002] | ikinci yari 21.922 [21.852, 22.002]
+  temas hizi (m/s)           1.204 [0.892, 1.586] | ilk yari 1.204 [0.894, 1.588] | ikinci yari 1.203 [0.891, 1.583]
+  en buyuk kol yuku/agirlik  1.257 [1.079, 1.348] | ilk yari 1.256 [1.079, 1.348] | ikinci yari 1.257 [1.079, 1.348]
+  kollarin payi 21.9-22.2 s  0.317 [0.200, 0.438] | ilk yari 0.317 [0.200, 0.439] | ikinci yari 0.317 [0.199, 0.436]

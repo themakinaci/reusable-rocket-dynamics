@@ -402,7 +402,7 @@ Her satırda karşılaştırmanın ne kadar değer taşıdığı yazılır:
 
 **Bu veriyle belirlenemeyen:**
 - Geminin kütlesi, yaktığı yakıt, motor başına itki yüzdesi. Kuvvet/ağırlık oranından yalnız kütleye bağlı bir ilişki çıkar: 250 tf için 126 t'da %32, 140 t'da %36, 150 t'da %38.
-- Kolların sertliği (ağırlık altında çökme iki yayda 0.7–2.8 m).
+- Kolların sertliği (ağırlık altında çökme iki yayda 0.7–3.8 m).
 - Yaklaşık 0.3 s'den kısa bir çarpma darbesi olup olmadığı.
 - SpaceX'in denetim yöntemi ya da tasarım gerekçesi.
 
@@ -451,12 +451,13 @@ python sim/olcum.py          # alçalmanın ölçümü, yaklaşık 5 dakika
 python sim/calistir_m1.py    # yaklaşık 40 s
 python sim/calistir_m2.py    # yaklaşık yarım saat (iki çekirdek)
 python sim/calistir_m3.py    # yaklaşık 20 dakika (iki çekirdek)
+python sim/saglamlik.py      # M2 ve M3 sağlamlık denetimi, yaklaşık 15 dakika
 python sim/olcum_temas.py video.mp4    # son saniyelerin ölçümü; opencv ve ffmpeg gerekir
 
 cd lean && lake exe cache get && lake build
 ```
 
-Gerekenler: numpy, scipy, matplotlib. Klasör ayrı indirilirse depo kökündeki `common/` de gerekir. Görüntü kaydı SpaceX'e aittir, depoda yoktur; bağlantısı kaynaklardadır [6]. Kayıttan okunan değerler `sim/olcum_veri.json` ve `sim/olcum_temas.json` içindedir. `solve.py` uzun hesapları yinelemez, `sim/sonuc/` altındaki çıktıları çizer.
+Gerekenler: numpy, scipy, matplotlib (sonuçlar Python 3.13, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2 ile üretildi). Klasör ayrı indirilirse depo kökündeki `common/` de gerekir. Görüntü kaydı SpaceX'e aittir, depoda yoktur; bağlantısı kaynaklardadır [6]. Kayıttan okunan değerler `sim/olcum_veri.json` ve `sim/olcum_temas.json` içindedir. `solve.py` uzun hesapları yinelemez, `sim/sonuc/` altındaki çıktıları çizer.
 
 ## Kaynaklar
 1. "Using Starship to send heavy payloads directly to Europa", Scientific Reports (2026), Ek B. https://www.nature.com/articles/s41598-026-82470-1
