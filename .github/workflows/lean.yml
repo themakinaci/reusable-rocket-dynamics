@@ -1,0 +1,27 @@
+name: lean
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/lean/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["**/lean/**", ".github/workflows/lean.yml"]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - tower-catch/lean
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: ${{ matrix.project }}
+          use-mathlib-cache: true
+          test: false
+          lint: false
+      - name: sorry denetimi
+        run: "! grep -rnw --include='*.lean' --exclude-dir=.lake sorry ${{ matrix.project }}"

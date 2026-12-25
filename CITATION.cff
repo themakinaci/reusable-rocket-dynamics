@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Bu depodaki içeriği kullanırsanız lütfen aşağıdaki gibi atıf yapın. / If you use this work, please cite it as below."
+title: "reusable-rocket-dynamics: yeniden kullanılabilir roketlerin iniş dinamiği"
+type: software
+authors:
+  - name: themakinaci
+    website: "https://github.com/themakinaci"
+repository-code: "https://github.com/themakinaci/reusable-rocket-dynamics"
+license: MIT
+keywords:
+  - rocket landing
+  - flight dynamics
+  - optimal control
+  - image analysis
+  - inverse problem
+  - lean4

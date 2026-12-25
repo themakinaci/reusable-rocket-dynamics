@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parents[2]), str(HERE / "sim")]
+sys.path[:0] = [str(HERE.parent), str(HERE / "sim")]
 import model_m1 as M1  # noqa: E402
 from common import style as st  # noqa: E402
 
