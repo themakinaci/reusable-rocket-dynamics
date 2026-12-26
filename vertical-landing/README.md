@@ -7,7 +7,7 @@ En az yakıtlı düşey iniş, motorun bütün gücünü kullanır ve hataya yer
 **Sonuçlar** (h = 400 m, v₀ = 60 m/s, g = 9.81 m/s², en büyük itki ivmesi 2g)
 - 0.1 s geç ateşleme, yakalama düzeyine 17.29 m/s ile varmak demektir. Gereken itki 2.054g'dir; hiçbir denetleyici bunu 2g sınırıyla veremez.
 - Fren 1.7g'ye göre planlanıp itki geri beslemeyle ayarlanırsa 0.713 s'ye kadar gecikme giderilir.
-- Bu payın bedeli 1.57 s daha uzun iniş ve 126 t'lik örnek kütlede 0.58 t yakıttır.
+- Bu payın bedeli, gecikme olmadığında, 1.57 s daha uzun iniş ve 126 t'lik örnek kütlede 0.58 t yakıttır; gecikme arttıkça azalır.
 
 ## 1. Model
 
@@ -70,6 +70,20 @@ h_α ≤ h koşulu α ≥ 1.459 verir. α = 1.7 için δ_max = 0.713 s.
 
 Gecikme arttıkça fark azalır, çünkü geri besleme itkiyi yükseltir ve iniş kısalır. δ_max'ta iniş Durum A'nın kendisidir; pay da o anda biter.
 
+**Planlanan itkinin seçimi.** α küçüldükçe hem giderilebilen gecikme hem bedel büyür. Bedel gecikme yokken, A'ya göredir:
+
+| α | En büyük gecikme (s) | Ek süre (s) | Ek yakıt (t) |
+|---|---|---|---|
+| 1.459 | 1.596 | 4.025 | 1.47 |
+| 1.5 | 1.415 | 3.467 | 1.27 |
+| 1.6 | 1.033 | 2.386 | 0.87 |
+| 1.7 | 0.713 | 1.572 | 0.58 |
+| 1.8 | 0.441 | 0.936 | 0.34 |
+| 1.9 | 0.206 | 0.423 | 0.15 |
+| 2 | 0 | 0 | 0 |
+
+Tablo tek başına bir en iyi değer vermez; seçim, beklenen gecikmenin dağılımına bağlıdır.
+
 ## 3. Simulink modeli
 
 ![Blok şeması](simulink/model.png)
@@ -84,13 +98,14 @@ Model `kur_model.m` ile sıfırdan kurulur; `dusey_inis.slx` dosyası depoda de�
 | C | duruş anı (s) | 10.641 | 10.64131 |
 | C | itki (g) | 1.735 | 1.73495 |
 
-Durum C'nin son 1 mm'sinde v²/(2y) oranı 0/0'a yaklaşır ve itki sayısal olarak oynar; hız o anda 0.12 m/s'nin altındadır, sonuç değişmez. Ayrıntılı tablolar: [simulink/sonuc.md](simulink/sonuc.md)
+Durum C'nin son 1 mm'sinde v²/(2y) oranı 0/0'a yaklaşır ve itki sayısal olarak oynar; hız o anda en çok 0.12 m/s dolayındadır, sonuç değişmez. Ayrıntılı tablolar: [simulink/sonuc.md](simulink/sonuc.md)
 
 ## 4. Sınırlar
 
 - Uyuşma, denklemlerin doğru çözüldüğünü gösterir; gerçek aracı anlattıklarını göstermez.
 - 1.7g örnek bir seçimdir. Geri besleme yasası en basit seçenektir, herhangi bir aracın kullandığı yöntem olduğu söylenmez.
-- Motor sıfıra kadar kısılabilir ve anında tepki verir sayılmıştır. Gerçek motorların bir en düşük itkisi ve tepki süresi vardır.
+- En büyük itki ivmesi A sabit alınmıştır. En büyük itki sabitse yakıt harcandıkça A artar (bu örnekte iniş sonunda yaklaşık %5); bu etki harekete katılmamıştır.
+- Motor komuta anında uyar sayılmıştır, gerçek motorun tepki süresi vardır. Yanan motorun itkisi bu çözümlerde 1.7g'nin altına inmez; en düşük itki sınırının etkisi sınanmış değildir.
 - Yalnız ateşleme gecikmesi incelendi; rüzgar, itki eksiği ve ölçüm hatası yoktur.
 
 ## Çalıştırma
@@ -103,4 +118,4 @@ matlab -batch "kos_ve_sina"          # MATLAB R2026b, Simulink
 
 ---
 
-**English.** A drag-free vertical landing with maximum thrust acceleration 2g, solved by hand and in Simulink, from 400 m at 60 m/s with g = 9.81 m/s². Igniting 0.1 s late in the minimum-propellant landing gives a 17.29 m/s arrival, and no controller can recover it because the engine is already at full thrust. Planning the burn at 1.7g with the feedback law u = min(v²/(2y) + g, 2g) absorbs delays up to 0.713 s, at a cost of 1.57 s and 0.58 t of propellant for an example mass of 126 t and exhaust velocity of 3210 m/s.
+**English.** A drag-free vertical landing with maximum thrust acceleration 2g, solved by hand and in Simulink, from 400 m at 60 m/s with g = 9.81 m/s². Igniting 0.1 s late in the minimum-propellant landing gives a 17.29 m/s arrival, and no controller can recover it because the engine is already at full thrust. Planning the burn at 1.7g with the feedback law u = min(v²/(2y) + g, 2g) absorbs delays up to 0.713 s, at a cost of at most 1.57 s and 0.58 t of propellant for an example mass of 126 t and exhaust velocity of 3210 m/s.
