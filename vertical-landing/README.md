@@ -4,7 +4,7 @@
 
 En az yakıtlı düşey iniş, motorun bütün gücünü kullanır ve hataya yer bırakmaz. Bu çalışma iki soruya cevap arar: Motor geç ateşlenirse ne olur, geri besleme bunu ne zaman düzeltebilir? Problem elle çözülür, Simulink'te blok şeması olarak kurulur ve iki sonuç karşılaştırılır.
 
-**Sonuçlar** (h = 400 m, v₀ = 60 m/s, en büyük itki ivmesi 2g)
+**Sonuçlar** (h = 400 m, v₀ = 60 m/s, g = 9.81 m/s², en büyük itki ivmesi 2g)
 - 0.1 s geç ateşleme, yakalama düzeyine 17.29 m/s ile varmak demektir. Gereken itki 2.054g'dir; hiçbir denetleyici bunu 2g sınırıyla veremez.
 - Fren 1.7g'ye göre planlanıp itki geri beslemeyle ayarlanırsa 0.713 s'ye kadar gecikme giderilir.
 - Bu payın bedeli 1.57 s daha uzun iniş ve 126 t'lik örnek kütlede 0.58 t yakıttır.
@@ -50,7 +50,7 @@ a' = \frac{2vv'}{2y} - \frac{v^2y'}{2y^2} = -\frac{av}{y} + \frac{av}{y} = 0
 
 olur: İtki, gecikmeden sonra bulduğu değerde sabit kalır. Durum C'de bu değer 1.735g, duruş 10.641 s'dir.
 
-**Payın sınırı.** Tam itki h_b'nin üstünde yeter, altında yetmez. αg'ye göre planlanan ateşleme yüksekliğinden h_b'ye düşüş süresi, giderilebilen en büyük gecikmedir:
+**Payın sınırı.** Tam itki h_b'nin üstünde yeter, altında yetmez. αg'ye göre planlanan ateşleme yüksekliği h_α = E₀/(2αg)'dir. Oradan h_b'ye düşüş süresi, giderilebilen en büyük gecikmedir:
 
 ```math
 \delta_{max} = \frac{v_i(A) - v_i(\alpha g)}{g}
@@ -96,11 +96,11 @@ Durum C'nin son 1 mm'sinde v²/(2y) oranı 0/0'a yaklaşır ve itki sayısal ola
 ## Çalıştırma
 
 ```
-python solve.py                      # kapalı çözüm, ayrı sayısal çözüm, Simulink değerleri
+python solve.py                      # kapalı çözümü ayrı sayısal çözümle ve sonuc.md ile karşılaştırır
 cd simulink
 matlab -batch "kos_ve_sina"          # MATLAB R2026b, Simulink
 ```
 
 ---
 
-**English.** A drag-free vertical landing with maximum thrust acceleration 2g, solved by hand and in Simulink. Igniting 0.1 s late in the minimum-propellant landing gives a 17.29 m/s arrival, and no controller can recover it because the engine is already at full thrust. Planning the burn at 1.7g with the feedback law u = min(v²/(2y) + g, 2g) absorbs delays up to 0.713 s, at a cost of 1.57 s and 0.58 t of propellant for an example mass of 126 t.
+**English.** A drag-free vertical landing with maximum thrust acceleration 2g, solved by hand and in Simulink, from 400 m at 60 m/s with g = 9.81 m/s². Igniting 0.1 s late in the minimum-propellant landing gives a 17.29 m/s arrival, and no controller can recover it because the engine is already at full thrust. Planning the burn at 1.7g with the feedback law u = min(v²/(2y) + g, 2g) absorbs delays up to 0.713 s, at a cost of 1.57 s and 0.58 t of propellant for an example mass of 126 t and exhaust velocity of 3210 m/s.

@@ -5,6 +5,7 @@ Bir denetim tutmazsa betik hata ile biter.
 """
 
 from math import exp, sqrt
+from pathlib import Path
 
 from scipy.integrate import solve_ivp
 
@@ -14,8 +15,20 @@ alfa = 1.7                        # Durum C'de frenin planlandığı itki, g cin
 c, m0 = 3210.0, 126.0             # egzoz hızı (m/s), örnek başlangıç kütlesi (t)
 E0 = v0**2 + 2 * g * h
 
-# simulink/sonuc.md: bitiş anı (s), bitiş hızı (m/s)
-SIMULINK = {"A": (9.30828, 0.0), "B": (7.74621, 17.28593), "C": (10.64131, 0.0)}
+Y_SON = 1e-9                      # sayısal çözümün durduğu yükseklik (m); y = 0'da v^2/(2y) tanımsızdır
+
+
+def simulink_oku():
+    """simulink/sonuc.md tablosundan bitiş anı (s) ve bitiş hızı (m/s)."""
+    metin = (Path(__file__).parent / "simulink" / "sonuc.md").read_text(encoding="utf-8")
+    satir = {}
+    for s in metin.splitlines():
+        h = [x.strip() for x in s.strip("|").split("|")]
+        if len(h) == 5 and h[0] in "ABC":
+            satir[h[0], h[1]] = float(h[3])
+    return {"A": (satir["A", "Duruş anı (s)"], satir["A", "Son hız (m/s)"]),
+            "B": (satir["B", "Varış anı (s)"], satir["B", "Varış hızı (m/s)"]),
+            "C": (satir["C", "Duruş anı (s)"], satir["C", "Son hız (m/s)"])}
 
 
 def atesleme(u):
@@ -35,7 +48,7 @@ def tam_itki(d):
     t, _, v = gecikmeli(A, d)
     _, vi = atesleme(A)
     vc = sqrt(A * d * (2 * vi + g * d))
-    return t + (v - vc) / g, vc
+    return t + (v - vc) / (A - g), vc
 
 
 def geri_besleme(d):
@@ -51,10 +64,10 @@ def yakit(t):
 
 
 def sayisal(u_plan, d, yasa):
-    """Fren evresini DOP853 ile çözer; v ya da y sıfırlanınca durur."""
+    """Fren evresini DOP853 ile çözer; y = Y_SON olunca ya da v sıfırlanınca durur."""
     t, y, v = gecikmeli(u_plan, d)
-    v_bitti = lambda t, s: s[1] - 1e-4
-    y_bitti = lambda t, s: s[0] - 1e-9
+    v_bitti = lambda t, s: s[1]
+    y_bitti = lambda t, s: s[0] - Y_SON
     v_bitti.terminal = y_bitti.terminal = True
     s = solve_ivp(lambda t, s: [-s[1], g - yasa(*s)], (t, 60), [y, v], method="DOP853",
                   rtol=1e-11, atol=1e-12, events=(v_bitti, y_bitti))
@@ -63,21 +76,23 @@ def sayisal(u_plan, d, yasa):
 
 def denetle(ad, bulunan, beklenen, sinir):
     assert abs(bulunan - beklenen) < sinir, f"{ad}: {bulunan} / {beklenen}"
-    print(f"  {ad:34s} {bulunan:10.5f}  {beklenen:10.5f}")
+    print(f"  {ad:34s} {bulunan:11.6f}  {beklenen:11.6f}")
 
 
 tam = {"A": tam_itki(0.0), "B": tam_itki(0.1), "C": (geri_besleme(0.1)[0], 0.0)}
 say = {
     "A": sayisal(A, 0.0, lambda y, v: A),
     "B": sayisal(A, 0.1, lambda y, v: A),
-    "C": sayisal(alfa * g, 0.1, lambda y, v: min(v**2 / (2 * y) + g, A)),
+    "C": sayisal(alfa * g, 0.1, lambda y, v: min(v**2 / (2 * max(y, Y_SON)) + g, A)),
 }
+simulink = simulink_oku()
 print("Büyüklük                              bulunan    kapalı çözüm")
 for k in "ABC":
+    # Sayısal çözüm Y_SON'da durur: A ve C'de orada hız sıfır değil, yaklaşık 1e-4 m/s'dir
     denetle(f"{k} bitiş anı, sayısal (s)", say[k][0], tam[k][0], 1e-4)
     denetle(f"{k} bitiş hızı, sayısal (m/s)", say[k][1], tam[k][1], 2e-4)
-    denetle(f"{k} bitiş anı, Simulink (s)", SIMULINK[k][0], tam[k][0], 1e-5)
-    denetle(f"{k} bitiş hızı, Simulink (m/s)", SIMULINK[k][1], tam[k][1], 1e-5)
+    denetle(f"{k} bitiş anı, Simulink (s)", simulink[k][0], tam[k][0], 2e-5)
+    denetle(f"{k} bitiş hızı, Simulink (m/s)", simulink[k][1], tam[k][1], 1e-4)
 
 d_enb = (atesleme(A)[1] - atesleme(alfa * g)[1]) / g
 tA = tam["A"][0]

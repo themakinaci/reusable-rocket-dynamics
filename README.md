@@ -96,7 +96,7 @@ cd tower-catch        # ya da vertical-landing
 python solve.py
 ```
 
-`solve.py` kayıtlı sonuçları çizer ve formülleri denetler; uzun hesaplar `sim/` altındadır. Her commit'te GitHub Actions `solve.py` dosyalarını çalıştırır; Lean klasörü değiştiğinde ispatlar derlenir ve `sorry` bulunmadığı denetlenir.
+`tower-catch/solve.py` kayıtlı sonuçları çizer ve formülleri denetler, uzun hesaplar `sim/` altındadır; `vertical-landing/solve.py` elle çözümü sayısal çözüm ve Simulink sonucuyla karşılaştırır. Her commit'te GitHub Actions `solve.py` dosyalarını çalıştırır; Lean klasörü değiştiğinde ispatlar derlenir ve `sorry` bulunmadığı denetlenir.
 
 ```
 common/              ortak çizim düzeni
@@ -109,7 +109,7 @@ tower-catch/
 vertical-landing/
   README.md          elle çözüm, karşılaştırma, sınırlar
   solve.py           kapalı çözüm ve sayısal denetim
-  simulink/          model, kurma ve sınama betikleri, sonuçlar
+  simulink/          modeli kuran ve sınayan betikler, sonuçlar, görüntüler
 ```
 
 ## Lisans
