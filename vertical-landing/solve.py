@@ -88,7 +88,7 @@ say = {
 simulink = simulink_oku()
 print("Büyüklük                              bulunan    kapalı çözüm")
 for k in "ABC":
-    # Sayısal çözüm Y_SON'da durur: A ve C'de orada hız sıfır değil, yaklaşık 1e-4 m/s'dir
+    # Durum C'de çözüm Y_SON'da durur; orada kalan hız sqrt(2 a Y_SON), yaklaşık 1.2e-4 m/s'dir
     denetle(f"{k} bitiş anı, sayısal (s)", say[k][0], tam[k][0], 1e-4)
     denetle(f"{k} bitiş hızı, sayısal (m/s)", say[k][1], tam[k][1], 2e-4)
     denetle(f"{k} bitiş anı, Simulink (s)", simulink[k][0], tam[k][0], 2e-5)
