@@ -69,7 +69,13 @@ Bir kez integral alınır ($\int_0^s u = A[s - \tau(1 - e^{-s/\tau})]$):
 v(s) = v_b + g s - A\left[s - \tau(1 - e^{-s/\tau})\right]
 ```
 
-Bir kez daha integral alınır ($\int_0^s [\sigma - \tau + \tau e^{-\sigma/\tau}]d\sigma = s^2/2 - \tau s + \tau^2(1 - e^{-s/\tau})$):
+Bir kez daha integral alınır. Üstel terimin iki katlı integrali
+
+```math
+\int_0^s [\sigma - \tau + \tau e^{-\sigma/\tau}]d\sigma = s^2/2 - \tau s + \tau^2(1 - e^{-s/\tau})
+```
+
+olduğundan
 
 ```math
 y(s) = h_b - v_b s - \tfrac{1}{2} g s^2 + A\left[\tfrac{1}{2}s^2 - \tau s + \tau^2(1 - e^{-s/\tau})\right]
