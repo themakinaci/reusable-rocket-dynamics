@@ -7,3 +7,6 @@ Thumbs.db
 *.slxc
 slprj/
 *.asv
+engine-response/matlab/**/*.mat
+engine-response/matlab/ILERLEME.md
+engine-response/matlab/yorunge/asama4_alfa1.7_ilk200.csv

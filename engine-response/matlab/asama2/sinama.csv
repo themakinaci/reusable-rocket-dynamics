@@ -1,0 +1,27 @@
+asama,sinama,beklenen,bulunan,sinir,sonuc
+2a,"bitiş yüksekliği, kapalı çözüm (m)",0,2.11770603997489e-12,0.0001,tuttu
+2a,"bitiş hızı, kapalı çözüm (m/s)",0,-3.70011096414991e-16,0.001,tuttu
+2a,"bitiş anı, kapalı çözüm (s)",9.07885368649592,9.07885368649583,0.001,tuttu
+2a,"yakıt, kapalı çözüm (kg)",5717.31719836784,5717.31719836704,0.5,tuttu
+2b,"bitiş yüksekliği, kapalı çözüm (m)",0,-3.28935709410824e-15,0.0001,tuttu
+2b,"bitiş hızı, kapalı çözüm (m/s)",17.8399832820715,17.8399832820747,0.001,tuttu
+2b,"bitiş anı, kapalı çözüm (s)",7.59421712531252,7.59421712531223,0.001,tuttu
+2b,"yakıt, kapalı çözüm (kg)",4496.93971063179,4496.939710631,0.5,tuttu
+2c,"bitiş yüksekliği, kapalı çözüm (m)",8.76075885654916,8.76075885654359,0.0001,tuttu
+2c,"bitiş hızı, kapalı çözüm (m/s)",0,-1.20042864537595e-12,0.001,tuttu
+2c,"bitiş anı, kapalı çözüm (s)",8.96597489139444,8.96597489139453,0.001,tuttu
+2c,"yakıt, kapalı çözüm (kg)",5675.81660018107,5675.81660018041,0.5,tuttu
+2d,"bitiş yüksekliği, kapalı çözüm (m)",0,-1.48391662738402e-18,0.0001,tuttu
+2d,"bitiş hızı, kapalı çözüm (m/s)",0,7.28814671978105e-05,0.001,tuttu
+2d,"bitiş anı, kapalı çözüm (s)",10.6413156925919,10.641309773071,0.001,tuttu
+2d,"yakıt, kapalı çözüm (kg)",6290.29801357952,6290.29313002063,0.5,tuttu
+2a,"c ln(m0/m_f) = v0 + g t_f - v_f (m/s)",149.063554664524,149.063554664504,1e-05,tuttu
+2b,"c ln(m0/m_f) = v0 + g t_f - v_f (m/s)",116.659286717238,116.659286717223,1e-05,tuttu
+2c,"c ln(m0/m_f) = v0 + g t_f - v_f (m/s)",147.956213684582,147.956213684562,1e-05,tuttu
+2d,"c ln(m0/m_f) = v0 + g t_f - v_f (m/s)",164.391175992359,164.391175992336,1e-05,tuttu
+2d,"sabit kütleli Durum C ile en büyük y farkı (m)",0,1.1455079207412e-07,0.001,tuttu
+2d,"sabit kütleli Durum C ile en büyük v farkı (m/s)",0,4.29095783370471e-07,0.001,tuttu
+2,"Simulink-ode45 en büyük bitiş hızı farkı (m/s)",0,4.76196901730042e-08,0.001,tuttu
+2,"Simulink-ode45 en büyük bitiş anı farkı (s)",0,6.87115342401512e-08,0.001,tuttu
+2,"Simulink-ode45 en büyük bitiş yüksekliği farkı (m)",0,2.1209700662439e-12,0.001,tuttu
+2,"Kaçırılan yere değme sayısı",0,0,0,tuttu

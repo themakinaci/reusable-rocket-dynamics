@@ -1,0 +1,58 @@
+asama,sinama,beklenen,bulunan,sinir,sonuc
+1a,"tau=0.05 varış hızı, üstel terimli kuram (m/s)",12.1835656499451,12.1835656499468,0.0001,tuttu
+1a,"tau=0.05 varış anı, üstel terimli kuram (s)",8.16632792100685,8.16632792100662,1e-05,tuttu
+1a,"tau=0.05 varış hızı, kapalı formül (m/s)",12.1835656499432,12.1835656499468,0.01,tuttu
+1a,"tau=0.10 varış hızı, üstel terimli kuram (m/s)",17.230163780214,17.2301637802141,0.0001,tuttu
+1a,"tau=0.10 varış anı, üstel terimli kuram (s)",7.75189386083672,7.75189386083664,1e-05,tuttu
+1a,"tau=0.10 varış hızı, kapalı formül (m/s)",17.2301637802127,17.2301637802141,0.01,tuttu
+1a,"tau=0.20 varış hızı, üstel terimli kuram (m/s)",24.3671312998853,24.3671312998849,0.0001,tuttu
+1a,"tau=0.20 varış anı, üstel terimli kuram (s)",7.22437423599742,7.22437423599738,1e-05,tuttu
+1a,"tau=0.20 varış hızı, kapalı formül (m/s)",24.3671312998865,24.3671312998849,0.01,tuttu
+1a,"tau=0.30 varış hızı, üstel terimli kuram (m/s)",29.8435189654699,29.84351896547,0.0001,tuttu
+1a,"tau=0.30 varış anı, üstel terimli kuram (s)",6.86612879218443,6.86612879218436,1e-05,tuttu
+1a,"tau=0.30 varış hızı, kapalı formül (m/s)",29.8435190900615,29.84351896547,0.01,tuttu
+1a,"tau=0.50 varış hızı, üstel terimli kuram (m/s)",38.5272197870911,38.5272197870911,0.0001,tuttu
+1a,"tau=0.50 varış anı, üstel terimli kuram (s)",6.38087032481416,6.38087032481409,1e-05,tuttu
+1a,"tau=0.50 varış hızı, kapalı formül (m/s)",38.5278174760104,38.5272197870911,0.01,tuttu
+1a,"tau=1.00 varış hızı, üstel terimli kuram (m/s)",54.2335308721053,54.2335308721047,0.0001,tuttu
+1a,"tau=1.00 varış anı, üstel terimli kuram (s)",5.74843577276502,5.74843577276498,1e-05,tuttu
+1a,"tau=1.00 varış hızı, kapalı formül (m/s)",54.486562003209,54.2335308721047,0.01,TUTMADI
+1b,"tau=0.05 eşdeğer varış hızı (m/s)",0,7.65291276426169e-06,0.01,tuttu
+1b,"tau=0.05 iniş süresi (s)",9.30860576244598,9.30860498233249,0.001,tuttu
+1b,"tau=0.10 eşdeğer varış hızı (m/s)",0,6.67581096642073e-06,0.01,tuttu
+1b,"tau=0.10 iniş süresi (s)",9.30957819086359,9.30957751035272,0.001,tuttu
+1b,"tau=0.20 eşdeğer varış hızı (m/s)",0,7.76320751198276e-06,0.01,tuttu
+1b,"tau=0.20 iniş süresi (s)",9.313467291678,9.31346650032141,0.001,tuttu
+1b,"tau=0.30 eşdeğer varış hızı (m/s)",0,5.28646168395444e-06,0.01,tuttu
+1b,"tau=0.30 iniş süresi (s)",9.31994694892446,9.31994641003939,0.001,tuttu
+1b,"tau=0.50 eşdeğer varış hızı (m/s)",0,5.16435729832705e-06,0.01,tuttu
+1b,"tau=0.50 iniş süresi (s)",9.34066352252058,9.34066299608236,0.001,tuttu
+1b,"tau=1.00 eşdeğer varış hızı (m/s)",0,6.5364993723323e-06,0.01,tuttu
+1b,"tau=1.00 iniş süresi (s)",9.43705675019534,9.43705608367974,0.001,tuttu
+1d,"alfa=1.7 saf gecikme sınırı (s)",0.713,0.713496683186805,0.0005,tuttu
+1d,"alfa=1.7 gecikme=0.0 sınırda varış hızı, Simulink (m/s)",1,0.999931879291898,0.01,tuttu
+1d,"alfa=1.7 gecikme=0.0 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.7 gecikme=0.0 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.7 gecikme=0.1 sınırda varış hızı, Simulink (m/s)",1,0.999819913002912,0.01,tuttu
+1d,"alfa=1.7 gecikme=0.1 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.7 gecikme=0.1 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.7 gecikme=0.3 sınırda varış hızı, Simulink (m/s)",1,0.999884382467522,0.01,tuttu
+1d,"alfa=1.7 gecikme=0.3 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.7 gecikme=0.3 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.5 gecikme=0.1 sınırda varış hızı, Simulink (m/s)",1,0.999997192046472,0.01,tuttu
+1d,"alfa=1.5 gecikme=0.1 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.5 gecikme=0.1 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.6 gecikme=0.1 sınırda varış hızı, Simulink (m/s)",1,0.999982251678519,0.01,tuttu
+1d,"alfa=1.6 gecikme=0.1 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.6 gecikme=0.1 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.8 gecikme=0.1 sınırda varış hızı, Simulink (m/s)",1,0.999761857728823,0.01,tuttu
+1d,"alfa=1.8 gecikme=0.1 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.8 gecikme=0.1 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.9 gecikme=0.1 sınırda varış hızı, Simulink (m/s)",1,0.999390510176161,0.01,tuttu
+1d,"alfa=1.9 gecikme=0.1 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.9 gecikme=0.1 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1,"Simulink-ode45 en büyük bitiş hızı farkı (m/s)",0,2.29829916796629e-05,0.001,tuttu
+1,"Simulink-ode45 en büyük bitiş anı farkı (s)",0,2.86627084555846e-06,0.001,tuttu
+1,"Simulink-ode45 en büyük bitiş yüksekliği farkı (m)",0,2.96275494459556e-11,0.001,tuttu
+1,"Simulink-ode45 en büyük itki farkı (g)",0,0.000320976561621704,0.001,tuttu
+1,"Kaçırılan yere değme sayısı",0,0,0,tuttu

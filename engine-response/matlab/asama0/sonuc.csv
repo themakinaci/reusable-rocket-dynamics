@@ -1,0 +1,18 @@
+asama,sinama,beklenen,bulunan,sinir,sonuc
+0,"A: Ateşleme anı (s)",1.596,1.59603682747309,0.0005,tuttu
+0,"A: Ateşleme yüksekliği (m)",291.74,291.743119266054,0.005,tuttu
+0,"A: Ateşleme hızı (m/s)",75.66,75.6571212775113,0.005,tuttu
+0,"A: Duruş anı (s)",9.308,9.30828080649347,0.0005,tuttu
+0,"A: Son hız (m/s)",0,7.84332041068372e-06,0.005,tuttu
+0,"A: Son yükseklik (m)",0,-1.40779109221319e-19,0.005,tuttu
+0,"B: Varış anı (s)",7.746,7.74620955544126,0.0005,tuttu
+0,"B: Varış hızı (m/s)",17.29,17.2859268161432,0.005,tuttu
+0,"B: Son yükseklik (m)",0,-9.55912833277381e-15,0.005,tuttu
+0,"C: Planlanan yükseklik h_alfa (m)",343.23,343.227199136535,0.005,tuttu
+0,"C: Ateşleme anı (s)",0.983,0.982540144286279,0.0005,tuttu
+0,"C: Ateşleme yüksekliği (m)",336.31,336.312377254991,0.005,tuttu
+0,"C: Duruş anı (s)",10.641,10.6413090289363,0.0005,tuttu
+0,"C: Ateşlemede itki (g)",1.735,1.73495321015115,0.0005,tuttu
+0,"C: Son hız (m/s)",0,7.38235180367344e-05,0.005,tuttu
+0,"C: Son yükseklik (m)",0,-1.08510850135798e-17,0.005,tuttu
+0,"C: itkinin ateşleme değerinden en büyük sapması, y > 1 mm (g)",0,6.06107396339262e-06,0.0001,tuttu

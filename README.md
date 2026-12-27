@@ -12,6 +12,7 @@ Bağımsız bir çalışmadır, SpaceX ile bağı yoktur. Hakem denetiminden ge�
 |---|---|---|
 | [Starship üst kademesinin kule kollarıyla yakalanması: iniş dinamiği ve kol yükü](tower-catch) | En az yakıtlı iniş, dönüş, motor arızası, kollarla temas; Flight 16 görüntü kaydından ölçüm | Python, Lean 4 |
 | [Düşey iniş: ateşleme gecikmesi ve geri beslemeli fren](vertical-landing) | Geç ateşlemenin bedeli, geri beslemenin düzeltebildiği en büyük gecikme | Simulink, Python |
+| [Motorun tepki süresi, hafifleyen gemi ve rastgele inişler](engine-response) | Tepki süresi, azalan kütle, en düşük itki; örnek hata dağılımlarıyla iniş başarısı | Simulink, MATLAB, Python |
 
 ## Kule kollarıyla yakalama
 
@@ -81,10 +82,15 @@ Türetmelerin ve ispatların tamamı, araç verileri, belirsizlikler ve kaynakla
 
 En az yakıtlı inişte motor 0.1 s geç ateşlenirse gemi düzeye 17.29 m/s ile varır (400 m, 60 m/s, 2g) ve hiçbir denetleyici bunu düzeltemez, çünkü motor zaten tam güçtedir. Fren 1.7g'ye göre planlanırsa geri besleme 0.713 s'ye kadar gecikmeyi giderir; bedeli 1.57 s ve 126 t'lik örnek kütlede 0.58 t yakıttır. Elle çözüm ve Simulink modeli aynı sonucu verir: [vertical-landing/README.md](vertical-landing/README.md)
 
+## Motorun tepki süresi ve rastgele inişler
+
+![200 rastgele iniş](engine-response/output/rastgele_inisler.gif)
+
+Motorun kısa bir tepki süresi, tam itkili inişte neredeyse aynı süreli bir ateşleme gecikmesi gibi davranır: 0.1 s, 17.23 m/s varış hızı demektir. Gecikme, tepki süresi, itki ve ölçüm hatası rastgele seçildiğinde 2 m/s'yi aşmayan inişlerin oranı, fren 1.5g'ye göre planlanırsa %83, 1.9g'ye göre planlanırsa %14'tür. Dağılımlar örnektir, oranlar gerçek bir araca ait değildir: [engine-response/README.md](engine-response/README.md)
+
 ## Planlanan
 
-- En düşük itkisi, tepki süresi ve kademeli kapanışı olan motor modeli.
-
+- Motor arızası ve bir hedef yörüngeyi izleyen denetleyici.
 - Dönüş, iniş ve temasın altı serbestlik dereceli tek modelde birleştirilmesi, bağımsız ikinci bir çözücüyle sınanması.
 - Ölçekli deneyler.
 
@@ -92,11 +98,11 @@ En az yakıtlı inişte motor 0.1 s geç ateşlenirse gemi düzeye 17.29 m/s ile
 
 ```
 pip install -r requirements.txt
-cd tower-catch        # ya da vertical-landing
+cd tower-catch        # ya da vertical-landing, engine-response
 python solve.py
 ```
 
-`tower-catch/solve.py` kayıtlı sonuçları çizer ve formülleri denetler, uzun hesaplar `sim/` altındadır; `vertical-landing/solve.py` elle çözümü sayısal çözüm ve Simulink sonucuyla karşılaştırır. Her commit'te GitHub Actions `solve.py` dosyalarını çalıştırır; Lean klasörü değiştiğinde ispatlar derlenir ve `sorry` bulunmadığı denetlenir.
+`tower-catch/solve.py` kayıtlı sonuçları çizer ve formülleri denetler, uzun hesaplar `sim/` altındadır; `vertical-landing/solve.py` elle çözümü sayısal çözüm ve Simulink sonucuyla karşılaştırır; `engine-response/solve.py` buna rastgele inişleri ekler. Her commit'te GitHub Actions `solve.py` dosyalarını çalıştırır; Lean klasörü değiştiğinde ispatlar derlenir ve `sorry` bulunmadığı denetlenir.
 
 ```
 common/              ortak çizim düzeni
@@ -110,6 +116,12 @@ vertical-landing/
   README.md          elle çözüm, karşılaştırma, sınırlar
   solve.py           kapalı çözüm ve sayısal denetim
   simulink/          modeli kuran ve sınayan betikler, sonuçlar, görüntüler
+engine-response/
+  README.md          tepki süresi, azalan kütle, en düşük itki, rastgele inişler
+  solve.py           kapalı çözüm, sayısal çözüm ve rastgele inişlerle denetim
+  animation.py       animasyonlar
+  matlab/            Simulink ve MATLAB betikleri, sonuçlar, ayrıntılı rapor
+  output/            animasyonlar
 ```
 
 ## Lisans
@@ -120,6 +132,6 @@ Kod [MIT](LICENSE), metinler, görseller, animasyonlar ve veriler [CC BY 4.0](LI
 
 **English.** Landing dynamics of reusable rockets: analytical solutions and proofs, measurements from published footage, and numerical models. The first study covers the tower catch of the Starship upper stage on Flight 16.
 
-For a drag-free vertical landing from a given initial state, propellant use depends only on landing time; the minimum-propellant landing is free fall followed by full thrust and has no margin for error. Three numerical models then add engine failure, the planar flip and arm contact. From the footage, the force-to-weight ratio is 1.28 [1.23–1.34] during the two-engine burn, and the peak arm force-to-weight ratio after engine shutdown is 1.23 [1.17–1.33] over a window of about 0.3 s. Vehicle mass, propellant use and arm stiffness cannot be determined from this footage. A second study treats late ignition and feedback braking in Simulink: a burn planned at 1.7g absorbs delays up to 0.713 s. 23 theorems are proved in Lean 4.
+For a drag-free vertical landing from a given initial state, propellant use depends only on landing time; the minimum-propellant landing is free fall followed by full thrust and has no margin for error. Three numerical models then add engine failure, the planar flip and arm contact. From the footage, the force-to-weight ratio is 1.28 [1.23–1.34] during the two-engine burn, and the peak arm force-to-weight ratio after engine shutdown is 1.23 [1.17–1.33] over a window of about 0.3 s. Vehicle mass, propellant use and arm stiffness cannot be determined from this footage. A second study treats late ignition and feedback braking in Simulink: a burn planned at 1.7g absorbs delays up to 0.713 s. A third adds engine response time, decreasing mass, a minimum thrust and random landings with example error distributions. 23 theorems are proved in Lean 4.
 
 Documentation is in Turkish with English summaries. Independent work, not affiliated with SpaceX and not peer reviewed. License: code MIT, other content CC BY 4.0 (attribution: themakinaci, reusable-rocket-dynamics).

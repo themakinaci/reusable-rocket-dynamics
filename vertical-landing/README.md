@@ -104,9 +104,9 @@ Durum C'nin son 1 mm'sinde v²/(2y) oranı 0/0'a yaklaşır ve itki sayısal ola
 
 - Uyuşma, denklemlerin doğru çözüldüğünü gösterir; gerçek aracı anlattıklarını göstermez.
 - 1.7g örnek bir seçimdir. Geri besleme yasası en basit seçenektir, herhangi bir aracın kullandığı yöntem olduğu söylenmez.
-- En büyük itki ivmesi A sabit alınmıştır. En büyük itki sabitse yakıt harcandıkça A artar (bu örnekte iniş sonunda yaklaşık %5); bu etki harekete katılmamıştır.
-- Motor komuta anında uyar sayılmıştır, gerçek motorun tepki süresi vardır. Yanan motorun itkisi bu çözümlerde 1.7g'nin altına inmez; en düşük itki sınırının etkisi sınanmış değildir.
-- Yalnız ateşleme gecikmesi incelendi; rüzgar, itki eksiği ve ölçüm hatası yoktur.
+- En büyük itki ivmesi A sabit alınmıştır. En büyük itki sabitse yakıt harcandıkça A artar (bu örnekte iniş sonunda yaklaşık %5); bu etki harekete katılmamıştır; [engine-response](../engine-response) çalışmasında incelenir.
+- Motor komuta anında uyar sayılmıştır, gerçek motorun tepki süresi vardır. Yanan motorun itkisi bu çözümlerde 1.7g'nin altına inmez; tepki süresi ve en düşük itki sınırı da aynı çalışmadadır.
+- Yalnız ateşleme gecikmesi incelendi; rüzgar yoktur. İtki eksiği ve ölçüm hatası [engine-response](../engine-response) çalışmasındadır.
 
 ## Çalıştırma
 

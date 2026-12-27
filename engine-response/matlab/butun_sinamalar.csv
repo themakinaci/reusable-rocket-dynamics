@@ -1,0 +1,169 @@
+asama,sinama,beklenen,bulunan,sinir,sonuc
+0,"A: Ateşleme anı (s)",1.596,1.59603682747309,0.0005,tuttu
+0,"A: Ateşleme yüksekliği (m)",291.74,291.743119266054,0.005,tuttu
+0,"A: Ateşleme hızı (m/s)",75.66,75.6571212775113,0.005,tuttu
+0,"A: Duruş anı (s)",9.308,9.30828080649347,0.0005,tuttu
+0,"A: Son hız (m/s)",0,7.84332041068372e-06,0.005,tuttu
+0,"A: Son yükseklik (m)",0,-1.40779109221319e-19,0.005,tuttu
+0,"B: Varış anı (s)",7.746,7.74620955544126,0.0005,tuttu
+0,"B: Varış hızı (m/s)",17.29,17.2859268161432,0.005,tuttu
+0,"B: Son yükseklik (m)",0,-9.55912833277381e-15,0.005,tuttu
+0,"C: Planlanan yükseklik h_alfa (m)",343.23,343.227199136535,0.005,tuttu
+0,"C: Ateşleme anı (s)",0.983,0.982540144286279,0.0005,tuttu
+0,"C: Ateşleme yüksekliği (m)",336.31,336.312377254991,0.005,tuttu
+0,"C: Duruş anı (s)",10.641,10.6413090289363,0.0005,tuttu
+0,"C: Ateşlemede itki (g)",1.735,1.73495321015115,0.0005,tuttu
+0,"C: Son hız (m/s)",0,7.38235180367344e-05,0.005,tuttu
+0,"C: Son yükseklik (m)",0,-1.08510850135798e-17,0.005,tuttu
+0,"C: itkinin ateşleme değerinden en büyük sapması, y > 1 mm (g)",0,6.06107396339262e-06,0.0001,tuttu
+1a,"tau=0.05 varış hızı, üstel terimli kuram (m/s)",12.1835656499451,12.1835656499468,0.0001,tuttu
+1a,"tau=0.05 varış anı, üstel terimli kuram (s)",8.16632792100685,8.16632792100662,1e-05,tuttu
+1a,"tau=0.05 varış hızı, kapalı formül (m/s)",12.1835656499432,12.1835656499468,0.01,tuttu
+1a,"tau=0.10 varış hızı, üstel terimli kuram (m/s)",17.230163780214,17.2301637802141,0.0001,tuttu
+1a,"tau=0.10 varış anı, üstel terimli kuram (s)",7.75189386083672,7.75189386083664,1e-05,tuttu
+1a,"tau=0.10 varış hızı, kapalı formül (m/s)",17.2301637802127,17.2301637802141,0.01,tuttu
+1a,"tau=0.20 varış hızı, üstel terimli kuram (m/s)",24.3671312998853,24.3671312998849,0.0001,tuttu
+1a,"tau=0.20 varış anı, üstel terimli kuram (s)",7.22437423599742,7.22437423599738,1e-05,tuttu
+1a,"tau=0.20 varış hızı, kapalı formül (m/s)",24.3671312998865,24.3671312998849,0.01,tuttu
+1a,"tau=0.30 varış hızı, üstel terimli kuram (m/s)",29.8435189654699,29.84351896547,0.0001,tuttu
+1a,"tau=0.30 varış anı, üstel terimli kuram (s)",6.86612879218443,6.86612879218436,1e-05,tuttu
+1a,"tau=0.30 varış hızı, kapalı formül (m/s)",29.8435190900615,29.84351896547,0.01,tuttu
+1a,"tau=0.50 varış hızı, üstel terimli kuram (m/s)",38.5272197870911,38.5272197870911,0.0001,tuttu
+1a,"tau=0.50 varış anı, üstel terimli kuram (s)",6.38087032481416,6.38087032481409,1e-05,tuttu
+1a,"tau=0.50 varış hızı, kapalı formül (m/s)",38.5278174760104,38.5272197870911,0.01,tuttu
+1a,"tau=1.00 varış hızı, üstel terimli kuram (m/s)",54.2335308721053,54.2335308721047,0.0001,tuttu
+1a,"tau=1.00 varış anı, üstel terimli kuram (s)",5.74843577276502,5.74843577276498,1e-05,tuttu
+1a,"tau=1.00 varış hızı, kapalı formül (m/s)",54.486562003209,54.2335308721047,0.01,TUTMADI
+1b,"tau=0.05 eşdeğer varış hızı (m/s)",0,7.65291276426169e-06,0.01,tuttu
+1b,"tau=0.05 iniş süresi (s)",9.30860576244598,9.30860498233249,0.001,tuttu
+1b,"tau=0.10 eşdeğer varış hızı (m/s)",0,6.67581096642073e-06,0.01,tuttu
+1b,"tau=0.10 iniş süresi (s)",9.30957819086359,9.30957751035272,0.001,tuttu
+1b,"tau=0.20 eşdeğer varış hızı (m/s)",0,7.76320751198276e-06,0.01,tuttu
+1b,"tau=0.20 iniş süresi (s)",9.313467291678,9.31346650032141,0.001,tuttu
+1b,"tau=0.30 eşdeğer varış hızı (m/s)",0,5.28646168395444e-06,0.01,tuttu
+1b,"tau=0.30 iniş süresi (s)",9.31994694892446,9.31994641003939,0.001,tuttu
+1b,"tau=0.50 eşdeğer varış hızı (m/s)",0,5.16435729832705e-06,0.01,tuttu
+1b,"tau=0.50 iniş süresi (s)",9.34066352252058,9.34066299608236,0.001,tuttu
+1b,"tau=1.00 eşdeğer varış hızı (m/s)",0,6.5364993723323e-06,0.01,tuttu
+1b,"tau=1.00 iniş süresi (s)",9.43705675019534,9.43705608367974,0.001,tuttu
+1d,"alfa=1.7 saf gecikme sınırı (s)",0.713,0.713496683186805,0.0005,tuttu
+1d,"alfa=1.7 gecikme=0.0 sınırda varış hızı, Simulink (m/s)",1,0.999931879291898,0.01,tuttu
+1d,"alfa=1.7 gecikme=0.0 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.7 gecikme=0.0 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.7 gecikme=0.1 sınırda varış hızı, Simulink (m/s)",1,0.999819913002912,0.01,tuttu
+1d,"alfa=1.7 gecikme=0.1 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.7 gecikme=0.1 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.7 gecikme=0.3 sınırda varış hızı, Simulink (m/s)",1,0.999884382467522,0.01,tuttu
+1d,"alfa=1.7 gecikme=0.3 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.7 gecikme=0.3 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.5 gecikme=0.1 sınırda varış hızı, Simulink (m/s)",1,0.999997192046472,0.01,tuttu
+1d,"alfa=1.5 gecikme=0.1 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.5 gecikme=0.1 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.6 gecikme=0.1 sınırda varış hızı, Simulink (m/s)",1,0.999982251678519,0.01,tuttu
+1d,"alfa=1.6 gecikme=0.1 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.6 gecikme=0.1 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.8 gecikme=0.1 sınırda varış hızı, Simulink (m/s)",1,0.999761857728823,0.01,tuttu
+1d,"alfa=1.8 gecikme=0.1 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.8 gecikme=0.1 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.9 gecikme=0.1 sınırda varış hızı, Simulink (m/s)",1,0.999390510176161,0.01,tuttu
+1d,"alfa=1.9 gecikme=0.1 sınırın 1 ms altında 1 m/s aşılmıyor (0: evet)",0,0,0,tuttu
+1d,"alfa=1.9 gecikme=0.1 sınırın 1 ms üstünde 1 m/s aşılıyor (0: evet)",0,0,0,tuttu
+1,"Simulink-ode45 en büyük bitiş hızı farkı (m/s)",0,2.29829916796629e-05,0.001,tuttu
+1,"Simulink-ode45 en büyük bitiş anı farkı (s)",0,2.86627084555846e-06,0.001,tuttu
+1,"Simulink-ode45 en büyük bitiş yüksekliği farkı (m)",0,2.96275494459556e-11,0.001,tuttu
+1,"Simulink-ode45 en büyük itki farkı (g)",0,0.000320976561621704,0.001,tuttu
+1,"Kaçırılan yere değme sayısı",0,0,0,tuttu
+2a,"bitiş yüksekliği, kapalı çözüm (m)",0,2.11770603997489e-12,0.0001,tuttu
+2a,"bitiş hızı, kapalı çözüm (m/s)",0,-3.70011096414991e-16,0.001,tuttu
+2a,"bitiş anı, kapalı çözüm (s)",9.07885368649592,9.07885368649583,0.001,tuttu
+2a,"yakıt, kapalı çözüm (kg)",5717.31719836784,5717.31719836704,0.5,tuttu
+2b,"bitiş yüksekliği, kapalı çözüm (m)",0,-3.28935709410824e-15,0.0001,tuttu
+2b,"bitiş hızı, kapalı çözüm (m/s)",17.8399832820715,17.8399832820747,0.001,tuttu
+2b,"bitiş anı, kapalı çözüm (s)",7.59421712531252,7.59421712531223,0.001,tuttu
+2b,"yakıt, kapalı çözüm (kg)",4496.93971063179,4496.939710631,0.5,tuttu
+2c,"bitiş yüksekliği, kapalı çözüm (m)",8.76075885654916,8.76075885654359,0.0001,tuttu
+2c,"bitiş hızı, kapalı çözüm (m/s)",0,-1.20042864537595e-12,0.001,tuttu
+2c,"bitiş anı, kapalı çözüm (s)",8.96597489139444,8.96597489139453,0.001,tuttu
+2c,"yakıt, kapalı çözüm (kg)",5675.81660018107,5675.81660018041,0.5,tuttu
+2d,"bitiş yüksekliği, kapalı çözüm (m)",0,-1.48391662738402e-18,0.0001,tuttu
+2d,"bitiş hızı, kapalı çözüm (m/s)",0,7.28814671978105e-05,0.001,tuttu
+2d,"bitiş anı, kapalı çözüm (s)",10.6413156925919,10.641309773071,0.001,tuttu
+2d,"yakıt, kapalı çözüm (kg)",6290.29801357952,6290.29313002063,0.5,tuttu
+2a,"c ln(m0/m_f) = v0 + g t_f - v_f (m/s)",149.063554664524,149.063554664504,1e-05,tuttu
+2b,"c ln(m0/m_f) = v0 + g t_f - v_f (m/s)",116.659286717238,116.659286717223,1e-05,tuttu
+2c,"c ln(m0/m_f) = v0 + g t_f - v_f (m/s)",147.956213684582,147.956213684562,1e-05,tuttu
+2d,"c ln(m0/m_f) = v0 + g t_f - v_f (m/s)",164.391175992359,164.391175992336,1e-05,tuttu
+2d,"sabit kütleli Durum C ile en büyük y farkı (m)",0,1.1455079207412e-07,0.001,tuttu
+2d,"sabit kütleli Durum C ile en büyük v farkı (m/s)",0,4.29095783370471e-07,0.001,tuttu
+2,"Simulink-ode45 en büyük bitiş hızı farkı (m/s)",0,4.76196901730042e-08,0.001,tuttu
+2,"Simulink-ode45 en büyük bitiş anı farkı (s)",0,6.87115342401512e-08,0.001,tuttu
+2,"Simulink-ode45 en büyük bitiş yüksekliği farkı (m)",0,2.1209700662439e-12,0.001,tuttu
+2,"Kaçırılan yere değme sayısı",0,0,0,tuttu
+3b,"u_enaz=1.4g h=343.227 durduğu yükseklik (m)",0,-1.82014086990894e-19,0.0001,tuttu
+3b,"u_enaz=1.4g h=343.227 bitiş anı (s)",10.8807517090814,10.8807457653862,0.001,tuttu
+3b,"u_enaz=1.4g h=343.227 bitiş hızı (m/s)",0,6.63491449715453e-05,0.001,tuttu
+3b,"u_enaz=1.4g h=360.000 durduğu yükseklik (m)",0,-2.08985809158693e-18,0.0001,tuttu
+3b,"u_enaz=1.4g h=360.000 bitiş anı (s)",11.5070305551295,11.5070244220966,0.001,tuttu
+3b,"u_enaz=1.4g h=360.000 bitiş hızı (m/s)",0,5.87565256511611e-05,0.001,tuttu
+3b,"u_enaz=1.4g h=370.000 durduğu yükseklik (m)",0,-1.31152725049369e-18,0.0001,tuttu
+3b,"u_enaz=1.4g h=370.000 bitiş anı (s)",11.9150559302646,11.9150497448237,0.001,tuttu
+3b,"u_enaz=1.4g h=370.000 bitiş hızı (m/s)",0,5.35942725248078e-05,0.001,tuttu
+3b,"u_enaz=1.4g h=380.000 durduğu yükseklik (m)",0,-5.72351081243816e-20,0.0001,tuttu
+3b,"u_enaz=1.4g h=380.000 bitiş anı (s)",12.3528009206826,12.3527947773825,0.001,tuttu
+3b,"u_enaz=1.4g h=380.000 bitiş hızı (m/s)",0,4.77887553554169e-05,0.001,tuttu
+3b,"u_enaz=1.4g h=395.000 durduğu yükseklik (m)",0,-6.82342631463488e-19,0.0001,tuttu
+3b,"u_enaz=1.4g h=395.000 bitiş anı (s)",13.0736291462218,13.0736233841588,0.001,tuttu
+3b,"u_enaz=1.4g h=395.000 bitiş hızı (m/s)",0,3.72460908185975e-05,0.001,tuttu
+3b,"u_enaz=1.6g h=343.227 durduğu yükseklik (m)",0,-5.56279699295879e-18,0.0001,tuttu
+3b,"u_enaz=1.6g h=343.227 bitiş anı (s)",10.8807517090814,10.8807471337741,0.001,tuttu
+3b,"u_enaz=1.6g h=343.227 bitiş hızı (m/s)",0,4.26339334743075e-05,0.001,tuttu
+3b,"u_enaz=1.6g h=360.000 durduğu yükseklik (m)",0,-1.13847943783576e-19,0.0001,tuttu
+3b,"u_enaz=1.6g h=360.000 bitiş anı (s)",11.5070305551295,11.5070276855154,0.001,tuttu
+3b,"u_enaz=1.6g h=360.000 bitiş hızı (m/s)",0,2.01736048908661e-05,0.001,tuttu
+3b,"u_enaz=1.6g h=370.000 durduğu yükseklik (m)",14.1896024464833,14.1896024464797,0.0001,tuttu
+3b,"u_enaz=1.6g h=370.000 bitiş anı (s)",11.4765597855613,11.4765597855614,0.001,tuttu
+3b,"u_enaz=1.6g h=370.000 bitiş hızı (m/s)",0,-6.68395894187768e-13,0.001,tuttu
+3b,"u_enaz=1.6g h=380.000 durduğu yükseklik (m)",40.85626911315,40.8562691131463,0.0001,tuttu
+3b,"u_enaz=1.6g h=380.000 bitiş anı (s)",11.0595831086982,11.0595831086982,0.001,tuttu
+3b,"u_enaz=1.6g h=380.000 bitiş hızı (m/s)",0,-3.94129173741931e-15,0.001,tuttu
+3b,"u_enaz=1.6g h=395.000 durduğu yükseklik (m)",80.85626911315,80.8562691131461,0.0001,tuttu
+3b,"u_enaz=1.6g h=395.000 bitiş anı (s)",10.4144085337879,10.4144085337879,0.001,tuttu
+3b,"u_enaz=1.6g h=395.000 bitiş hızı (m/s)",0,-6.69103661365966e-13,0.001,tuttu
+3,"Simulink-ode45 en büyük bitiş yüksekliği farkı (m)",0,2.68940425485198e-12,0.001,tuttu
+3,"Simulink-ode45 en büyük bitiş anı farkı (s)",0,9.15535061096762e-08,0.001,tuttu
+3,"Kaçırılan yere değme sayısı",0,0,0,tuttu
+4,"alfa=1.5, 10 iniş, Simulink ile en büyük eşdeğer hız farkı (m/s)",0,1.39393108167241e-09,0.001,tuttu
+4,"alfa=1.5, 10 iniş, Simulink ile en büyük süre farkı (s)",0,1.74010672537861e-09,0.001,tuttu
+4,"alfa=1.5, 10 iniş, Simulink ile en büyük yakıt farkı (kg)",0,6.33278432360385e-07,0.1,tuttu
+4,"alfa=1.6, 10 iniş, Simulink ile en büyük eşdeğer hız farkı (m/s)",0,4.33769198338041e-09,0.001,tuttu
+4,"alfa=1.6, 10 iniş, Simulink ile en büyük süre farkı (s)",0,1.23663745910108e-09,0.001,tuttu
+4,"alfa=1.6, 10 iniş, Simulink ile en büyük yakıt farkı (kg)",0,4.49616891273763e-07,0.1,tuttu
+4,"alfa=1.7, 10 iniş, Simulink ile en büyük eşdeğer hız farkı (m/s)",0,1.74800240948514e-09,0.001,tuttu
+4,"alfa=1.7, 10 iniş, Simulink ile en büyük süre farkı (s)",0,1.14798304196029e-09,0.001,tuttu
+4,"alfa=1.7, 10 iniş, Simulink ile en büyük yakıt farkı (kg)",0,4.18267518398352e-07,0.1,tuttu
+4,"alfa=1.8, 10 iniş, Simulink ile en büyük eşdeğer hız farkı (m/s)",0,1.92703653034698e-09,0.001,tuttu
+4,"alfa=1.8, 10 iniş, Simulink ile en büyük süre farkı (s)",0,1.31183419682657e-09,0.001,tuttu
+4,"alfa=1.8, 10 iniş, Simulink ile en büyük yakıt farkı (kg)",0,4.79275513498578e-07,0.1,tuttu
+4,"alfa=1.9, 10 iniş, Simulink ile en büyük eşdeğer hız farkı (m/s)",0,1.44725986750416e-09,0.001,tuttu
+4,"alfa=1.9, 10 iniş, Simulink ile en büyük süre farkı (s)",0,9.630092279167e-10,0.001,tuttu
+4,"alfa=1.9, 10 iniş, Simulink ile en büyük yakıt farkı (kg)",0,3.52386450686026e-07,0.1,tuttu
+4,"alfa=1.5, 1 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.447,0.434,0.0333520539097669,tuttu
+4,"alfa=1.5, 2 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.8165,0.815,0.0259658405409877,tuttu
+4,"alfa=1.5, 3 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.9745,0.972,0.0105746808462478,tuttu
+4,"alfa=1.5, 5 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.9975,0.999,0.00334990671511906,tuttu
+4,"alfa=1.6, 1 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.387,0.376,0.0326732229815181,tuttu
+4,"alfa=1.6, 2 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.7545,0.758,0.02887098673409,tuttu
+4,"alfa=1.6, 3 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.9465,0.949,0.0150953593862485,tuttu
+4,"alfa=1.6, 5 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.9855,0.987,0.00801896969691243,tuttu
+4,"alfa=1.7, 1 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.3315,0.323,0.0315790258716129,tuttu
+4,"alfa=1.7, 2 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.6655,0.666,0.0316503376759238,tuttu
+4,"alfa=1.7, 3 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.869,0.875,0.0226335039267012,tuttu
+4,"alfa=1.7, 5 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.93,0.935,0.0171157821907151,tuttu
+4,"alfa=1.8, 1 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.1985,0.197,0.0267570528085587,tuttu
+4,"alfa=1.8, 2 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.3715,0.366,0.0324144238727144,tuttu
+4,"alfa=1.8, 3 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.4865,0.494,0.0335287917318832,tuttu
+4,"alfa=1.8, 5 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.528,0.535,0.0334883860465087,tuttu
+4,"alfa=1.9, 1 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.082,0.086,0.0184049449876928,tuttu
+4,"alfa=1.9, 2 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.147,0.142,0.023754147006365,tuttu
+4,"alfa=1.9, 3 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.1875,0.193,0.0261829500820668,tuttu
+4,"alfa=1.9, 5 m/s oranı, 1000 ile 2000 iniş farkı (sınır 3 standart sapma)",0.2005,0.207,0.0268579387705014,tuttu
