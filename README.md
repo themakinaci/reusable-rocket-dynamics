@@ -13,6 +13,7 @@ Bağımsız bir çalışmadır, SpaceX ile bağı yoktur. Hakem denetiminden ge�
 | [Starship üst kademesinin kule kollarıyla yakalanması: iniş dinamiği ve kol yükü](tower-catch) | En az yakıtlı iniş, dönüş, motor arızası, kollarla temas; Flight 16 görüntü kaydından ölçüm | Python, Lean 4 |
 | [Düşey iniş: ateşleme gecikmesi ve geri beslemeli fren](vertical-landing) | Geç ateşlemenin bedeli, geri beslemenin düzeltebildiği en büyük gecikme | Simulink, Python |
 | [Motorun tepki süresi, hafifleyen gemi ve rastgele inişler](engine-response) | Tepki süresi, azalan kütle, en düşük itki; örnek hata dağılımlarıyla iniş başarısı | Simulink, MATLAB, Python |
+| [Gövde etrafında akış: silindirden gemi ölçeğine](body-aerodynamics) | Fluent hesabının bağımsız çözücü ve yayımlanmış değerlerle sınanması; gemi ölçeğinde sürükleme ve sınırları | Ansys Fluent, C, Python |
 
 ## Kule kollarıyla yakalama
 
@@ -88,6 +89,12 @@ En az yakıtlı inişte motor 0.1 s geç ateşlenirse gemi düzeye 17.29 m/s ile
 
 Motorun kısa bir tepki süresi, tam itkili inişte neredeyse aynı süreli bir ateşleme gecikmesi gibi davranır: 0.1 s, 17.23 m/s varış hızı demektir. Gecikme, tepki süresi, itki ve ölçüm hatası rastgele seçildiğinde 2 m/s'yi aşmayan inişlerin oranı, fren 1.5g'ye göre planlanırsa %83, 1.9g'ye göre planlanırsa %14'tür. Dağılımlar örnektir, oranlar gerçek bir araca ait değildir: [engine-response/README.md](engine-response/README.md)
 
+## Gövde etrafında akış
+
+![Re = 100, bir kopma dönemi](body-aerodynamics/output/girdap_re100.gif)
+
+Yan yatarak süzülen geminin çevresindeki akış, en basit biçimden, dairesel silindirden başlanarak hesaplanır. Re = 40 ve Re = 100'de Fluent'in sürükleme katsayısı (1.504 ve 1.321), bu çalışma için yazılan ayrı bir çözücünün ağ düzeltmeli sonucuyla %0.1 içinde aynıdır. Gemi ölçeğinde ise iki boyutlu hesap 0.31 verir, deneylerdeki 0.52–0.70'in altında kalır ve tasarım değeri olarak kullanılamaz: [body-aerodynamics/README.md](body-aerodynamics/README.md)
+
 ## Planlanan
 
 - Motor arızası ve bir hedef yörüngeyi izleyen denetleyici.
@@ -98,11 +105,11 @@ Motorun kısa bir tepki süresi, tam itkili inişte neredeyse aynı süreli bir 
 
 ```
 pip install -r requirements.txt
-cd tower-catch        # ya da vertical-landing, engine-response
+cd tower-catch        # ya da vertical-landing, engine-response, body-aerodynamics
 python solve.py
 ```
 
-`tower-catch/solve.py` kayıtlı sonuçları çizer ve formülleri denetler, uzun hesaplar `sim/` altındadır; `vertical-landing/solve.py` elle çözümü sayısal çözüm ve Simulink sonucuyla karşılaştırır; `engine-response/solve.py` buna rastgele inişleri ekler. Her commit'te GitHub Actions `solve.py` dosyalarını çalıştırır; Lean klasörü değiştiğinde ispatlar derlenir ve `sorry` bulunmadığı denetlenir.
+`tower-catch/solve.py` kayıtlı sonuçları çizer ve formülleri denetler, uzun hesaplar `sim/` altındadır; `vertical-landing/solve.py` elle çözümü sayısal çözüm ve Simulink sonucuyla karşılaştırır; `engine-response/solve.py` buna rastgele inişleri ekler; `body-aerodynamics/solve.py` Fluent serilerini bağımsız çözücü ve yayımlanmış değerlerle karşılaştırır. Her commit'te GitHub Actions `solve.py` dosyalarını çalıştırır; Lean klasörü değiştiğinde ispatlar derlenir ve `sorry` bulunmadığı denetlenir.
 
 ```
 common/              ortak çizim düzeni
@@ -122,6 +129,13 @@ engine-response/
   animation.py       animasyonlar
   matlab/            Simulink ve MATLAB betikleri, sonuçlar, ayrıntılı rapor
   output/            animasyonlar
+body-aerodynamics/
+  README.md          silindir, gemi ölçeği, karşılaştırma, sınırlar
+  solve.py           katsayılar ve denetimler
+  figures.py         karşılaştırma şekilleri
+  solver/            bağımsız çözücü (C) ve sonuçları
+  fluent/            Fluent betikleri ve kuvvet serileri
+  output/            şekiller ve animasyon
 ```
 
 ## Lisans
@@ -132,6 +146,6 @@ Kod [MIT](LICENSE), metinler, görseller, animasyonlar ve veriler [CC BY 4.0](LI
 
 **English.** Landing dynamics of reusable rockets: analytical solutions and proofs, measurements from published footage, and numerical models. The first study covers the tower catch of the Starship upper stage on Flight 16.
 
-For a drag-free vertical landing from a given initial state, propellant use depends only on landing time; the minimum-propellant landing is free fall followed by full thrust and has no margin for error. Three numerical models then add engine failure, the planar flip and arm contact. From the footage, the force-to-weight ratio is 1.28 [1.23–1.34] during the two-engine burn, and the peak arm force-to-weight ratio after engine shutdown is 1.23 [1.17–1.33] over a window of about 0.3 s. Vehicle mass, propellant use and arm stiffness cannot be determined from this footage. A second study treats late ignition and feedback braking in Simulink: a burn planned at 1.7g absorbs delays up to 0.713 s. A third adds engine response time, decreasing mass, a minimum thrust and random landings with example error distributions. 23 theorems are proved in Lean 4.
+For a drag-free vertical landing from a given initial state, propellant use depends only on landing time; the minimum-propellant landing is free fall followed by full thrust and has no margin for error. Three numerical models then add engine failure, the planar flip and arm contact. From the footage, the force-to-weight ratio is 1.28 [1.23–1.34] during the two-engine burn, and the peak arm force-to-weight ratio after engine shutdown is 1.23 [1.17–1.33] over a window of about 0.3 s. Vehicle mass, propellant use and arm stiffness cannot be determined from this footage. A second study treats late ignition and feedback braking in Simulink: a burn planned at 1.7g absorbs delays up to 0.713 s. A third adds engine response time, decreasing mass, a minimum thrust and random landings with example error distributions. A fourth computes the flow past a cylinder in Fluent, checks it against an independent solver and published values at Re = 40 and 100, and shows that the full-scale result falls below experiments. 23 theorems are proved in Lean 4.
 
 Documentation is in Turkish with English summaries. Independent work, not affiliated with SpaceX and not peer reviewed. License: code MIT, other content CC BY 4.0 (attribution: themakinaci, reusable-rocket-dynamics).
