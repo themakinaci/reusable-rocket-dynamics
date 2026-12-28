@@ -1,0 +1,67 @@
+asama,sinama,beklenen,bulunan,sinir,sonuc
+1a,"w=0.5, Kp, elle ile lqr() (1/s^2)",0.25,0.25,1e-09,tuttu
+1a,"w=0.5, Kd, elle ile lqr() (1/s)",0.707106781186548,0.707106781186548,1e-09,tuttu
+1a,"w=1.0, Kp, elle ile lqr() (1/s^2)",1,1,1e-09,tuttu
+1a,"w=1.0, Kd, elle ile lqr() (1/s)",1.4142135623731,1.4142135623731,1e-09,tuttu
+1a,"w=1.5, Kp, elle ile lqr() (1/s^2)",2.25,2.25,1e-09,tuttu
+1a,"w=1.5, Kd, elle ile lqr() (1/s)",2.12132034355964,2.12132034355964,1e-09,tuttu
+1a,"w=2.0, Kp, elle ile lqr() (1/s^2)",4,4,1e-09,tuttu
+1a,"w=2.0, Kd, elle ile lqr() (1/s)",2.82842712474619,2.82842712474619,1e-09,tuttu
+1b,"w=0.5, P'nin sınır tau'su, köklerden (s)",2.82842712474619,2.82842712474619,1e-06,tuttu
+1b,"w=0.5 tau=0.1 k=1.00, PI'nın sınır Ki'si, köklerden (1/s^3)",0.170526695296637,0.170526695296637,1e-06,tuttu
+1b,"w=0.5 tau=0.1 k=1.00, Ki=0.2 için Routh kararı ile köklerin kararı",0,0,0,tuttu
+1b,"w=0.5 tau=0.2 k=0.96, PI'nın sınır Ki'si, köklerden (1/s^3)",0.157705627484771,0.157705627484771,1e-06,tuttu
+1b,"w=0.5 tau=0.2 k=0.96, Ki=0.2 için Routh kararı ile köklerin kararı",0,0,0,tuttu
+1b,"w=0.5 tau=0.2 k=1.04, PI'nın sınır Ki'si, köklerden (1/s^3)",0.170847763108502,0.170847763108502,1e-06,tuttu
+1b,"w=0.5 tau=0.2 k=1.04, Ki=0.2 için Routh kararı ile köklerin kararı",0,0,0,tuttu
+1b,"w=1.0, P'nin sınır tau'su, köklerden (s)",1.4142135623731,1.4142135623731,1e-06,tuttu
+1b,"w=1.0 tau=0.1 k=1.00, PI'nın sınır Ki'si, köklerden (1/s^3)",1.3142135623731,1.3142135623731,1e-06,tuttu
+1b,"w=1.0 tau=0.1 k=1.00, Ki=0.2 için Routh kararı ile köklerin kararı",1,1,0,tuttu
+1b,"w=1.0 tau=0.2 k=0.96, PI'nın sınır Ki'si, köklerden (1/s^3)",1.16564501987817,1.16564501987817,1e-06,tuttu
+1b,"w=1.0 tau=0.2 k=0.96, Ki=0.2 için Routh kararı ile köklerin kararı",1,1,0,tuttu
+1b,"w=1.0 tau=0.2 k=1.04, PI'nın sınır Ki'si, köklerden (1/s^3)",1.26278210486802,1.26278210486802,1e-06,tuttu
+1b,"w=1.0 tau=0.2 k=1.04, Ki=0.2 için Routh kararı ile köklerin kararı",1,1,0,tuttu
+1b,"w=1.5, P'nin sınır tau'su, köklerden (s)",0.942809041582063,0.942809041582064,1e-06,tuttu
+1b,"w=1.5 tau=0.1 k=1.00, PI'nın sınır Ki'si, köklerden (1/s^3)",4.2667207730092,4.26672077300919,1e-06,tuttu
+1b,"w=1.5 tau=0.1 k=1.00, Ki=0.2 için Routh kararı ile köklerin kararı",1,1,0,tuttu
+1b,"w=1.5 tau=0.2 k=0.96, PI'nın sınır Ki'si, köklerden (1/s^3)",3.61005194208883,3.61005194208882,1e-06,tuttu
+1b,"w=1.5 tau=0.2 k=0.96, Ki=0.2 için Routh kararı ile köklerin kararı",1,1,0,tuttu
+1b,"w=1.5 tau=0.2 k=1.04, PI'nın sınır Ki'si, köklerden (1/s^3)",3.91088960392956,3.91088960392956,1e-06,tuttu
+1b,"w=1.5 tau=0.2 k=1.04, Ki=0.2 için Routh kararı ile köklerin kararı",1,1,0,tuttu
+1b,"w=2.0, P'nin sınır tau'su, köklerden (s)",0.707106781186548,0.707106781186548,1e-06,tuttu
+1b,"w=2.0 tau=0.1 k=1.00, PI'nın sınır Ki'si, köklerden (1/s^3)",9.71370849898476,9.71370849898476,1e-06,tuttu
+1b,"w=2.0 tau=0.1 k=1.00, Ki=0.2 için Routh kararı ile köklerin kararı",1,1,0,tuttu
+1b,"w=2.0 tau=0.2 k=0.96, PI'nın sınır Ki'si, köklerden (1/s^3)",7.78916015902537,7.78916015902537,1e-06,tuttu
+1b,"w=2.0 tau=0.2 k=0.96, Ki=0.2 için Routh kararı ile köklerin kararı",1,1,0,tuttu
+1b,"w=2.0 tau=0.2 k=1.04, PI'nın sınır Ki'si, köklerden (1/s^3)",8.43825683894415,8.43825683894415,1e-06,tuttu
+1b,"w=2.0 tau=0.2 k=1.04, Ki=0.2 için Routh kararı ile köklerin kararı",1,1,0,tuttu
+1c,"alfa=1.5 w=0.5, plandan en büyük sapma (m)",0,1.53477230924182e-12,1e-08,tuttu
+1c,"alfa=1.5 w=0.5, varış hızı (m/s)",0.5,0.499999999999751,1e-08,tuttu
+1c,"alfa=1.5 w=1.0, plandan en büyük sapma (m)",0,3.41060513164848e-12,1e-08,tuttu
+1c,"alfa=1.5 w=1.0, varış hızı (m/s)",0.5,0.499999999999124,1e-08,tuttu
+1c,"alfa=1.5 w=1.5, plandan en büyük sapma (m)",0,5.11590769747272e-12,1e-08,tuttu
+1c,"alfa=1.5 w=1.5, varış hızı (m/s)",0.5,0.499999999998661,1e-08,tuttu
+1c,"alfa=1.5 w=2.0, plandan en büyük sapma (m)",0,6.76436684443615e-12,1e-08,tuttu
+1c,"alfa=1.5 w=2.0, varış hızı (m/s)",0.5,0.499999999998589,1e-08,tuttu
+1c,"alfa=1.7 w=0.5, plandan en büyük sapma (m)",0,2.04636307898909e-12,1e-08,tuttu
+1c,"alfa=1.7 w=0.5, varış hızı (m/s)",0.5,0.499999999999699,1e-08,tuttu
+1c,"alfa=1.7 w=1.0, plandan en büyük sapma (m)",0,3.41060513164848e-12,1e-08,tuttu
+1c,"alfa=1.7 w=1.0, varış hızı (m/s)",0.5,0.499999999999104,1e-08,tuttu
+1c,"alfa=1.7 w=1.5, plandan en büyük sapma (m)",0,5.11590769747272e-12,1e-08,tuttu
+1c,"alfa=1.7 w=1.5, varış hızı (m/s)",0.5,0.499999999998628,1e-08,tuttu
+1c,"alfa=1.7 w=2.0, plandan en büyük sapma (m)",0,6.76436684443615e-12,1e-08,tuttu
+1c,"alfa=1.7 w=2.0, varış hızı (m/s)",0.5,0.499999999998546,1e-08,tuttu
+1d,"P ve PI, ode45 ile RK4 arasında en büyük varış hızı farkı (m/s)",0,2.15810763395385e-05,0.0001,tuttu
+1d,"P ve PI, ode45 ile RK4 arasında en büyük varış anı farkı (s)",0,7.43540630274708e-05,0.0001,tuttu
+1d,"G, alfa=1.5, koşul i, önceki çözücüyle varış hızı (m/s)",4.35346153149413e-06,4.35360288864091e-06,0.001,tuttu
+1d,"G, alfa=1.5, koşul i, önceki çözücüyle 400 m'den süre (s)",12.1909272003947,12.1909272003692,0.001,tuttu
+1d,"G, alfa=1.7, koşul i, önceki çözücüyle varış hızı (m/s)",6.80461497481173e-06,6.80573652514948e-06,0.001,tuttu
+1d,"G, alfa=1.7, koşul i, önceki çözücüyle 400 m'den süre (s)",10.4060453642931,10.406045364146,0.001,tuttu
+1d,"P, k=0.96 w=1.0, yavaşlama sonundaki y sapması (m)",-0.613374630519576,-0.613394158150072,0.00132674926103915,tuttu
+1d,"P, k=0.96 w=1.5, yavaşlama sonundaki y sapması (m)",-0.272610946897589,-0.272609800625232,0.000645221893795179,tuttu
+1d,"P, k=0.96 w=2.0, yavaşlama sonundaki y sapması (m)",-0.153343657629894,-0.153343661448786,0.000406687315259788,tuttu
+1d,"P, k=1.04 w=1.0, yavaşlama sonundaki y sapması (m)",0.566191966633455,0.566205023334691,0.00123238393326691,tuttu
+1d,"P, k=1.04 w=1.5, yavaşlama sonundaki y sapması (m)",0.251640874059313,0.251640495255161,0.000603281748118627,tuttu
+1d,"P, k=1.04 w=2.0, yavaşlama sonundaki y sapması (m)",0.141547991658364,0.141547992574091,0.000383095983316728,tuttu
+1d,"PI, k=0.96 w=1.5, doğrusal çevrimin denge sapması (m)",0,0,1e-12,tuttu
+1d,"PI, k=0.96 w=1.5, en yavaş kökün gerçek kısmı eksi mi",1,1,0,tuttu

@@ -13,6 +13,7 @@ Bağımsız bir çalışmadır, SpaceX ile bağı yoktur. Hakem denetiminden ge�
 | [Starship üst kademesinin kule kollarıyla yakalanması: iniş dinamiği ve kol yükü](tower-catch) | En az yakıtlı iniş, dönüş, motor arızası, kollarla temas; Flight 16 görüntü kaydından ölçüm | Python, Lean 4 |
 | [Düşey iniş: ateşleme gecikmesi ve geri beslemeli fren](vertical-landing) | Geç ateşlemenin bedeli, geri beslemenin düzeltebildiği en büyük gecikme | Simulink, Python |
 | [Motorun tepki süresi, hafifleyen gemi ve rastgele inişler](engine-response) | Tepki süresi, azalan kütle, en düşük itki; örnek hata dağılımlarıyla iniş başarısı | Simulink, MATLAB, Python |
+| [İnişte motor arızası ve yörünge izleme](engine-failure) | Tek motor sönerse gereken itki payı ve yedek motorun süresi; yatay sapma, rastgele inişler | Simulink, MATLAB, Python |
 | [Gövde etrafında akış: silindirden gemi ölçeğine](body-aerodynamics) | Fluent hesabının bağımsız çözücü ve yayımlanmış değerlerle sınanması; gemi ölçeğinde sürükleme ve sınırları | Ansys Fluent, C, Python |
 
 ## Kule kollarıyla yakalama
@@ -89,6 +90,12 @@ En az yakıtlı inişte motor 0.1 s geç ateşlenirse gemi düzeye 17.29 m/s ile
 
 Motorun kısa bir tepki süresi, tam itkili inişte neredeyse aynı süreli bir ateşleme gecikmesi gibi davranır: 0.1 s, 17.23 m/s varış hızı demektir. Gecikme, tepki süresi, itki ve ölçüm hatası rastgele seçildiğinde 2 m/s'yi aşmayan inişlerin oranı, fren 1.5g'ye göre planlanırsa %83, 1.9g'ye göre planlanırsa %14'tür. Dağılımlar örnektir, oranlar gerçek bir araca ait değildir: [engine-response/README.md](engine-response/README.md)
 
+## Motor arızası ve yörünge izleme
+
+![Üç motordan biri 6. saniyede sönerse](engine-failure/output/motor_arizasi.gif)
+
+Fren 1.5g'ye göre planlanırsa üç motorlu gemi, motorlardan biri hangi yükseklikte sönerse sönsün durabilmek için, motorlar anında tepki verse bile en az 2.25g'lik itki ivmesi taşımalıdır; 50 m yandan gelirken ve tepki süresi 0.1 s iken, yere 2 m/s'yi aşmadan inmek için bile 2.31g gerekir. 2.5g'de, örnek hata dağılımlarıyla ve rastgele bir motor arızasıyla koşulan 2000 inişin %46.9'u dört iniş ölçütünü birlikte sağlar. Yatay plan ölçülen konuma ve hıza göre çizilirse oran %76.0 olur; kalan kaybın en büyük kaynağı rüzgarı temsil eden yatay ivmedir: [engine-failure/README.md](engine-failure/README.md)
+
 ## Gövde etrafında akış
 
 ![Re = 100, bir kopma dönemi](body-aerodynamics/output/girdap_re100.gif)
@@ -97,7 +104,6 @@ Yan yatarak süzülen geminin çevresindeki akış, en basit biçimden, dairesel
 
 ## Planlanan
 
-- Motor arızası ve bir hedef yörüngeyi izleyen denetleyici.
 - Dönüş, iniş ve temasın altı serbestlik dereceli tek modelde birleştirilmesi, bağımsız ikinci bir çözücüyle sınanması.
 - Ölçekli deneyler.
 
@@ -105,11 +111,11 @@ Yan yatarak süzülen geminin çevresindeki akış, en basit biçimden, dairesel
 
 ```
 pip install -r requirements.txt
-cd tower-catch        # ya da vertical-landing, engine-response, body-aerodynamics
+cd tower-catch        # ya da vertical-landing, engine-response, engine-failure, body-aerodynamics
 python solve.py
 ```
 
-`tower-catch/solve.py` kayıtlı sonuçları çizer ve formülleri denetler, uzun hesaplar `sim/` altındadır; `vertical-landing/solve.py` elle çözümü sayısal çözüm ve Simulink sonucuyla karşılaştırır; `engine-response/solve.py` buna rastgele inişleri ekler; `body-aerodynamics/solve.py` Fluent serilerini bağımsız çözücü ve yayımlanmış değerlerle karşılaştırır. Her commit'te GitHub Actions `solve.py` dosyalarını çalıştırır; Lean klasörü değiştiğinde ispatlar derlenir ve `sorry` bulunmadığı denetlenir.
+`tower-catch/solve.py` kayıtlı sonuçları çizer ve formülleri denetler, uzun hesaplar `sim/` altındadır; `vertical-landing/solve.py` elle çözümü sayısal çözüm ve Simulink sonucuyla karşılaştırır; `engine-response/solve.py` buna rastgele inişleri ekler; `engine-failure/solve.py` motor arızası formüllerini ve MATLAB'daki inişleri ayrı bir çözücüyle denetler; `body-aerodynamics/solve.py` Fluent serilerini bağımsız çözücü ve yayımlanmış değerlerle karşılaştırır. Her commit'te GitHub Actions `solve.py` dosyalarını çalıştırır; Lean klasörü değiştiğinde ispatlar derlenir ve `sorry` bulunmadığı denetlenir.
 
 ```
 common/              ortak çizim düzeni
@@ -129,6 +135,13 @@ engine-response/
   animation.py       animasyonlar
   matlab/            Simulink ve MATLAB betikleri, sonuçlar, ayrıntılı rapor
   output/            animasyonlar
+engine-failure/
+  README.md          motor arızası, yedek motor, yatay sapma, rastgele inişler
+  model.py           bağımsız çözücü
+  solve.py           formüllerin ve MATLAB sonuçlarının denetimi
+  animation.py       animasyonlar
+  matlab/            Simulink ve MATLAB betikleri, sonuçlar, ayrıntılı raporlar
+  output/            animasyonlar
 body-aerodynamics/
   README.md          silindir, gemi ölçeği, karşılaştırma, sınırlar
   solve.py           katsayılar ve denetimler
@@ -146,6 +159,6 @@ Kod [MIT](LICENSE), metinler, görseller, animasyonlar ve veriler [CC BY 4.0](LI
 
 **English.** Landing dynamics of reusable rockets: analytical solutions and proofs, measurements from published footage, and numerical models. The first study covers the tower catch of the Starship upper stage on Flight 16.
 
-For a drag-free vertical landing from a given initial state, propellant use depends only on landing time; the minimum-propellant landing is free fall followed by full thrust and has no margin for error. Three numerical models then add engine failure, the planar flip and arm contact. From the footage, the force-to-weight ratio is 1.28 [1.23–1.34] during the two-engine burn, and the peak arm force-to-weight ratio after engine shutdown is 1.23 [1.17–1.33] over a window of about 0.3 s. Vehicle mass, propellant use and arm stiffness cannot be determined from this footage. A second study treats late ignition and feedback braking in Simulink: a burn planned at 1.7g absorbs delays up to 0.713 s. A third adds engine response time, decreasing mass, a minimum thrust and random landings with example error distributions. A fourth computes the flow past a cylinder in Fluent, checks it against an independent solver and published values at Re = 40 and 100, and shows that the full-scale result falls below experiments. 23 theorems are proved in Lean 4.
+For a drag-free vertical landing from a given initial state, propellant use depends only on landing time; the minimum-propellant landing is free fall followed by full thrust and has no margin for error. Three numerical models then add engine failure, the planar flip and arm contact. From the footage, the force-to-weight ratio is 1.28 [1.23–1.34] during the two-engine burn, and the peak arm force-to-weight ratio after engine shutdown is 1.23 [1.17–1.33] over a window of about 0.3 s. Vehicle mass, propellant use and arm stiffness cannot be determined from this footage. A second study treats late ignition and feedback braking in Simulink: a burn planned at 1.7g absorbs delays up to 0.713 s. A third adds engine response time, decreasing mass, a minimum thrust and random landings with example error distributions. A fourth covers engine failure with trajectory tracking: with three engines and a burn planned at 1.5g, surviving one failure at any altitude requires a maximum thrust acceleration of at least 2.25g even with instantly responding engines. A fifth computes the flow past a cylinder in Fluent, checks it against an independent solver and published values at Re = 40 and 100, and shows that the full-scale result falls below experiments. 23 theorems are proved in Lean 4.
 
 Documentation is in Turkish with English summaries. Independent work, not affiliated with SpaceX and not peer reviewed. License: code MIT, other content CC BY 4.0 (attribution: themakinaci, reusable-rocket-dynamics).

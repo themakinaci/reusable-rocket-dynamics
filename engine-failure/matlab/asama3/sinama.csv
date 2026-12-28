@@ -1,0 +1,14 @@
+asama,sinama,beklenen,bulunan,sinir,sonuc
+3a,"plan ivmesi çarpanı, ızgarada en büyük değer",5.77350269189626,5.77350269189438,1e-09,tuttu
+3a,"en büyük x0: formül ile hızlı yönelimli benzetim (tau_th = tau = 0.02 s) (m)",106.355802498971,105.961837836155,2.12711604997941,tuttu
+3b,"plan boyunca en büyük itki gereği, ızgara ile formül (g)",1.51246971221543,1.51246971221483,1e-08,tuttu
+3b,"ode45 ile RK4, 78 iniş, en büyük fark: düşey hız (m/s)",0,1.26083128204613e-06,0.001,tuttu
+3b,"ode45 ile RK4, 78 iniş, en büyük fark: x (m)",0,3.53163672350831e-06,0.001,tuttu
+3b,"ode45 ile RK4, 78 iniş, en büyük fark: yatay hız (m/s)",0,9.4460834509924e-07,0.001,tuttu
+3b,"ode45 ile RK4, 78 iniş, en büyük fark: açı (derece)",0,4.14175003734529e-05,0.001,tuttu
+3b,"ode45 ile RK4, 78 iniş, en büyük fark: varış anı (s)",0,8.28468079383526e-06,0.001,tuttu
+3d,"Simulink ile ode45, 19 iniş, en büyük fark: düşey hız (m/s)",0,9.77339209562444e-10,0.0001,tuttu
+3d,"Simulink ile ode45, 19 iniş, en büyük fark: x (m)",0,8.97430865731685e-10,0.0001,tuttu
+3d,"Simulink ile ode45, 19 iniş, en büyük fark: yatay hız (m/s)",0,1.00494335075751e-10,0.0001,tuttu
+3d,"Simulink ile ode45, 19 iniş, en büyük fark: açı (derece)",0,2.89951449516934e-08,0.0001,tuttu
+3d,"Simulink ile ode45, 19 iniş, en büyük fark: varış anı (s)",0,6.01389515964001e-09,0.0001,tuttu

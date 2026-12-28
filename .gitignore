@@ -10,3 +10,9 @@ slprj/
 engine-response/matlab/**/*.mat
 engine-response/matlab/ILERLEME.md
 engine-response/matlab/yorunge/asama4_alfa1.7_ilk200.csv
+engine-failure/matlab/**/*.mat
+engine-failure/matlab/yorunge/*_ilk200.csv
+engine-failure/matlab/asama3/model_bitis.png
+engine-failure/matlab/asama4/model*.png
+engine-failure/matlab/asama5/model*.png
+!engine-failure/matlab/asama5/model_plan.png

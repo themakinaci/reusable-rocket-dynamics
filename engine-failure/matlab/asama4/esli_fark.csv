@@ -1,0 +1,15 @@
+karsilastirma,fark,yari_aralik,kazanilan,kaybedilen
+"PI - P, A=2.0g, arızasız",0.0025,0.0106022106729908,61,56
+"PI - P, A=2.0g, arızalı",0.0005,0.00259334447725262,4,3
+"PI - P, A=2.5g, arızasız",-0.004,0.0102792129403922,51,59
+"PI - P, A=2.5g, arızalı",0.0005,0.0102338477687052,55,54
+"düşey öncelik kuralı - vektör kuralı, A=2.0g, arızasız, P",-0.0315,0.0109599514579968,32,95
+"düşey öncelik kuralı - vektör kuralı, A=2.0g, arızasız, PI",-0.0255,0.0108136198133559,36,87
+"düşey öncelik kuralı - vektör kuralı, A=2.0g, arızalı, P",-0.005,0.00366111864645103,2,12
+"düşey öncelik kuralı - vektör kuralı, A=2.0g, arızalı, PI",-0.004,0.00366347989703282,3,11
+"düşey öncelik kuralı - vektör kuralı, A=2.5g, arızasız, P",-0.049,0.0132674379021784,45,143
+"düşey öncelik kuralı - vektör kuralı, A=2.5g, arızasız, PI",-0.046,0.0139236418652495,57,149
+"düşey öncelik kuralı - vektör kuralı, A=2.5g, arızalı, P",0.0075,0.0121202810109514,84,69
+"düşey öncelik kuralı - vektör kuralı, A=2.5g, arızalı, PI",0.0115,0.0127329763059952,96,73
+"düşey öncelik kuralı - vektör kuralı, A=2.0g, arızalı, P, yedekli",-0.0255,0.010077740380734,28,79
+"düşey öncelik kuralı - vektör kuralı, A=2.0g, arızalı, PI, yedekli",-0.0275,0.010256731086597,28,83

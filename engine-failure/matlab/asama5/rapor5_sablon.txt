@@ -1,0 +1,273 @@
+# Aşama 5: planın ölçülen başlangıç durumuna göre çizilmesi
+
+## Özet
+
+1. Yatay plan artık ölçülen konum ve hızdan çizilir; hiçbir girdide plan 15 dereceden çok açı istemez (en çok <<sprintf('%.1f', max(ab.AC.aci_derece))>>).
+2. Dört ölçüt birlikte, PI, 2.5g: arızasız %<<yz(S(false,2.5,false,'PI',false).oran_hepsi)>>'den %<<yz(S(true,2.5,false,'PI',false).oran_hepsi)>>'a, arızalı %<<yz(S(false,2.5,true,'PI',false).oran_hepsi)>>'dan %<<yz(S(true,2.5,true,'PI',false).oran_hepsi)>>'a çıkar.
+3. 2g'de arızasız %<<yz(S(false,2,false,'PI',false).oran_hepsi)>>'dan %<<yz(S(true,2,false,'PI',false).oran_hepsi)>>'e, yedekli %<<yz(S(false,2,true,'PI',true).oran_hepsi)>>'den %<<yz(S(true,2,true,'PI',true).oran_hepsi)>>'a çıkar; yedeksiz arızada %<<yz(S(true,2,true,'PI',false).oran_hepsi)>>'te kalır, çünkü itki yetmez.
+4. Arızasız 2.5g'de kaybın yüzde <<sprintf('%.0f', 100*c.E.fark(6)/(1-c.E.once(6)))>> kadarı giderilir. Başarı artık x0 hatasına bağlı değildir; kalan kayıp hemen hep açı ölçütündendir.
+5. Kalan kaybın en büyük kaynağı yatay bozucu ivme a_r'dir: kapatılınca oran %<<yz(d.T.oran_hepsi(2))>> olur. Bütün etkenler kapatılınca %<<yz(d.T.oran_hepsi(7))>>.
+6. 2.5g'de arızanın bedeli <<sprintf('%.2f', -100*c.AB.fark(3))>> yüzde puandır. Sert inen <<sprintf('%d', c.pc.sert)>> inişte motor ya ilk 1 saniyede ya da inişin son anlarında durmuştur.
+7. w = <<sprintf('%.2f', e.en.w)>> yeni girdilerde arızalı oranı %<<yz(e.T2.oran_hepsi(1))>>'dan %<<yz(e.T2.oran_hepsi(2))>>'e çıkarır, ama sert iniş artar; yatay planı erken bitirmek w = 0.75 ve üstünde yarar sağlamadı.
+8. Eski plan yeni kodda Aşama 4'ü iniş iniş aynen verdi; <<sprintf('%d', height(K))>> sınamadan <<sprintf('%d', height(TK))>> tanesi tutmadı.
+
+**Dağılımlar örnektir, araç verisi değildir; oranlar gerçek bir aracın başarı olasılığı sayılmaz.**
+
+## Model ve yeni plan
+
+Hareket denklemleri, düşey plan, denetleyici ve düşey öncelik kuralı Aşama 3-4'teki gibidir. alfa = 1.5, $t_p=$ <<sprintf('%.4f', p.t_p)>> s, $a_d+g=$ <<sprintf('%.4f', p.a_d+p.g)>> m/s². Ölçütler: düşey hız en çok 2 m/s, |x| en çok 5 m, |yatay hız| en çok 1 m/s, |açı| en çok 3 derece. Değişen tek şey yatay plandır: eski plan her inişte 50 m'den ve durgun başlar, yeni plan ölçülen $x_b=x_0+b_x$ konumundan ve $v_b=v_{x0}$ hızından.
+
+## 5a. Yatay planın türetilmesi
+
+**Soru.** Ölçülen konum ve hızdan başlayıp $t_p$ anında x = 0'da duran plan nedir, en çok ne kadar eğilme ister?
+
+### Polinom
+
+$s=t/t_p$, $V=v_bt_p$ ve $x=c_0+c_1s+c_2s^2+c_3s^3+c_4s^4+c_5s^5$ alınır.
+
+1. $x(0)=x_b$, $\dot x(0)=v_b$, $\ddot x(0)=0$ koşullarından $c_0=x_b$, $c_1=V$, $c_2=0$.
+2. s = 1'deki üç koşul:
+
+```math
+c_3+c_4+c_5=-x_b-V,\qquad 3c_3+4c_4+5c_5=-V,\qquad 6c_3+12c_4+20c_5=0
+```
+
+3. İkinciden birincinin 3 katı çıkarılır: $c_4+2c_5=3x_b+2V$. Üçüncüden birincinin 6 katı çıkarılır: $6c_4+14c_5=6x_b+6V$. Buradan $2c_5=-12x_b-6V$.
+
+```math
+c_3=-10x_b-6V,\qquad c_4=15x_b+8V,\qquad c_5=-6x_b-3V
+```
+
+Yani plan, eski biçim ile başlangıç hızının katkısının toplamıdır:
+
+```math
+x_{plan}=x_b(1-10s^3+15s^4-6s^5)+v_bt_p(s-6s^3+8s^4-3s^5)
+```
+
+$x_b=50$, $v_b=0$ verilince eski plan aynen geri gelir.
+
+### En büyük yatay ivme
+
+```math
+t_p^2\,\ddot x_{plan}=6c_3s+12c_4s^2+20c_5s^3
+```
+
+Uçlarda sıfırdır. Türevinin kökleri $c_3+4c_4s+10c_5s^2=0$ denklemindendir:
+
+```math
+s_{1,2}=\frac{-2c_4\pm\sqrt{4c_4^2-10c_3c_5}}{10c_5}=\frac{30x_b+16V\mp\sqrt{300x_b^2+300x_bV+76V^2}}{60x_b+30V}
+```
+
+Kökün içi: $4(15x_b+8V)^2-10(10x_b+6V)(6x_b+3V)=300x_b^2+300x_bV+76V^2$. Ayırtacı $300^2-4\cdot300\cdot76=-1200\lt 0$ olduğundan bu ifade her zaman artıdır; iki kök hep gerçektir. $c_5=0$ (yani $V=-2x_b$) ise tek kök $s=-c_3/(4c_4)$ kalır. En büyük ivme:
+
+```math
+|\ddot x|_{enb}=\max_{s_i\in[0,1]}\frac{|6c_3s_i+12c_4s_i^2+20c_5s_i^3|}{t_p^2}
+```
+
+**v_b = 0 özel durumu.** $V=0$ iken $s_{1,2}=(30\mp10\sqrt3)/60=(3\mp\sqrt3)/6$ ve parantez $|x_b| |{-60}s+180s^2-120s^3|=(10/\sqrt3)|x_b|$ olur. Bu, Aşama 3a'daki $(10/\sqrt3) x_b/t_p^2$ sonucudur.
+
+### Gereken açının dağılımı
+
+$\theta=\arctan\bigl(|\ddot x|_{enb}/(a_d+g)\bigr)$, Aşama 4'ün 2000 girdisi:
+
+<<tabloya(ab.AC, {'dilim','aci_derece'}, {'Dilim (0: en küçük, 1: en büyük)','Gereken açı (derece)'}, {'%.2f','%.3f'})>>
+
+15 dereceyi aşan iniş: **<<sprintf('%d', ab.asan)>>**. Plan bakımından açı sınırı hiçbir inişte engel değildir; pay yönelim gecikmesine ve hataların düzeltilmesine kalır.
+
+![Plan ve gereken açı](plan_5a.png)
+
+### Sınama
+
+<<tabloya(ab.K(strcmp(ab.K.asama,'5a'),:), {'sinama','beklenen','bulunan','sinir','sonuc'}, {'Sınama','Beklenen','Bulunan','Sınır','Sonuç'}, {'%s','%.6g','%.6g','%.0e','%s'})>>
+
+Örneklere $c_5=0$ durumu da katıldı.
+
+**Sınırlar.** Açı, planın yatay ivmesi ile düşey planın sabit itkisinden hesaplanır; geri beslemenin ve gecikmenin istediği ek açı içinde değildir.
+
+## 5b. Tek inişler
+
+**Soru.** Bozucu yokken plan her başlangıçtan izlenebiliyor mu? (A = 2.5g, N = 3, PI, w = 1.5, Ki = 0.2, tau = 0.1 s, tau_th = 0.5 s, arızasız.)
+
+<<tabloya(ab.Tb, {'x0_m','vx0_ms','plan_aci_derece','v_ms','x_m','vx_ms','th_derece','aci_sinirda_s'}, {'x0 (m)','vx0 (m/s)','Planın istediği açı (derece)','Varış hızı (m/s)','x (m)','Yatay hız (m/s)','Açı (derece)','Açı komutu sınırda (s)'}, {'%d','%d','%.2f','%.4f','%.4f','%.4f','%.3f','%.2f'})>>
+
+![Tek inişler](tek_inis_5b.png)
+
+x0 = 25, 50 ve 75 m'de ve 100 m'nin 0 ve -2 m/s hızlı başlangıçlarında dört ölçüt de sağlanır. x0 = 100 m, vx0 = 2 m/s'de plan 15 dereceden çok açı ister; komut inişin büyük bölümünde sınırda kalır ve gemi hedefi kaçırır. Bu nokta 5a'daki formülün öngördüğü yerdedir. Planın istediği açı 12 dereceyi geçince komut, yönelim gecikmesini kapatmak için sınıra değmeye başlar.
+
+ode45 ile RK4 (1.25 ms) arasında en büyük fark: düşey hız <<sprintf('%.1e', max(abs(ab.Tb.fark_v)))>> m/s, yatay hız <<sprintf('%.1e', max(abs(ab.Tb.fark_vx)))>> m/s, x <<sprintf('%.1e', max(abs(ab.Tb.fark_x)))>> m, açı <<sprintf('%.1e', max(abs(ab.Tb.fark_th)))>> derece. Fark, komutun sınıra değdiği inişlerde büyür; integral orada ani açılıp kapanır.
+
+**Sınırlar.** Gecikme, itki hatası, bozucu ve ölçüm sapması yoktur.
+
+## 5c. 2000 rastgele iniş
+
+**Soru.** Aynı girdilerle yeni plan ne kazandırır?
+
+Girdiler `asama4/girdiler.csv` dosyasından okundu, yeniden üretilmedi. Adım 1.25 ms.
+
+### Yeni kodun eski planla sınanması
+
+$x_b=50$, $v_b=0$ verildi ve sonuçlar `asama4/inisler.csv` ile iniş iniş karşılaştırıldı:
+
+<<tabloya(c.S, {'durum','fark_v','fark_x','fark_vx','fark_th','farkli_karar'}, {'Durum','Düşey hız farkı (m/s)','x farkı (m)','Yatay hız farkı (m/s)','Açı farkı (derece)','Farklı karar'}, {'%s','%.1e','%.1e','%.1e','%.1e','%d'})>>
+
+5e-07 düzeyindeki fark, eski dosyanın altı ondalığa yuvarlanmasındandır.
+
+### Yeni planın sonucu
+
+Yüzde ve %95 Wilson aralığı:
+
+<<tabloya(oran(c.T(c.T.yeni_plan,:)), {'durum','varmayan','m_hepsi','m_dusey','m_x','m_vx','m_th'}, {'Durum','Varmayan','Hepsi','Düşey hız','x','Yatay hız','Açı'}, {'%s','%d','%s','%s','%s','%s','%s'})>>
+
+Eski plan / **yeni plan**:
+
+<<yanyana(c.T)>>
+
+![Başarı oranları](basari_orani_5c.png)
+
+Aynı girdiler üzerinde eşli fark, dört ölçüt birlikte (önce: eski plan, sonra: yeni plan):
+
+<<esli_t(c.E)>>
+
+Kazanç her durumda sıfırdan ayrıdır. Az sayıda iniş ise yeni planla kaybedilir; plan değişince yere değme anındaki açı da değişir ve sınıra yakın inişler iki yöne de geçebilir. A = 2g ve arızada kazanç küçüktür, çünkü orada belirleyici olan itki yetersizliğidir; plan bunu değiştirmez.
+
+### Başarısızlık hangi ölçütten geliyor
+
+Yeni plan, iniş sayısı:
+
+<<tabloya(c.N(c.N.yeni_plan,:), {'durum','basarisiz','dusey','x','vx','th','yalniz_dusey','yalniz_x','yalniz_vx','yalniz_th','birden_cok'}, {'Durum','Başarısız','Düşey hız','x','Yatay hız','Açı','Yalnız düşey','Yalnız x','Yalnız yatay hız','Yalnız açı','Birden çok'}, {'%s','%d','%d','%d','%d','%d','%d','%d','%d','%d','%d'})>>
+
+Arızasız inişte x ve yatay hız sorunu neredeyse biter; kalan kaybın hemen hepsi yalnız açıdandır.
+
+### Başlangıç x hatasına göre
+
+Dört ölçüt birlikte, yüzde (PI):
+
+<<tabloya(yuzde(c.Q, {'d2_eski','d2_yeni','d25_eski','d25_yeni','d25a_eski','d25a_yeni'}), {'x0_hatasi_m','inis','d2_eski','d2_yeni','d25_eski','d25_yeni','d25a_eski','d25a_yeni'}, {'x0 hatası (m)','İniş','2g arızasız, eski','yeni','2.5g arızasız, eski','yeni','2.5g arızalı, eski','yeni'}, {'%s','%d','%.1f','%.1f','%.1f','%.1f','%.1f','%.1f'})>>
+
+![x0 hatasına göre başarı](x0_hatasi_5c.png)
+
+Eski planda başarı x0 hatasıyla düşer; yeni planda bu bağımlılık kalmaz.
+
+![Yörüngeler](yorunge_5c.png)
+
+### Ölçüm sapması
+
+Denetleyici x yerine $x+b_x$ görür ve bunu sıfıra götürür; gemi $x\approx-b_x$'e iner. A = 2.5g, arızasız, PI: x'in $b_x$'e göre eğimi <<sprintf('%.3f', c.sap.egim)>> (ilinti <<sprintf('%.3f', c.sap.kor)>>). Yatay hız ve açı ölçütünü sağlayan inişlerde <<sprintf('%.3f (ilinti %.3f)', c.sap.egim_d, c.sap.kor_d)>>. x'in standart sapması <<sprintf('%.2f', c.sap.x_std)>> m, sapmanınki <<sprintf('%.2f', std(G.bx))>> m'dir. 5 m'lik ölçüt yanında bu küçüktür. Düzeltilmeye çalışılmadı.
+
+### Arızanın bedeli (A = 2.5g)
+
+Aynı girdilerde arızasız (önce) ve arızalı (sonra):
+
+<<esli_t(c.AB)>>
+
+Yeni planda <<sprintf('%d', c.pc.sert)>> iniş (PI) 2 m/s'den hızlı iner; ortalamaları <<sprintf('%.1f', c.pc.v_ort)>>, en büyüğü <<sprintf('%.1f', c.pc.v_enb)>> m/s. Ortak özellikleri:
+
+<<strrep(tabloya(c.SE, {'buyukluk','sert_ort','sert_enk','sert_enb','obur_ort'}, {'Büyüklük','Sert inenlerde ortalama','En küçük','En büyük','Öbürlerinde ortalama'}, {'%s','%.3f','%.3f','%.3f','%.3f'}), '|x0 - 50|', 'x0 hatası')>>
+
+**Neden.** Tepki süresi eşdeğer bir gecikme sayılırsa motor $d=$ gecikme + tau kadar geç devreye girer. O anda $v=v_a+gd$, $y=h_a-v_ad-gd^2/2$ ve durmak için gereken itki $v^2/(2y)+g$'dir. Arızadan sonraki sınır $k\cdot2.5g\cdot2/3$. İtki payı:
+
+```math
+\text{pay}=\tfrac{5}{3}k-\Bigl(\frac{v^2}{2gy}+1\Bigr)
+```
+
+Sert inenlerin <<sprintf('%d/%d', c.pc.pay_eksi_sert, c.pc.sert)>>'ünde pay eksidir, ama pay eksi olan <<sprintf('%d', c.pc.pay_eksi)>> inişin çoğu yumuşak iner. Ayıran şey arıza anıdır:
+
+<<tabloya(AZ, {'t_a','inis','sert','eksi','eksi_sert'}, {'Arıza anı (s)','İniş','Sert inen','Payı eksi olan','Payı eksi ve sert'}, {'%s','%d','%d','%d','%d'})>>
+
+- **Erken arıza (ilk 1 s).** Motorlar geç açılmış, açık henüz üç motorla kapatılmamıştır. İki motorun gücü yetmez; ortalama varış hızı <<sprintf('%.1f', az.erken_v)>> m/s'dir.
+- **1 s ile 10 s arası.** Hiç sert iniş yoktur; üç motorun ilk saniyede yaptığı düzeltme yetmiştir.
+- **Son anda arıza.** <<sprintf('%d', az.gec)>> inişte motor, <<sprintf('%.1f', az.gec_enk)>> s'den sonra durur; itki açığını kapatacak süre kalmaz. Bu inişlerde hız en çok <<sprintf('%.1f', az.gec_v)>> m/s'dir.
+
+Pay hesabı kaba bir açıklamadır, kesin bir ayraç değildir.
+
+### Sınama
+
+Adım iki katına çıkarılınca (2.5 ms), yeni plan:
+
+<<tabloya(c.z, {'durum','fark_v','fark_x','fark_vx','fark_th','basari_degisen','olcut_degisen'}, {'Durum','Düşey hız farkı (m/s)','x farkı (m)','Yatay hız farkı (m/s)','Açı farkı (derece)','Sonucu değişen iniş','Herhangi bir ölçütü değişen'}, {'%s','%.1e','%.1e','%.1e','%.1e','%d','%d'})>>
+
+Simulink (plan bloğu yeni polinomla), 20 iniş: en büyük fark düşey hızda <<sprintf('%.1e', max(abs(c.SK.fark_v)))>> m/s, x'te <<sprintf('%.1e', max(abs(c.SK.fark_x)))>> m, yatay hızda <<sprintf('%.1e', max(abs(c.SK.fark_vx)))>> m/s, açıda <<sprintf('%.1e', max(abs(c.SK.fark_th)))>> derece.
+
+![Model](../asama3/model.png)
+
+![Plan bloğu](model_plan.png)
+
+**Sınırlar.** Hız kusursuz ölçülür, ölçüm gürültüsü yoktur, plan yalnız bir kez çizilir. Gerçek ölçüm hatası başlangıç hızına da girerse kazanç azalabilir.
+
+## 5d. Kalan kayıp nereden geliyor
+
+**Soru.** Yeni planda A = 2.5g, arızasız, PI için kalan kaybı hangi etken doğuruyor?
+
+<<tabloya(oran(yuzde(d.T, {'fark','yari_aralik'})), {'etken','m_hepsi','m_dusey','m_x','m_vx','m_th','fark','yari_aralik','kazanilan','kaybedilen'}, {'Kapatılan etken','Hepsi (%)','Düşey hız','x','Yatay hız','Açı','Fark (yüzde puan)','%95 yarı aralık','Kazanılan','Kaybedilen'}, {'%s','%s','%s','%s','%s','%s','%+.2f','%.2f','%d','%d'})>>
+
+![Etkenler](etkenler_5d.png)
+
+En çok kazandıran etken **<<d.TT.en>>** (<<sprintf('%+.2f', 100*max(d.T.fark(2:6)))>> yüzde puan), ardından tepki sürelerinin kısalması (<<sprintf('%+.2f', 100*d.T.fark(6))>>) ve ölçüm sapmasının kalkması (<<sprintf('%+.2f', 100*d.T.fark(5))>>) gelir. İtki hatasının kapatılmasının etkisi %95 aralığında sıfırdan ayrılmaz. Gecikmenin kapatılması oranı artırmaz, <<sprintf('%.2f', -100*d.T.fark(3))>> puan düşürür; aralık sıfırı ancak kıl payı dışarıda bırakır, bu yüzden kesin bir etki sayılmamalıdır.
+
+Tek tek etkilerin toplamı <<sprintf('%.1f', 100*d.TT.tekler)>>, birlikte etki <<sprintf('%.1f', 100*d.TT.birlikte)>> yüzde puandır; **eşit değildir**. Hepsi kapalıyken başarı <<yz(d.T.oran_hepsi(7))>>'dir, daha fazla kazanacak yer yoktur; aynı iniş birden çok etkenin kapatılmasıyla kurtulabildiği için tekler toplanınca aynı iniş birden çok kez sayılır.
+
+### Denge açısı ile gerçek açı
+
+Yatay bozucuyu dengelemek için $\tan\theta=-a_r/g$ gerekir; |a_r| > <<sprintf('%.4f', p.g*tand(3))>> m/s² ise 3 derece aşılır.
+
+| | İniş |
+|---|---|
+| Denge açısı 3 dereceyi aşan (beklenen) | <<sprintf('%d', d.DA.beklenen)>> |
+| Açı ölçütünü gerçekte kaçıran | <<sprintf('%d', d.DA.gercek)>> |
+| İkisi birden | <<sprintf('%d', d.DA.ikisi)>> |
+| Beklenen ama kaçırmayan | <<sprintf('%d', d.DA.yalniz_beklenen)>> |
+| Beklenmeyen ama kaçıran | <<sprintf('%d', d.DA.yalniz_gercek)>> |
+
+Denge açısı kaybın yalnız bir bölümünü açıklar: kaçıran <<sprintf('%d', d.DA.gercek)>> inişin <<sprintf('%d', d.DA.ikisi)>> tanesi bu yüzden beklenir. Öbür <<sprintf('%d', d.DA.yalniz_gercek)>> inişte denge açısı 3 derecenin altındadır, ama gemi yere değdiğinde açı dengesine oturmamıştır: varış açısı ile denge açısının farkının standart sapması <<sprintf('%.2f', d.DA.fark_std)>> derece, ilintisi <<sprintf('%.2f', d.DA.kor)>>'dir. Bu inişlerde de |a_r| öbürlerinden büyüktür (ortalama <<sprintf('%.2f', d.DA.yg_ar)>>, ölçütü sağlayan ve denge açısı küçük olanlarda <<sprintf('%.2f', d.DA.obur_ar)>> m/s²) ve a_r = 0 yapılınca açıyı kaçıran iniş <<sprintf('%d', d.DA.gercek)>>'den <<sprintf('%d', d.DA.gercek_ar0)>>'e iner. Yani a_r hem dengeyi kaydırır hem de gecikme ve sapmanın doğurduğu salınımla birleşip sınırı aştırır.
+
+**Sınırlar.** Etkenler yalnız bir çalışma noktasında ve tek tek kapatıldı; ikili etkileşimler ayrılmadı.
+
+## 5e. Kazanç ve bitiş süresi
+
+**Soru.** Daha yavaş ya da hızlı bir denetleyici veya yatay planın erken bitmesi kalan kaybı azaltır mı? (A = 2.5g, PI, yeni plan, dt = 2.5 ms.)
+
+### Kararlılık
+
+Aşama 1b'deki karakteristik denklem $\tau s^4+s^3+kK_ds^2+kK_ps+kK_i=0$ ve Routh koşulu $K_i\lt kK_p(K_d-\tau K_p)$'dir. $K_p=w^2$, $K_d=\sqrt2w$, $K_i=0.2(w/1.5)^3$. Yatay eksende $\tau$ yerine $\tau_\theta$ konur (küçük açı yaklaşımı). En elverişsiz değerlerle:
+
+<<tabloya(e.KR, {'w','Ki','Ki_sinir_tau','kok_tau','Ki_sinir_tau_th','kok_tau_th'}, {'w (1/s)','Ki','Ki sınırı, tau en büyük','En büyük kök (gerçek kısım)','Ki sınırı, tau_th en büyük','En büyük kök (gerçek kısım)'}, {'%.2f','%.4f','%.4f','%+.4f','%.4f','%+.4f'})>>
+
+**w = 2'de yatay eksen, tau_th büyükken kararsızdır**: 2000 girdinin <<sprintf('%d', nnz(0.2*(2/1.5)^3 >= 4*(2*sqrt(2) - 4*G.tau_th)))>> tanesi koşulu sağlamaz (yatay eksende k = 1 alınarak ve motorun tau'su yok sayılarak; gerçek k ile 106). Öbür w değerlerinde bütün girdilerde pay vardır.
+
+### Tarama (tohum 1)
+
+$t_x=t_p-\Delta$. Varmayan iniş sayısı bütün birleşimlerde en çok <<sprintf('%d', max(e.T.varmayan))>>.
+
+<<tabloya(oran(e.T), {'w','Delta_s','ariza','m_hepsi','m_dusey','m_x','m_vx','m_th'}, {'w (1/s)','Delta (s)','Arıza','Hepsi (%)','Düşey hız','x','Yatay hız','Açı'}, {'%.2f','%d','%s','%s','%s','%s','%s','%s'})>>
+
+![Tarama haritası](harita_5e.png)
+
+Arızalı durumda en iyisi **w = <<sprintf('%.2f', e.en.w)>>, Delta = <<sprintf('%d', e.en.D)>> s** (%<<yz(e.en.oran)>>). Yatay planı erken bitirmek w = 0.75 ve üstünde yarar sağlamaz.
+
+### İkinci küme (tohum 2)
+
+Seçim ilk kümeye uydurulmuş olabileceğinden sonuç 2000 yeni girdiden verilir:
+
+<<tabloya(oran(e.T2), {'w','Delta_s','ariza','m_hepsi','m_dusey','m_x','m_vx','m_th'}, {'w (1/s)','Delta (s)','Arıza','Hepsi (%)','Düşey hız','x','Yatay hız','Açı'}, {'%.2f','%d','%s','%s','%s','%s','%s','%s'})>>
+
+Eşli fark (önce: w = 1.5; sonra: seçilen):
+
+<<esli_t(e.E2)>>
+
+Kazanç ikinci kümede de sıfırdan ayrıdır: arızalıda <<sprintf('%.2f', 100*e.E2.fark(1))>>, arızasızda <<sprintf('%.2f', 100*e.E2.fark(6))>> yüzde puan. **Bedeli vardır:** açı ölçütü düzelirken arızalı inişte düşey hız ölçütü <<sprintf('%.2f', -100*e.E2.fark(2))>> puan kötüleşir, yani sert iniş artar. Sert iniş açı aşımından ağır bir sonuç sayılırsa w = 1.5 yeğlenebilir.
+
+### Sınama
+
+Tohum 2'nin dört koşusu 1.25 ms ile yinelendi; sonucu değişen iniş: <<sprintf('%d', sum(e.K.bulunan(contains(e.K.sinama,'tohum 2'))))>>. Yatay planı erken biten koşular da ode45 ile karşılaştırıldı (60 iniş): en büyük fark düşey hızda <<sprintf('%.1e', max(abs(ff.F.fark_v)))>> m/s, x'te <<sprintf('%.1e', max(abs(ff.F.fark_x)))>> m, açıda <<sprintf('%.1e', max(abs(ff.F.fark_th)))>> derece.
+
+**Sınırlar.** Izgara kabadır (5 w, 3 Delta), Kp, Kd ve Ki ayrı ayrı aranmadı; iki eksen aynı kazancı kullanır. Ölçüm gürültüsü olmadığından büyük w'nin gürültüye duyarlılığı görünmez.
+
+## Tutmayan sınamalar
+
+<<tutmayan(TK)>>
+
+İlk denemelerde iki hata sınamalarla yakalandı ve düzeltildi: en büyük ivmenin kodunda karekök terimi iki kez 2 ile çarpılıyordu (5a), Simulink'te hızlı yeniden başlatma plan bloğundaki $x_b$ ve $v_b$ değişikliklerini yok sayıyordu (5c). Sınırlar değiştirilmedi. Bütün sınamalar `sinama.csv` dosyasındadır (<<sprintf('%d', height(K))>> sınama).
+
+## Animasyon verisi
+
+`yorunge/asama5_ariza_A2.0g_ilk200.csv` ve `asama5_ariza_A2.5g_ilk200.csv`: yeni plan, arızalı, PI, ilk 200 iniş, saniyede 60 örnek. x_plan inişin kendi planıdır.

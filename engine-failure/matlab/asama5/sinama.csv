@@ -1,0 +1,85 @@
+asama,sinama,beklenen,bulunan,sinir,sonuc
+5a,"koşul x(0) = x_b (m), 7 örnekte en büyük hata",0,0,1e-10,tuttu
+5a,"koşul x'(0) = v_b (m/s), 7 örnekte en büyük hata",0,0,1e-10,tuttu
+5a,"koşul x''(0) = 0 (m/s^2), 7 örnekte en büyük hata",0,0,1e-10,tuttu
+5a,"koşul x(t_p) = 0 (m), 7 örnekte en büyük hata",0,1.13686837721616e-13,1e-10,tuttu
+5a,"koşul x'(t_p) = 0 (m/s), 7 örnekte en büyük hata",0,4.55590502349871e-15,1e-10,tuttu
+5a,"koşul x''(t_p) = 0 (m/s^2), 7 örnekte en büyük hata",0,0,1e-10,tuttu
+5a,"hız ile konumun sayısal türevi, en büyük fark (m/s)",0,4.57257071984074e-07,1e-05,tuttu
+5a,"ivme ile hızın sayısal türevi, en büyük fark (m/s^2)",0,2.5821859561681e-07,1e-05,tuttu
+5a,"en büyük ivme, formül ile 2 milyon noktalı ağ (m/s^2)",0,3.15925063887335e-12,1e-09,tuttu
+5a,"v_b = 0, x_b = 50: (10/sqrt(3)) x_b/t_p^2 (m/s^2)",1.85437822528262,1.85437822528262,1e-12,tuttu
+5b,"ode45 ile RK4, 12 iniş, en büyük fark: fark_v",0,1.27823745188493e-06,0.001,tuttu
+5b,"ode45 ile RK4, 12 iniş, en büyük fark: fark_x",0,0.000625154824161811,0.001,tuttu
+5b,"ode45 ile RK4, 12 iniş, en büyük fark: fark_vx",0,5.26095985362574e-05,0.001,tuttu
+5b,"ode45 ile RK4, 12 iniş, en büyük fark: fark_th",0,6.61781007142981e-05,0.001,tuttu
+5b,"ode45 ile RK4, 12 iniş, en büyük fark: fark_t",0,1.87806177827099e-05,0.001,tuttu
+5c,"2.0g, arızasız, P: eski plan, Aşama 4 ile en büyük düşey hız farkı (m/s)",0,4.999007168216e-07,1e-06,tuttu
+5c,"2.0g, arızasız, P: eski plan, Aşama 4 ile en büyük x farkı (m)",0,4.99954016963677e-07,1e-06,tuttu
+5c,"2.0g, arızasız, P: eski plan, Aşama 4 ile en büyük yatay hız farkı (m/s)",0,4.9968269658085e-07,1e-06,tuttu
+5c,"2.0g, arızasız, P: eski plan, Aşama 4'ten farklı karar",0,0,0,tuttu
+5c,"2.0g, arızasız, PI: eski plan, Aşama 4 ile en büyük düşey hız farkı (m/s)",0,4.99925514652055e-07,1e-06,tuttu
+5c,"2.0g, arızasız, PI: eski plan, Aşama 4 ile en büyük x farkı (m)",0,4.99838022527399e-07,1e-06,tuttu
+5c,"2.0g, arızasız, PI: eski plan, Aşama 4 ile en büyük yatay hız farkı (m/s)",0,4.99774719220358e-07,1e-06,tuttu
+5c,"2.0g, arızasız, PI: eski plan, Aşama 4'ten farklı karar",0,0,0,tuttu
+5c,"2.0g, arızalı, P: eski plan, Aşama 4 ile en büyük düşey hız farkı (m/s)",0,4.99856367852658e-07,1e-06,tuttu
+5c,"2.0g, arızalı, P: eski plan, Aşama 4 ile en büyük x farkı (m)",0,4.99551896293582e-07,1e-06,tuttu
+5c,"2.0g, arızalı, P: eski plan, Aşama 4 ile en büyük yatay hız farkı (m/s)",0,4.99788233104814e-07,1e-06,tuttu
+5c,"2.0g, arızalı, P: eski plan, Aşama 4'ten farklı karar",0,0,0,tuttu
+5c,"2.0g, arızalı, PI: eski plan, Aşama 4 ile en büyük düşey hız farkı (m/s)",0,4.99905652873167e-07,1e-06,tuttu
+5c,"2.0g, arızalı, PI: eski plan, Aşama 4 ile en büyük x farkı (m)",0,4.99838343881454e-07,1e-06,tuttu
+5c,"2.0g, arızalı, PI: eski plan, Aşama 4 ile en büyük yatay hız farkı (m/s)",0,4.99719155389045e-07,1e-06,tuttu
+5c,"2.0g, arızalı, PI: eski plan, Aşama 4'ten farklı karar",0,0,0,tuttu
+5c,"2.5g, arızasız, P: eski plan, Aşama 4 ile en büyük düşey hız farkı (m/s)",0,4.99892930716506e-07,1e-06,tuttu
+5c,"2.5g, arızasız, P: eski plan, Aşama 4 ile en büyük x farkı (m)",0,4.9914311484045e-07,1e-06,tuttu
+5c,"2.5g, arızasız, P: eski plan, Aşama 4 ile en büyük yatay hız farkı (m/s)",0,4.9992285222622e-07,1e-06,tuttu
+5c,"2.5g, arızasız, P: eski plan, Aşama 4'ten farklı karar",0,0,0,tuttu
+5c,"2.5g, arızasız, PI: eski plan, Aşama 4 ile en büyük düşey hız farkı (m/s)",0,4.99784397867131e-07,1e-06,tuttu
+5c,"2.5g, arızasız, PI: eski plan, Aşama 4 ile en büyük x farkı (m)",0,4.99939421416684e-07,1e-06,tuttu
+5c,"2.5g, arızasız, PI: eski plan, Aşama 4 ile en büyük yatay hız farkı (m/s)",0,4.99454068492167e-07,1e-06,tuttu
+5c,"2.5g, arızasız, PI: eski plan, Aşama 4'ten farklı karar",0,0,0,tuttu
+5c,"2.5g, arızalı, P: eski plan, Aşama 4 ile en büyük düşey hız farkı (m/s)",0,4.99942108378448e-07,1e-06,tuttu
+5c,"2.5g, arızalı, P: eski plan, Aşama 4 ile en büyük x farkı (m)",0,4.99344075421959e-07,1e-06,tuttu
+5c,"2.5g, arızalı, P: eski plan, Aşama 4 ile en büyük yatay hız farkı (m/s)",0,4.99793783581559e-07,1e-06,tuttu
+5c,"2.5g, arızalı, P: eski plan, Aşama 4'ten farklı karar",0,0,0,tuttu
+5c,"2.5g, arızalı, PI: eski plan, Aşama 4 ile en büyük düşey hız farkı (m/s)",0,4.99952468979714e-07,1e-06,tuttu
+5c,"2.5g, arızalı, PI: eski plan, Aşama 4 ile en büyük x farkı (m)",0,4.99664624009633e-07,1e-06,tuttu
+5c,"2.5g, arızalı, PI: eski plan, Aşama 4 ile en büyük yatay hız farkı (m/s)",0,4.9975735083585e-07,1e-06,tuttu
+5c,"2.5g, arızalı, PI: eski plan, Aşama 4'ten farklı karar",0,0,0,tuttu
+5c,"2.0g, arızalı, P, yedekli: eski plan, Aşama 4 ile en büyük düşey hız farkı (m/s)",0,4.99709653545288e-07,1e-06,tuttu
+5c,"2.0g, arızalı, P, yedekli: eski plan, Aşama 4 ile en büyük x farkı (m)",0,4.99962123035047e-07,1e-06,tuttu
+5c,"2.0g, arızalı, P, yedekli: eski plan, Aşama 4 ile en büyük yatay hız farkı (m/s)",0,4.99788233104814e-07,1e-06,tuttu
+5c,"2.0g, arızalı, P, yedekli: eski plan, Aşama 4'ten farklı karar",0,0,0,tuttu
+5c,"2.0g, arızalı, PI, yedekli: eski plan, Aşama 4 ile en büyük düşey hız farkı (m/s)",0,4.99818053278922e-07,1e-06,tuttu
+5c,"2.0g, arızalı, PI, yedekli: eski plan, Aşama 4 ile en büyük x farkı (m)",0,4.99909233786511e-07,1e-06,tuttu
+5c,"2.0g, arızalı, PI, yedekli: eski plan, Aşama 4 ile en büyük yatay hız farkı (m/s)",0,4.99517929242188e-07,1e-06,tuttu
+5c,"2.0g, arızalı, PI, yedekli: eski plan, Aşama 4'ten farklı karar",0,0,0,tuttu
+5c,"2.0g, arızasız, P: yeni plan, 2.5 ile 1.25 ms adım, sonucu değişen iniş sayısı",0,0,0,tuttu
+5c,"2.0g, arızasız, PI: yeni plan, 2.5 ile 1.25 ms adım, sonucu değişen iniş sayısı",0,0,0,tuttu
+5c,"2.0g, arızalı, P: yeni plan, 2.5 ile 1.25 ms adım, sonucu değişen iniş sayısı",0,0,0,tuttu
+5c,"2.0g, arızalı, PI: yeni plan, 2.5 ile 1.25 ms adım, sonucu değişen iniş sayısı",0,0,0,tuttu
+5c,"2.5g, arızasız, P: yeni plan, 2.5 ile 1.25 ms adım, sonucu değişen iniş sayısı",0,0,0,tuttu
+5c,"2.5g, arızasız, PI: yeni plan, 2.5 ile 1.25 ms adım, sonucu değişen iniş sayısı",0,0,0,tuttu
+5c,"2.5g, arızalı, P: yeni plan, 2.5 ile 1.25 ms adım, sonucu değişen iniş sayısı",0,0,0,tuttu
+5c,"2.5g, arızalı, PI: yeni plan, 2.5 ile 1.25 ms adım, sonucu değişen iniş sayısı",0,0,0,tuttu
+5c,"2.0g, arızalı, P, yedekli: yeni plan, 2.5 ile 1.25 ms adım, sonucu değişen iniş sayısı",0,0,0,tuttu
+5c,"2.0g, arızalı, PI, yedekli: yeni plan, 2.5 ile 1.25 ms adım, sonucu değişen iniş sayısı",0,0,0,tuttu
+5c,"Simulink ile toplu çözücü, 20 iniş, en büyük fark: fark_v",0,0.000212434286467555,0.01,tuttu
+5c,"Simulink ile toplu çözücü, 20 iniş, en büyük fark: fark_x",0,0.000170610639266044,0.01,tuttu
+5c,"Simulink ile toplu çözücü, 20 iniş, en büyük fark: fark_vx",0,9.1603094260595e-05,0.01,tuttu
+5c,"Simulink ile toplu çözücü, 20 iniş, en büyük fark: fark_th",0,0.000413534893993983,0.01,tuttu
+5c,"Simulink ile toplu çözücü, 20 iniş, en büyük fark: fark_t",0,0.00011752220483352,0.01,tuttu
+5d,"bütün etkenler açıkken 5c ile farklı karar",0,0,0,tuttu
+5e,"w=0.50: Routh kararı ile kök kararı (tau ve tau_th en büyükken)",3,3,0,tuttu
+5e,"w=0.75: Routh kararı ile kök kararı (tau ve tau_th en büyükken)",3,3,0,tuttu
+5e,"w=1.00: Routh kararı ile kök kararı (tau ve tau_th en büyükken)",3,3,0,tuttu
+5e,"w=1.50: Routh kararı ile kök kararı (tau ve tau_th en büyükken)",3,3,0,tuttu
+5e,"w=2.00: Routh kararı ile kök kararı (tau ve tau_th en büyükken)",1,1,0,tuttu
+5e,"tohum 2, w=1.50 Delta=0 arıza=1: 2.5 ile 1.25 ms adım, sonucu değişen iniş",0,0,0,tuttu
+5e,"tohum 2, w=0.75 Delta=0 arıza=1: 2.5 ile 1.25 ms adım, sonucu değişen iniş",0,0,0,tuttu
+5e,"tohum 2, w=1.50 Delta=0 arıza=0: 2.5 ile 1.25 ms adım, sonucu değişen iniş",0,0,0,tuttu
+5e,"tohum 2, w=0.75 Delta=0 arıza=0: 2.5 ile 1.25 ms adım, sonucu değişen iniş",0,0,0,tuttu
+5e,"ode45 ile toplu çözücü (2.5 ms), 60 iniş, w = 0.75 ve 1.5, Delta = 0, 1, 2: en büyük fark_v",0,0.000998056380845963,0.01,tuttu
+5e,"ode45 ile toplu çözücü (2.5 ms), 60 iniş, w = 0.75 ve 1.5, Delta = 0, 1, 2: en büyük fark_x",0,0.000116856083930195,0.01,tuttu
+5e,"ode45 ile toplu çözücü (2.5 ms), 60 iniş, w = 0.75 ve 1.5, Delta = 0, 1, 2: en büyük fark_vx",0,0.000102312196917309,0.01,tuttu
+5e,"ode45 ile toplu çözücü (2.5 ms), 60 iniş, w = 0.75 ve 1.5, Delta = 0, 1, 2: en büyük fark_th",0,0.00139714481471742,0.01,tuttu

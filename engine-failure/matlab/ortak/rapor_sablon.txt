@@ -1,0 +1,353 @@
+# Düşey ve düzlemsel inişte yörünge izleme ve motor arızası
+
+## Özet
+
+1. LQR kazançları $K_p=w^2$, $K_d=\sqrt2 w$ elle türetildi. Tepki süresi olan motorda P için koşul $w\tau\lt \sqrt2$, PI için ayrıca $K_i\lt kK_p(K_d-\tau K_p)$. $K_i=0.2$ ile w = 0.5 bu koşulu sağlamaz.
+2. Kusursuz motorda P, planı <<sprintf('%.0e', max(a1.KM.en_buyuk_sapma_m))>> m içinde izler.
+3. İtki yüzde 4 eksik, gecikme 0.25 s iken (alfa = 1.7) G yere <<sprintf('%.1f', S1('ii',1.7,'G',0).v_ms)>> m/s ile, P (w = 1.5) <<sprintf('%.2f', S1('ii',1.7,'P',1.5).v_ms)>> m/s ile varır. Hafif koşulda ise G daha yavaş ve daha çabuk iner. PI, varış hızında P'ye belirgin üstünlük sağlamaz.
+4. Düşeyde tek motor arızasından sonra her yükseklikte tam durmak ancak $A(N-1)/N\ge\alpha g$ ise mümkündür. A = 2g ve N = 3 yetmez; arıza h_a'da olursa varış hızı motorlar anında tepki verse bile <<sprintf('%.1f', a2.Ta.v_benzetim_ms(1))>> m/s (alfa = 1.5).
+5. Planlanabilen en küçük alfa <<sprintf('%.4f', a2.amin)>>. N = 3 için gereken en küçük A bu alfada <<sprintf('%.3f', a2.Tb.A_enaz_g(a2.Tb.N==3 & a2.Tb.alfa<1.5))>>g, alfa = 1.5'te <<sprintf('%.2f', a2.Tb.A_enaz_g(a2.Tb.N==3 & a2.Tb.alfa==1.5))>>g. A = 2g ancak N = 4 ya da daha çok motorla yeter.
+6. A = 2g, N = 3 ve tau = 0 iken geminin tam durabilmesi için yedek motor, alfa = 1.5 ve arıza h_a'da iken en geç <<sprintf('%.2f', a2.Td.d_y_formul_s(1))>> s sonra, 7.8 m'de iken <<sprintf('%.2f', a2.Td.d_y_formul_s(6))>> s sonra açılmalıdır.
+7. Düzlemsel inişte 50 m'lik yatay sapma, motorlar anında tepki verirken (tau = 0) gereken itkiyi yalnız yüzde <<sprintf('%.2f', a3.eg.ek_yuzde)>> artırır: N = 3 için <<sprintf('%.3f', a3.eg.A_vektor)>>g. 15 derece sınırıyla planlanabilen en büyük sapma <<sprintf('%.1f', a3.x0s)>> m'dir.
+8. Rastgele inişlerde (düşey öncelik kuralı, PI) dört ölçütü birlikte sağlayan oran: A = 2g arızasız yüzde <<yz(S4(2,2,false,'PI',false).oran_hepsi)>>, arızalı <<yz(S4(2,2,true,'PI',false).oran_hepsi)>>; A = 2.5g arızalı <<yz(S4(2,2.5,true,'PI',false).oran_hepsi)>>. Düşey öncelik kuralı varmayan iniş bırakmaz, ama birlikte başarıyı yükseltmez.
+9. <<sprintf('%d sınamadan %d tanesi tutmadı.', height(K), height(TK))>> Dağılımlar örnektir, araç verisi değildir.
+
+## Ortak model
+
+$g=9.81$ m/s², y yukarı, x yatay. Hava direnci yok, kütle sabit. İtki ivmesi $u=T/m$. Düşüş y = 400 m ve 60 m/s aşağı hızla başlar; $E_0=60^2+2g\cdot400=$ <<sprintf('%.0f', p.E0)>> m²/s². N özdeş motorun her biri en çok A/N verir. Arızalanan motorun itkisi bir anda sıfırlanır, komut kalan motorlara eşit bölünür. Zaman, geminin $h_a=E_0/(2\alpha g)$ yüksekliğine vardığı anda başlar; 400 m'den oraya düşüş alfa = 1.5'te <<sprintf('%.3f', planla(p,1.5).t_d)>> s, alfa = 1.7'de <<sprintf('%.3f', planla(p,1.7).t_d)>> s sürer.
+
+Eşdeğer varış hızı, yere varan gemide düşey hız, y > 0'da duran gemide $\sqrt{2gy}$'dir.
+
+Çözücüler: `coz.m` (ode45, bağıl hata sınırı 1e-9, evre sınırları ve bitiş olayla), `toplu.m` (vektörel RK4, ayrı yazıldı) ve Simulink (`kur_duzlem.m`).
+
+## Aşama 1: düşeyde yörünge izleme
+
+**Soru.** Önceden çizilen planı izleyen P ve PI yasaları, yüksekliğe bağlı G yasasına göre ne kazandırır?
+
+### Plan
+
+Gemi $h_a$'ya $v_a=\sqrt{60^2+2g(400-h_a)}$ hızıyla varır. 0.5 m'de 0.5 m/s olması için sabit yavaşlama ve süresi:
+
+```math
+a_d=\frac{v_a^2-0.5^2}{2(h_a-0.5)},\qquad t_p=\frac{v_a-0.5}{a_d}
+```
+
+Sonra 0.5 m/s ile iner. $u_{plan}$ yavaşlamada $a_d+g$, son evrede $g$'dir.
+
+### 1a. LQR kazançları
+
+Sapma $e=y-y_{plan}$ için $\ddot e=\delta u$. Durum $(e,\dot e)$, $Q=\mathrm{diag}(w^4,0)$, $R=1$, $P=\begin{pmatrix}p_1&p_2\\p_2&p_3\end{pmatrix}$.
+
+Riccati denklemi $A^TP+PA-PBB^TP+Q=0$ üç denklem verir:
+
+```math
+w^4-p_2^2=0,\qquad p_1-p_2p_3=0,\qquad 2p_2-p_3^2=0
+```
+
+Birinciden $p_2=w^2$, üçüncüden $p_3=\sqrt{2p_2}=\sqrt2 w$ (P'nin pozitif tanımlı olması için artı kök). Kazanç $K=B^TP=(p_2, p_3)$:
+
+```math
+K_p=w^2,\qquad K_d=\sqrt2\,w
+```
+
+Kapalı çevrim $s^2+\sqrt2ws+w^2=0$, sönüm oranı 0.707.
+
+<<tabloya(a1.LQ, {'w','Kp_elle','Kp_lqr','Kd_elle','Kd_lqr'}, {'w (1/s)','Kp elle','Kp lqr()','Kd elle','Kd lqr()'}, {'%.1f','%.4f','%.4f','%.6f','%.6f'})>>
+
+### 1b. Tepki süresi olan motorda kararlılık
+
+$\ddot e=k q$, $\tau\dot q+q=-K_pe-K_d\dot e$. Yerine konunca:
+
+```math
+\tau s^3+s^2+kK_ds+kK_p=0
+```
+
+Routh koşulu $1\cdot kK_d\gt \tau\cdot kK_p$, yani
+
+```math
+\tau<\frac{K_d}{K_p}=\frac{\sqrt2}{w}\quad\Longleftrightarrow\quad w\tau<\sqrt2
+```
+
+k bu sınırı değiştirmez. PI'da $\tau s^4+s^3+kK_ds^2+kK_ps+kK_i=0$. Routh dizisinin üçüncü satırı $b=k(K_d-\tau K_p)$, dördüncü satırı $kK_p-kK_i/b$'dir. İkisi de artı olmalıdır:
+
+```math
+w\tau<\sqrt2,\qquad K_i<k\,K_p\,(K_d-\tau K_p)
+```
+
+<<tabloya(a1.KR, {'w','tau_s','k','tau_sinir_s','P_en_sag_kok','Ki_sinir','PI_en_sag_kok','PI_kararli'}, {'w','tau (s)','k','P sınır tau (s)','P en sağ kök','PI sınır Ki','PI en sağ kök','Ki = 0.2 kararlı mı'}, {'%.1f','%.1f','%.2f','%.3f','%.4f','%.4f','%.4f','%s'})>>
+
+Sınırlar polinom köklerinden sayısal olarak da bulundu; fark en çok <<sprintf('%.0e', enb(a1.K, 'köklerden'))>>. **w = 0.5'te Ki = 0.2 kararsızdır.** Büyük w'de PI kararlıdır ama en yavaş kökü sıfıra yakındır (yaklaşık $-K_i/K_p$); integral yavaş dolar.
+
+### 1c. Kusursuz motor
+
+<<tabloya(a1.KM, {'alfa','w','en_buyuk_sapma_m','v_ms','t_s','plan_t_s'}, {'alfa','w','Plandan en büyük sapma (m)','Varış hızı (m/s)','Varış anı (s)','Planın anı (s)'}, {'%.1f','%.1f','%.1e','%.6f','%.4f','%.4f'})>>
+
+Sapma sayısal hata düzeyindedir.
+
+### 1d. Gecikme, tepki süresi ve itki hatası
+
+Koşullar: (i) gecikme 0.1 s, tau 0.1 s, k = 1; (ii) 0.25 s, 0.2 s, k = 0.96; (iii) 0.25 s, 0.2 s, k = 1.04. Hücreler: eşdeğer varış hızı (m/s), h_a'dan süre (s), en büyük itki (g). Plan yere değene dek 0.5 m/s inişi sürdürür.
+
+<<tablo1d(a1.T, true)>>
+
+![Aşama 1d varış hızları](asama1/varis_hizi_1d.png)
+
+**Planın sonu için öbür okuma.** Plan y = 0'a varınca orada durursa (aynı biçimde hücreler):
+
+<<tablo1d(a1.T, false)>>
+
+Bu okumada itki fazlası (iii), w en çok 1.5 iken P'yi yerin üstünde asılı bırakır (w = 2'de gemi durmadan yere değer); son evredeki kalıcı sapma formülü tam bu yüksekliği verir. Ana sonuç birinci okumadır; neden KARARLAR.md'de.
+
+**Kalıcı sapma.** Sapma sabitse gerçekleşen itki planınkine eşittir: $k(u_{plan}-K_pe)=u_{plan}$.
+
+```math
+e_\infty=\frac{u_{plan}}{K_p}\Bigl(1-\frac1k\Bigr)
+```
+
+k < 1'de gemi planın altında, k > 1'de üstünde kalır. PI'da dengede $\dot I=e=0$ olmak zorundadır; sapma sıfıra gider, farkı integral taşır: $K_iI_\infty=u_{plan}(1-1/k)$. Bunun süresi $K_p/K_i$ düzeyindedir (w = 1.5'te en yavaş kök <<sprintf('%.4f', a1.yv)>> 1/s, yani yaklaşık <<sprintf('%.0f', -1/a1.yv)>> s); iniş ise 14 s'den kısadır. Bu yüzden PI sapmayı iniş içinde yalnız azaltır.
+
+Yavaşlamanın sonundaki sapma (gecikme ve tau 0, alfa = 1.5):
+
+<<tabloya(a1.SP, {'k','w','Ki','sapma_formul_m','sapma_benzetim_m'}, {'k','w','Ki','P formülü (m)','Benzetim (m)'}, {'%.2f','%.1f','%.1f','%.4f','%.4f'})>>
+
+w = 0.5'te P'nin geçici olayı t_p'ye kadar tam sönmez; küçük fark bundandır.
+
+### 1e. G'ye göre kazanç ve kayıp
+
+- **Kazanç:** itki eksikken (ii) ve w en az 1 iken varış hızı düşer. alfa = 1.7'de G <<sprintf('%.2f', S1('ii',1.7,'G',0).v_ms)>>, P (w = 1.5) <<sprintf('%.2f', S1('ii',1.7,'P',1.5).v_ms)>>, PI <<sprintf('%.2f', S1('ii',1.7,'PI',1.5).v_ms)>> m/s. alfa = 1.5'te sırayla <<sprintf('%.2f, %.2f, %.2f', S1('ii',1.5,'G',0).v_ms, S1('ii',1.5,'P',1.5).v_ms, S1('ii',1.5,'PI',1.5).v_ms)>> m/s. Son evre, hatayı kapatacak süre verir.
+- **Kayıp:** hafif koşulda (i) G neredeyse sıfır hızla durur, P ve PI 0.5 m/s dolayında ya da üstünde değer. Süre uzar (alfa = 1.5, w = 1.5, koşul i: <<sprintf('%.2f', S1('i',1.5,'P',1.5).t_s - S1('i',1.5,'G',0).t_s)>> s). En büyük itki artar (<<sprintf('%.2fg yerine %.2fg', S1('i',1.5,'G',0).u_enb_g, S1('i',1.5,'P',1.5).u_enb_g)>>).
+- **Kazanç yok:** itki fazlayken (iii) fark küçüktür; G <<sprintf('%.2f', S1('iii',1.7,'G',0).v_ms)>>, P (w = 1.5) <<sprintf('%.2f', S1('iii',1.7,'P',1.5).v_ms)>> m/s (alfa = 1.7). PI, P'ye göre belirgin bir varış hızı kazancı vermez; w = 0.5'te kararsız olduğu için çok daha kötüdür.
+
+**Sınama.** P ve PI için ode45 ile RK4 arasında en büyük varış hızı farkı <<sprintf('%.1e', enb(a1.K, 'RK4 arasında en büyük varış hızı'))>> m/s. G, koşul (i)'de önceki çalışmanın çözücüsüyle <<sprintf('%.0e', enb(a1.K, 'önceki çözücüyle'))>> içinde aynıdır. Kararsız PI durumunda komut itki sınırının üstünde kalır ve integral sık sık açılıp kapanır; iki çözücü ancak ince ayarla aynı değere yakınsar:
+
+<<tabloya(a1.YK, {'cozucu','ayar','v_ms'}, {'Çözücü ve ayar','Değer','Varış hızı (m/s)'}, {'%s','%g','%.5f'})>>
+
+**Sınırlar.** Durum kusursuz ölçülür. G'de ayarlanacak katsayı yoktur; P ve PI ile karşılaştırma w seçimine bağlıdır. Plan 0.5 m/s'yi hedefler; P ve PI bunun belirgin altına inmek için kurulmamıştır.
+
+## Aşama 2: düşeyde motor arızası
+
+**Soru.** Bir motor sönünce gemi yine durabilir mi; duramıyorsa yere kaçla çarpar, yedek motor ne kadar geç açılabilir? (tau = 0, gecikme 0, yasa G.)
+
+### 2a. Durma koşulu ve varış hızı
+
+Plan üzerinde $v^2=2(\alpha-1)g y$ ve $u=\alpha g$'dir. Arızadan sonra sınır $A'=A(N-1)/N$ olur.
+
+1. $A'\ge\alpha g$ ise G yasasının istediği itki karşılanır, yörünge değişmez, gemi durur.
+2. $A'\lt \alpha g$ ise yavaşlama gerekenden azdır. $v^2/(2y)$ büyür, komut sınırda kalır.
+3. O zaman yavaşlama sabit $A'-g$'dir ve $v_{yer}^2=v_f^2-2(A'-g)h_f$, $v_f^2=2(\alpha-1)gh_f$. Buradan
+
+```math
+\text{koşul: }A\frac{N-1}{N}\ge\alpha g,\qquad v_{yer}=\sqrt{2\,(\alpha g-A')\,h_f}
+```
+
+Koşul $h_f$'ye bağlı değildir: arıza ne kadar alçakta olursa olsun $A'\lt \alpha g$ ise gemi tam duramaz. A = 2g, N = 3 için $A'=1.333g$; üç alfada da durmaz.
+
+<<tabloya(a2.Ta, {'alfa','hf_ha','h_f_m','v_f_ms','v_formul_ms','v_benzetim_ms'}, {'alfa','h_f / h_a','h_f (m)','Arıza anındaki hız (m/s)','Varış, formül (m/s)','Varış, benzetim (m/s)'}, {'%.1f','%.2f','%.2f','%.3f','%.4f','%.4f'})>>
+
+![Aşama 2a](asama2/varis_hizi_2a.png)
+
+### 2b. En küçük alfa ve gereken A
+
+Yavaşlama en erken 400 m'de başlayabilir: $h_a=E_0/(2\alpha g)\le400$.
+
+```math
+\alpha_{enk}=\frac{E_0}{2g\cdot400}=1+\frac{60^2}{2g\cdot400},\qquad A_{enk}=\alpha g\frac{N}{N-1}
+```
+
+$\alpha_{enk}=$ <<sprintf('%.4f', a2.amin)>>.
+
+<<tabloya(a2.Tb, {'N','alfa','A_enaz_g','A_2g_yeter','v_binde1_eksik','v_binde1_fazla'}, {'N','alfa','En küçük A (g)','A = 2g yeter mi','A binde 1 eksikken en büyük varış hızı (m/s)','A binde 1 fazlayken (m/s)'}, {'%d','%.4f','%.4f','%s','%.4f','%.1e'})>>
+
+**A = 2g ve N = 3 yeterli değildir**, en küçük alfada bile. N = 4 ve alfa = 1.5 tam sınırdadır, payı yoktur.
+
+![Aşama 2b](asama2/gereken_A_2b.png)
+
+### 2c. Arızanın zararsız olduğu yükseklik
+
+$v_{yer}\le2$ m/s koşulundan $h_f\le 2^2/[2(\alpha g-A')]$. A = 2g için:
+
+<<tabloya(a2.Tc, {'N','alfa','h_f_enb_m','oran_h_v_s','v_benzetim_ms'}, {'N','alfa','En büyük h_f (m)','h_f / v_f (s)','Benzetimde varış (m/s)'}, {'%d','%.4f','%.4f','%.3f','%.5f'})>>
+
+Yani arıza ancak son bir iki metrede zararsızdır.
+
+### 2d. Yedek motor
+
+Arızadan sonra $d$ saniye boyunca yavaşlama $b=A'-g$'dir: $v_1=v_f-bd$, $y_1=h_f-v_fd+bd^2/2$. Sonra tam itkiyle yavaşlama en çok $B=A-g$'dir. Durmanın sınırı $v_1^2=2By_1$:
+
+1. $v_f^2-2bv_fd+b^2d^2=2Bh_f-2Bv_fd+Bbd^2$
+2. $(B-b)(2v_fd-bd^2)=2Bh_f-v_f^2=2h_f(A-\alpha g)$
+3. $B-b=A/N$ olduğundan
+
+```math
+b\,d^2-2v_fd+\frac{2N(A-\alpha g)h_f}{A}=0,\qquad d_y=\frac{2N(A-\alpha g)h_f/A}{v_f+\sqrt{v_f^2-2bN(A-\alpha g)h_f/A}}
+```
+
+Küçük kök alınır. $v_f\propto\sqrt{h_f}$ olduğundan $d_y\propto\sqrt{h_f}$.
+
+<<tabloya(a2.Td, {'alfa','hf_ha','h_f_m','d_y_formul_s','d_y_ikiye_bolme_s','fark_s'}, {'alfa','h_f / h_a','h_f (m)','d_y formül (s)','d_y ikiye bölme (s)','Fark (s)'}, {'%.1f','%.2f','%.2f','%.4f','%.4f','%.1e'})>>
+
+![Aşama 2d](asama2/yedek_suresi_2d.png)
+
+Düşük alfa hem arızada daha yavaş çarpma hem daha uzun süre verir.
+
+### 2e. Tepki süresi 0.2 s iken (alfa = 1.5)
+
+tau varken gemi tam sıfır hızla durmaz; bu yüzden d_y için ölçüt 2 m/s alındı ve formül buna göre genişletildi: son terim $N[2(A-\alpha g)h_f+2^2]/A$ olur. Arızasız inişin varış hızı <<sprintf('%.0e', a2.v0)>> m/s'dir.
+
+<<tabloya(a2.Te, {'hf_ha','h_f_m','v_formul_ms','v_tau_ms','v_fark_ms','d_y_formul_2ms_s','d_y_tau_2ms_s','d_y_fark_s'}, {'h_f / h_a','h_f (m)','Varış, formül (m/s)','Varış, tau = 0.2 (m/s)','Fark (m/s)','d_y, tau = 0 (s)','d_y, tau = 0.2 (s)','Fark (s)'}, {'%.2f','%.2f','%.3f','%.3f','%.3f','%.3f','%.3f','%.3f'})>>
+
+Fark küçük değildir: kapalı formül varış hızını <<sprintf('%.1f - %.1f', min(a2.Te.v_fark_ms), max(a2.Te.v_fark_ms))>> m/s eksik, yedek için süreyi <<sprintf('%.1f - %.1f', min(-a2.Te.d_y_fark_s), max(-a2.Te.d_y_fark_s))>> s fazla gösterir. Kalan motorlar ve yedek tam itkiye gecikmeyle çıktığı için formül iyimserdir.
+
+**Sınama.** 2a, 2b, 2c ve 2d'nin bütün kapalı formülleri benzetimle 1e-3 sınırı içinde tuttu.
+
+**Sınırlar.** Arıza anında bilinir, yalnız bir motor arızalanır, dönme momenti yoktur, ölçüm kusursuzdur.
+
+## Aşama 3: yatay sapmayla düzlemsel iniş
+
+**Soru.** Gemi 50 m yandan gelirken aynı koşullar geçerli mi, eğilme ne kadar ek itki ister?
+
+**Düşey öncelik kuralı.** Önce açı: $\theta_k=\mathrm{atan2}(a_x, \max(a_y+g,0))$, 15 dereceyle sınırlı. Sonra itki düşey isteği karşılayacak kadar: $u_k=\max(a_y+g,0)/\cos\theta_k$, çalışan motorların sınırıyla sınırlı. Vektör kuralında $u_k=|(a_x, a_y+g)|$ olur; açı sınıra dayanmadıkça ikisi aynıdır. Aşağıdaki ana sonuçlar düşey öncelik kuralıyladır, vektör kuralı karşılaştırma için verildi. Aksi yazılmadıkça PI, w = 1.5, Ki = 0.2, tau = 0.1 s, N = 3.
+
+### 3a. Planlanabilen en büyük yatay sapma
+
+$x_{plan}=x_0(1-10s^3+15s^4-6s^5)$, $s=t/t_p$. İki kez türev:
+
+```math
+\ddot x_{plan}=\frac{x_0}{t_p^2}(-60s+180s^2-120s^3)
+```
+
+Türevi sıfırlayan $6s^2-6s+1=0$, $s=(3\mp\sqrt3)/6$. Orada parantez $\mp10/\sqrt3$'tür:
+
+```math
+|\ddot x|_{enb}=\frac{10}{\sqrt3}\frac{x_0}{t_p^2},\qquad \tan15^\circ=\frac{|\ddot x|_{enb}}{a_d+g}\;\Rightarrow\;x_{0,enb}=\frac{\sqrt3}{10}\,t_p^2\,(a_d+g)\tan15^\circ
+```
+
+Değer: <<sprintf('%.2f', a3.x0s)>> m ($t_p=$ <<sprintf('%.3f', a3.tp)>> s, $a_d+g=$ <<sprintf('%.3f', a3.up)>> m/s²).
+
+<<tabloya(a3.Ta(a3.Ta.kural==2,:), {'x0_m','ax_plan_enb','aci_plan_enb_derece','formule_gore_olur','x_sapma_enb_m','aci_sinirda_s','v_ms','x_m','vx_ms','th_derece'}, {'x0 (m)','Planın en büyük yatay ivmesi (m/s²)','Gereken açı (derece)','Formüle göre olur mu','Plandan en büyük x sapması (m)','Açı komutu sınırda (s)','Varış hızı (m/s)','x (m)','Yatay hız (m/s)','Açı (derece)'}, {'%d','%.3f','%.2f','%s','%.3f','%.2f','%.3f','%.3f','%.3f','%.2f'})>>
+
+100 m'ye kadar gemi hedefe varır, 125 ve 150 m'de hedefi metrelerce kaçırır. Formül sınırı, yönelim ve itki hızlıyken (tau_th = tau = 0.02 s) benzetimde açının sınıra ilk değdiği <<sprintf('%.2f', a3.xh)>> m ile tutar. Gerçek tepki süreleriyle (0.5 ve 0.1 s) denetleyici gecikmeyi kapatmak için daha büyük açı ister; komut sınıra <<sprintf('%.1f', a3.xg)>> m'den sonra değer. 100 m'de komut <<sprintf('%.1f', a3.Ta.aci_sinirda_s(a3.Ta.kural==2 & a3.Ta.x0_m==100))>> s sınırda kalır; bu değer pay bırakmaz.
+
+Vektör kuralıyla aynı tablo:
+
+<<tabloya(a3.Ta(a3.Ta.kural==1,:), {'x0_m','x_sapma_enb_m','aci_sinirda_s','t_s','v_ms','x_m','vx_ms','th_derece','bitis'}, {'x0 (m)','Plandan en büyük x sapması (m)','Açı komutu sınırda (s)','Süre (s)','Varış hızı (m/s)','x (m)','Yatay hız (m/s)','Açı (derece)','Bitiş'}, {'%d','%.3f','%.2f','%.2f','%.3f','%.3f','%.3f','%.2f','%s'})>>
+
+Vektör kuralında aşırı yatay istek gemiyi yukarı iter: 125 m'de iniş uzar ve sert biter, 150 m'de gemi 40 s'de yere varmaz. Düşey öncelik kuralında düşey hareket bozulmaz, ama yatay hata kalır.
+
+### 3b. Arıza anı
+
+x0 = 50 m, düşey öncelik kuralı. Vektör kuralı bu koşularda aynı sonuçları verdi (en büyük fark <<sprintf('%.0e m/s', max(abs(a3.Tb.v_ms(a3.Tb.kural==1) - a3.Tb.v_ms(a3.Tb.kural==2))))>>), çünkü açı sınıra dayanmadı.
+
+<<tablo3b(a3.Tb)>>
+
+![Aşama 3b varış hızı](asama3/varis_hizi_3b.png)
+
+![Aşama 3b yörüngeler](asama3/yorunge_3b.png)
+
+**Aşama 2'nin koşulu geçerli mi?** Motorlar anında tepki verirse evet, küçük bir ekle; tepki süresi varken daha çok itki gerekir (tablonun altı). Plan boyunca gereken itki $\sqrt{\ddot x_{plan}^2+(a_d+g)^2}$'dir:
+
+```math
+\frac{u_{enb}}{a_d+g}=\sqrt{1+\Bigl(\frac{10x_0}{\sqrt3\,t_p^2(a_d+g)}\Bigr)^2}
+```
+
+x0 = 50 m'de bu, <<sprintf('%.4fg yerine %.4fg', a3.eg.dusey, a3.eg.vektor)>> demektir (yüzde <<sprintf('%.2f', a3.eg.ek_yuzde)>>). N = 3'te gereken A <<sprintf('%.4fg''den %.4fg''ye', a3.eg.A_dusey, a3.eg.A_vektor)>> çıkar. A, 0.05g aralıkla tarandı ve 3b tablosundaki arıza anlarının hepsi denendi:
+
+<<tabloya(a3.Tm(a3.Tm.A_g<2.45,:), {'A_g','v_enb_ms','v_2ms_asilmaz','dort_olcut_tamam'}, {'A (g)','Denenen arıza anlarının en kötüsünde varış hızı (m/s)','Hepsi 2 m/s''nin altında mı','Dört ölçüt tamam mı'}, {'%.2f','%.3f','%s','%s'})>>
+
+Denenen anlar tam saniyeler ve planın sonudur; bunlarda 2.25g yetmez, 2.30g yeter. Yukarıdaki koşul, anında tepki veren motorların planı aynen izleyebilmesi içindir; bu taramada tau = 0.1 s olduğu için eşik daha yüksektir. Arıza anı sık tarandığında en kötü an 0.12 s çıkar ve bütün anlar için eşik 50 m sapmada 2.303g, sapmasız 2.292g olur (`solve.py`; tau = 0.2 s iken 2.348g ve 2.336g). 2.30g bu yüzden bütün anlar için yetmez. Formülün üstünde gereken payı yatay sapma değil, ağırlıkla tepki süresi belirler. A = 2g'de denenen anlardan yalnız 12 s ve sonrasındaki arıza zararsızdır (plan süresi 12.48 s).
+
+### 3c. Bozucular birlikte
+
+A = 2.5g, gecikme 0.25 s, tau 0.2 s, k = 0.96, a_r = 0.3 m/s², düşey öncelik kuralı:
+
+<<tabloya(taEkle(a3.Tc(a3.Tc.kural==2,:)), {'yasa','ta','v_ms','x_m','vx_ms','th_derece','t_s','basarili'}, {'Yasa','Arıza anı (s)','Varış hızı (m/s)','x (m)','Yatay hız (m/s)','Açı (derece)','Süre (s)','Dört ölçüt tamam mı'}, {'%s','%s','%.3f','%.3f','%.3f','%.2f','%.2f','%s'})>>
+
+Vektör kuralı aynı sonuçları verir (en büyük fark <<sprintf('%.0e m/s', max(abs(a3.Tc.v_ms(a3.Tc.kural==1) - a3.Tc.v_ms(a3.Tc.kural==2))))>>). 2.5g'de arıza sonucu neredeyse değiştirmez. PI x sapmasını küçültür; P yalnız açı ölçütünü (3 derece) az farkla kaçırır. PI'nın düşey varış hızı biraz daha büyüktür.
+
+### 3d. Simulink ile karşılaştırma
+
+Model `kur_duzlem.m` ile kurulur; ateşleme, arıza, yedek ve yere değme anları sıfır geçişiyle yakalanır. <<sprintf('%d', height(a3.Td))>> iniş ayrı ode45 çözümüyle karşılaştırıldı. Varışta en büyük farklar:
+
+<<tabloya(a3.K(strcmp(a3.K.asama,'3d'),:), {'sinama','bulunan','sinir','sonuc'}, {'Büyüklük','Fark','Sınır','Sonuç'}, {'%s','%.1e','%.0e','%s'})>>
+
+![Model](asama3/model.png)
+
+![Denetleyici](asama3/model_denetleyici.png)
+
+![Motorlar](asama3/model_motorlar.png)
+
+![Gövde](asama3/model_govde.png)
+
+![Plan](asama3/model_plan.png)
+
+![Olay mantığı](asama3/model_olay_mantigi.png)
+
+**Sınırlar.** Arıza dönme momenti doğurmaz; gerçekte simetrik olmayan itki gemiyi döndürür. Yönelim birinci derecedendir, açısal hız ve hava direnci yoktur. Rüzgar sabit ivmeyle temsil edilmiştir.
+
+## Aşama 4: rastgele inişler
+
+**Soru.** Belirsizlikler birlikteyken iniş ne sıklıkla ölçütleri sağlar?
+
+**Dağılımlar örnektir, araç verisi değildir;** oranlar gerçek bir araç için başarı olasılığı sayılmaz. Her durumda aynı <<sprintf('%d', a4.M)>> girdi (`asama4/girdiler.csv`, tohum 1). Ölçütler: düşey hız en çok 2 m/s, |x| en çok 5 m, |yatay hız| en çok 1 m/s, |açı| en çok 3 derece. Yere varmayan iniş hiçbir ölçütü sağlamış sayılmaz. alfa = 1.5, w = 1.5, PI'da Ki = 0.2, N = 3. Yedekli durumda yedek, arızadan 1 s sonra açılır.
+
+### Ana sonuç (düşey öncelik kuralı)
+
+Yüzde ve %95 Wilson aralığı:
+
+<<tabloya(oran(a4.T(a4.T.kural==2,:)), {'ad','varmayan','m_hepsi','m_dusey','m_x','m_vx','m_th'}, {'Durum','Varmayan','Hepsi','Düşey hız','x','Yatay hız','Açı'}, {'%s','%d','%s','%s','%s','%s','%s'})>>
+
+![Başarı oranları](asama4/basari_orani.png)
+
+![İlk 200 iniş](asama4/yorunge_ilk200.png)
+
+### Başarısızlık hangi ölçütten geliyor
+
+Bir iniş birden çok ölçütü kaçırabilir; "yalnız" sütunları tek nedeni sayar (düşey öncelik kuralı, iniş sayısı).
+
+<<tabloya(oran(a4T(a4)), {'ad','basarisiz','dusey','x','vx','th','yalniz_dusey','yalniz_x','yalniz_vx','yalniz_th','birden_cok'}, {'Durum','Başarısız','Düşey hız','x','Yatay hız','Açı','Yalnız düşey','Yalnız x','Yalnız yatay hız','Yalnız açı','Birden çok'}, {'%s','%d','%d','%d','%d','%d','%d','%d','%d','%d','%d'})>>
+
+- **Arızasız inişte** düşey ölçüt hep sağlanır; başarısızlık yataydan, en çok açıdan gelir.
+- **A = 2g ve arıza** düşey hızı bozar; Aşama 2'deki koşulun beklenen sonucudur. 1 s sonra açılan yedek kaybın büyük bölümünü geri getirir, hepsini değil.
+- **A = 2.5g ve arızada** <<sprintf('%d', a4.sert.n)>> iniş sert biter (PI). Bunlarda ortalama ateşleme gecikmesi <<sprintf('%.2f s (öbürlerinde %.2f s)', a4.sert.gecikme, a4.sert.gecikme_o)>>, arıza anı <<sprintf('%.1f s (öbürlerinde %.1f s)', a4.sert.t_a, a4.sert.t_a_o)>>, itki çarpanı <<sprintf('%.3f (öbürlerinde %.3f)', a4.sert.k, a4.sert.k_o)>>.
+
+**Yatay başarısızlığın kaynağı.** Plan 50 m'ye göre yapılır, gerçek x0 ise ortalama çevresinde 10 m standart sapmayla dağılır. Açı komutunu tek başına sınıra dayayan x hatası $(a_d+g)\tan15^\circ/K_p=$ <<sprintf('%.2f', a4.ath.dx_sinir)>> m'dir; inişlerin yüzde <<yz(a4.ath.dx_oran)>> kadarı bunu daha başta aşar. Başlangıç hatasına göre oranlar (PI, yüzde):
+
+<<tabloya(yuzdeQ(a4.Q), {'x0_hatasi_m','inis','hepsi_2g','x_2g','vx_2g','th_2g','hepsi_2_5g_arizali'}, {'x0 hatası (m)','İniş','2g arızasız: hepsi','x','Yatay hız','Açı','2.5g arızalı: hepsi'}, {'%s','%d','%.1f','%.1f','%.1f','%.1f','%.1f'})>>
+
+Açı ölçütünün ayrıca bir alt sınırı vardır: yatay bozucuyu dengelemek için $\tan\theta=-a_r/g$ gerekir. |a_r| > <<sprintf('%.3f', a4.ath.sinir_ar)>> m/s² ise dengede bile 3 derece aşılır; bu, inişlerin beklenen yüzde <<yz(a4.ath.kuram_oran)>>, girdilerdeki yüzde <<yz(a4.ath.girdi_oran)>> kadarıdır. Kazanç seçimi bu denge açısını değiştirmez.
+
+### İki itki kuralı yan yana
+
+Hücreler: vektör kuralı / **düşey öncelik kuralı**.
+
+<<tablo_kural(a4.T)>>
+
+Aynı girdiler üzerinde eşli farklar (dört ölçüt birlikte, yüzde puan ve %95 yarı aralık):
+
+<<tabloya(yuzdeE(a4.E), {'karsilastirma','fark','yari_aralik','kazanilan','kaybedilen'}, {'Karşılaştırma','Fark','Yarı aralık','Kazanılan iniş','Kaybedilen iniş'}, {'%s','%+.2f','%.2f','%d','%d'})>>
+
+- Düşey öncelik kuralı yere varmayan inişleri sıfırlar ve arızasız durumda düşey ölçütü yüzde 100'e çıkarır.
+- **Dört ölçütün birlikte başarısı ise artmaz;** A = 2g'de ve arızasız 2.5g'de düşer. Olası neden süredir: vektör kuralında gemilerin bir bölümü yukarı itilip havada uzun kalır ve yatay hatayı kapatacak zaman bulur. A = 2g, arızasız, PI durumunda yere varanların ortalama süresi vektör kuralında <<sprintf('%.1f s, en uzunu %.1f s', sure(1,@mean), sure(1,@max))>>; düşey öncelik kuralında <<sprintf('%.1f s ve %.1f s', sure(2,@mean), sure(2,@max))>>. Ortancalar aynıdır (<<sprintf('%.1f ve %.1f s', sure(1,@median), sure(2,@median))>>). Düşey öncelik kuralında büyük yatay hata kapanmadan yere değilir.
+- P ile PI arasında birlikte başarıda anlamlı bir fark yoktur (yarı aralıklar farktan büyüktür).
+
+### Sınama
+
+Adım <<sprintf('%.2f', 1000*a4.dt)>> ms'dir; iki katı adımla karşılaştırma (düşey öncelik kuralı):
+
+<<tabloya(oran(a4z(a4)), {'ad','fark_v','fark_x','fark_vx','fark_th','basari_degisen','olcut_degisen'}, {'Durum','Düşey hız farkı (m/s)','x farkı (m)','Yatay hız farkı (m/s)','Açı farkı (derece)','Başarısı değişen iniş','Herhangi bir ölçütü değişen iniş'}, {'%s','%.1e','%.1e','%.1e','%.1e','%d','%d'})>>
+
+PI'da fark daha büyüktür, çünkü komut sınırdayken integral ani açılıp kapanır. 20 iniş (A = 2g ve 2.5g, arızalı, PI) Simulink ile karşılaştırıldı; en büyük fark düşey hızda <<sprintf('%.1e', max(abs(a4.SK.fark_v)))>> m/s, x'te <<sprintf('%.1e', max(abs(a4.SK.fark_x)))>> m, açıda <<sprintf('%.1e', max(abs(a4.SK.fark_th)))>> derece.
+
+**Sınırlar.** Dağılımlar ve bağımsız olmaları varsayımdır. Hız ölçümü kusursuz alınmıştır, ölçüm gürültüsü yoktur. Plan uçuş başında gerçek x0'a göre yenilenmez; planı ölçülen konuma ve hıza göre çizmenin etkisi Aşama 5'te incelendi (`asama5/RAPOR-5.md`).
+
+## Tutmayan sınamalar
+
+<<tutmayan(TK)>>
+
+İlk ayarlarla üç sınama tutmamıştı: Aşama 1'de ode45 ile RK4 arasındaki hız ve varış anı farkı, Aşama 4'te adım yarıya inince sonucu değişen bir iniş (A = 2.5g, arızasız, PI). Sınırlar değiştirilmedi; adım ve geçiş genişliği küçültülünce tuttular. Ayrıntı KARARLAR.md'dedir.
+
+Bütün sınamalar `butun_sinamalar.csv` dosyasındadır.
+
+## Animasyon verisi
+
+`yorunge` klasöründe, saniyede 60 örnek: `asama3_ariza6s_A2.0g.csv`, `asama3_ariza6s_A2.5g.csv`, `asama3_arizasiz_A2.0g.csv`, `asama4_ariza_A2.0g_ilk200.csv`, `asama4_ariza_A2.5g_ilk200.csv` (son ikisinde ilk sütun iniş numarası). Hepsi düşey öncelik kuralıyladır.
