@@ -36,7 +36,11 @@ Sonra 0.5 m/s ile iner. $u_{plan}$ yavaşlamada $a_d+g$, son evrede $g$'dir.
 
 ### 1a. LQR kazançları
 
-Sapma $e=y-y_{plan}$ için $\ddot e=\delta u$. Durum $(e,\dot e)$, $Q=\mathrm{diag}(w^4,0)$, $R=1$, $P=\begin{pmatrix}p_1&p_2\\p_2&p_3\end{pmatrix}$.
+Sapma $e=y-y_{plan}$ için $\ddot e=\delta u$. Durum $(e,\dot e)$, $Q=\mathrm{diag}(w^4,0)$ ve $R=1$ alınır. Aranan simetrik matris:
+
+```math
+P=\begin{pmatrix}p_1&p_2\\p_2&p_3\end{pmatrix}
+```
 
 Riccati denklemi $A^TP+PA-PBB^TP+Q=0$ üç denklem verir:
 
