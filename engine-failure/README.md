@@ -1,5 +1,7 @@
 # İnişte motor arızası ve yörünge izleme
 
+**Türkçe** | [English](README.en.md)
+
 ![Üç motordan biri 6. saniyede sönerse](output/motor_arizasi.gif)
 
 *İki gemi de aynı planı izler ve 50 m yandan gelir. 6. saniyede üç motordan biri söner. En büyük itki ivmesi 2g olan gemi yere 19.3 m/s ile çarpar, 2.5g olan 0.6 m/s ile iner.*
@@ -39,7 +41,7 @@ x_{plan} = x_b(1-10s^3+15s^4-6s^5) + v_b t_p(s-6s^3+8s^4-3s^5)
 a = \ddot r_{plan} - K_p e - K_d \dot e - K_i\!\int\! e\,dt,\qquad K_p = w^2,\quad K_d = \sqrt2\,w
 ```
 
-K_p ve K_d, çift integratör için LQR çözümüdür. Aksi yazılmadıkça w = 1.5 1/s, K_i = 0.2 1/s³'tür. Önce eğim, sonra düşey isteği karşılayacak itki seçilir:
+Bu, planın ivmesi ileri besleme olarak eklenen bir PID yasasıdır; integral olmadan PD olur. K_p ve K_d, çift integratör için LQR çözümüdür. Kodda ve MATLAB raporlarında bu iki yasa, integrale ve durum geri beslemesine göre PI ve P diye adlandırılmıştır. Aksi yazılmadıkça w = 1.5 1/s, K_i = 0.2 1/s³'tür. Önce eğim, sonra düşey isteği karşılayacak itki seçilir:
 
 ```math
 \theta_{komut} = \mathrm{atan2}\big(a_x,\ \max(a_y+g,\,0)\big)\ \ (|\theta_{komut}|\le 15^\circ),\qquad u_{komut} = \frac{\max(a_y+g,\,0)}{\cos\theta_{komut}}
@@ -103,7 +105,7 @@ x_{0,enb} = \frac{\sqrt3}{10}\,t_p^2\,(a_d+g)\tan 15^\circ = 106.4\ \text{m}
 
 a_d planın düşey yavaşlamasıdır. Yönelimin gecikmesi yüzünden komut 76 m'den sonra sınıra değmeye başlar; 100 m'de gemi hedefe varır, 125 m'de 36 m kaçırır.
 
-50 m'lik sapma gereken itkiyi yalnız %0.79 artırır, üç motor için 2.251g'den 2.269g'ye. Bu değerler, anında tepki veren motorların planı aynen izleyebilmesi içindir. Tepki süresi olan benzetimde (PI), arıza hangi anda olursa olsun yere 2 m/s'yi aşmadan inmek için daha büyük itki gerekir:
+50 m'lik sapma gereken itkiyi yalnız %0.79 artırır, üç motor için 2.251g'den 2.269g'ye. Bu değerler, anında tepki veren motorların planı aynen izleyebilmesi içindir. Tepki süresi olan benzetimde (PID), arıza hangi anda olursa olsun yere 2 m/s'yi aşmadan inmek için daha büyük itki gerekir:
 
 | Tepki süresi τ (s) | Sapmasız | 50 m sapmayla |
 |---|---|---|
@@ -129,7 +131,7 @@ Eşikler 0.001g aralıkla ve yukarı yuvarlanarak bulundu; arıza anı ilk saniy
 | Konum ölçümünde sabit sapma, x ve y | normal, standart sapma 0.5 m ve 0.2 m |
 | Arıza anı | 0–12.48 s, düzgün |
 
-Dağılımlar örnektir. İniş, düşey hız 2 m/s'yi, hedefe uzaklık 5 m'yi, yatay hız 1 m/s'yi ve eğim 3 dereceyi aşmazsa **başarılı** sayılır. Her satır aynı 2000 girdiyle koşuldu (PI, % ve %95 güven aralığı):
+Dağılımlar örnektir. İniş, düşey hız 2 m/s'yi, hedefe uzaklık 5 m'yi, yatay hız 1 m/s'yi ve eğim 3 dereceyi aşmazsa **başarılı** sayılır. Her satır aynı 2000 girdiyle koşuldu (PID, % ve %95 güven aralığı):
 
 | Durum | Plan 50 m'ye göre | Plan ölçülen duruma göre |
 |---|---|---|
@@ -159,7 +161,7 @@ Arızasız inişte kaybın neredeyse tamamı eğim ölçütündendir. Yatay ivme
 
 **Arızanın bedeli** 2.5g'de 1.95 ± 0.94 puandır. 2 m/s'den hızlı inen 43 inişin 35'inde motor ilk 1 saniyede, 8'inde 10. saniyeden sonra söner; bu iki aralığın dışında hiç yoktur. İlk saniyede motorlar geç açılmış, gemi planın gerisindedir ve iki motorun payı açığı kapatmaya yetmez.
 
-**Kazanç seçimi.** w = 0.75 ve onunla birlikte küçültülen K_i = 0.2(w/1.5)³ = 0.025 1/s³, seçimde kullanılmayan 2000 yeni girdide arızalı inişlerin başarısını %76.6'dan %80.1'e çıkarır. Ancak 2 m/s'den hızlı inişler %1.8'den %4.4'e yükselir. Sert iniş birkaç derecelik eğimden ağır bir kusur olduğu için ana sonuçlarda w = 1.5 bırakıldı. İntegral terimi (PI), P yasasına göre başarı oranında pratikte bir fark yaratmaz (yeni planda eşli farklar en çok 0.4 puandır).
+**Kazanç seçimi.** w = 0.75 ve onunla birlikte küçültülen K_i = 0.2(w/1.5)³ = 0.025 1/s³, seçimde kullanılmayan 2000 yeni girdide arızalı inişlerin başarısını %76.6'dan %80.1'e çıkarır. Ancak 2 m/s'den hızlı inişler %1.8'den %4.4'e yükselir. Sert iniş birkaç derecelik eğimden ağır bir kusur olduğu için ana sonuçlarda w = 1.5 bırakıldı. İntegral terimi (PID), PD yasasına göre başarı oranında pratikte bir fark yaratmaz (yeni planda eşli farklar en çok 0.4 puandır).
 
 ## 5. Doğrulama
 
@@ -175,7 +177,7 @@ Türetmelerin ve tabloların tamamı: [Aşama 1–4](matlab/RAPOR.md), [plan ve 
 ## 6. Sınırlar
 
 - Oranlar örnek dağılımlara bağlıdır, gerçek bir aracın başarı oranı değildir.
-- **Arıza dönme momenti doğurmaz.** Gerçekte merkezde olmayan bir motorun sönmesi gemiyi döndürür. Bunu dengelemek için kalan motorların yönlendirilmesi ya da kısılması gerekir; kısılırsa kalan itki 2A/3'ün altına iner ve buradaki 2.25–2.35g sınırları yetmez. Arızalı başarı oranları bu yüzden iyimserdir.
+- **Arıza dönme momenti doğurmaz.** Gerçekte merkezde olmayan bir motorun sönmesi gemiyi döndürür. Eksenin çevresine eşit aralıkla dizilmiş ve eksene paralel iten üç motorda bu moment, kalan iki motor kısılarak dengelenemez, çünkü eksen bu iki motoru birleştiren doğrunun üstünde değildir. Başka bir moment kaynağı yoksa motorların yönlendirilmesi gerekir. Bunun 2.25–2.35g sınırlarına etkisi burada hesaplanmadı. Arızalı başarı oranları bu yüzden iyimserdir.
 - Denetleyici arızayı anında bilir ve yalnız bir motor sönebilir.
 - Hareket tek bir düşey düzlemdedir; bu düzlemin dışına sapma ve geminin kendi ekseni çevresinde dönmesi yoktur. Eğim tek bir zaman sabitiyle anlatılır; açısal hız, hava direnci ve kütle azalması yoktur. Rüzgar sabit bir ivmedir.
 - Hız ölçümü hatasızdır, konum ölçümünde gürültü yoktur, plan uçuşta yenilenmez. Başlangıç hızı hatalı ölçülürse yeni planın kazancı azalabilir. Gürültü, hız kazancıyla (K_d) büyür; hesaba katılırsa kazanç seçimi değişebilir.
@@ -189,6 +191,7 @@ python solve.py                      # denetimler, iki üç dakika
 python solve.py --tam                # 2000 girdinin tamamı ve kazanç taraması, yarım saatten kısa
 python solve.py --inis 24000         # yeni rastgele girdilerle oranlar, uzun sürer
 python animation.py                  # animasyonlar, ffmpeg gerekir
+python animation.py --en             # aynı animasyonlar ve bir grafik, İngilizce yazılarla
 cd matlab
 matlab -batch "hepsini_kos"          # MATLAB R2026b, Simulink; yaklaşık 30 dakika
 ```
