@@ -13,7 +13,7 @@ Flight 16'da Ship 43'ün kule kollarıyla yakalanması (tower catch), yayımlanm
 SpaceX'in tasarımı, yükleri ya da denetim yöntemi hakkında bilgi verilmez; sonuçlar buradaki modellere ve yayımlanmış görüntü kaydına aittir.
 
 ## Soru
-Bir üst kademe, yakalama düzeyinden h kadar yukarıda ve aşağı yönlü v₀ hızıyla alçalmaktadır. Motorları onu yakalama düzeyinde durdurur, kulenin kolları ağırlığını devralır.
+Bir üst kademe, yakalama düzeyinden $h$ kadar yukarıda ve aşağı yönlü $v_0$ hızıyla alçalmaktadır. Motorları onu yakalama düzeyinde durdurur, kulenin kolları ağırlığını devralır.
 
 - (a) İtkinin yaptığı iş nedir, iniş biçimine bağlı mıdır?
 - (b) Harcanan yakıt neye bağlıdır?
@@ -22,133 +22,174 @@ Bir üst kademe, yakalama düzeyinden h kadar yukarıda ve aşağı yönlü v₀
 - (e) Kollara binen en büyük yük nedir?
 
 ## Büyüklük mertebeleri
-Yuvarlak değerler: m = 100 t, ρ = 1.2 kg/m³, C_d = 1, A_g = 450 m² (gövdenin yan alanı). Bunlar örnek değerlerdir: Önceki uçuşların yayınlarında süzülme hızı 94–98 m/s dolayında okunmuştur, yani gerçek C_dA burada alınandan küçüktür.
+Yuvarlak değerler: $m = 100$ t, $\rho = 1.2$ kg/m³, $C_d = 1$, $A_g = 450$ m² (gövdenin yan alanı). Bunlar örnek değerlerdir: Önceki uçuşların yayınlarında süzülme hızı 94–98 m/s dolayında okunmuştur, yani gerçek $C_dA$ burada alınandan küçüktür.
 
-- **Limit hız.** Yatay süzülmede sürükleme ağırlığı dengeler: v_t = √(2mg/(ρC_dA_g)) ≈ 60.3 m/s (217 km/sa).
-- **Hava kütlesi.** Gemi saniyede ρA_gv_t ≈ 32.6 t havanın içinden geçer. Sürükleme (C_d/2)·(32.6 t/s)·(60.3 m/s) ≈ 0.98 MN'dir, geminin ağırlığı kadar.
-- **Durma mesafesi.** T = 2mg ile net yavaşlama g'dir: 185.3 m ve 6.15 s.
-- **Momentum ve itme.** Geminin momentumu mv_t = 6.03 × 10⁶ kg·m/s. Motorun itmesi 2mv_t = 12.06 × 10⁶ N·s, momentumun iki katı: Yarısı hızı sıfırlar, yarısı bu sürede ağırlığı taşır.
+- **Limit hız.** Yatay süzülmede sürükleme ağırlığı dengeler: $v_t = \sqrt{2mg/(\rho C_dA_g)} \approx 60.3$ m/s (217 km/sa).
+- **Hava kütlesi.** Gemi saniyede $\rho A_gv_t \approx 32.6$ t havanın içinden geçer. Sürükleme $(C_d/2)\cdot (32.6\thinspace\text{t/s})\cdot (60.3\thinspace\text{m/s}) \approx 0.98$ MN'dir, geminin ağırlığı kadar.
+- **Durma mesafesi.** $T = 2mg$ ile net yavaşlama $g$'dir: 185.3 m ve 6.15 s.
+- **Momentum ve itme.** Geminin momentumu $mv_t = 6.03 \times 10^6$ kg·m/s. Motorun itmesi $2mv_t = 12.06 \times 10^6$ N·s, momentumun iki katı: Yarısı hızı sıfırlar, yarısı bu sürede ağırlığı taşır.
 - **Enerji.** Kinetik enerji 182 MJ. Motorun yaptığı işin büyüklüğü 364 MJ (gemi üzerinde yapılan işin ortalama gücü 59 MW; egzozun taşıdığı güç değildir), çünkü 185 m'lik alçalmanın potansiyel enerjisi de karşılanır.
 
 Aşağıdaki bölümler bu hesabın hangi parçalarının varsayımdan bağımsız olduğunu gösterir.
 
 ## 1. Model
-y: yakalama düzeyinden yükseklik, v = −y′: aşağı yönlü hız, m: kütle, T: yukarı yönlü itki, c: etkin egzoz hızı.
+$y$: yakalama düzeyinden yükseklik, $v = -y'$: aşağı yönlü hız, $m$: kütle, $T$: yukarı yönlü itki, $c$: etkin egzoz hızı.
 
-    m v′ = mg − T                         (1)
-    y′ = −v                               (2)
-    T = −c m′,   0 ≤ T ≤ T_max            (3)
+```math
+m v' = mg - T \qquad (1)
+```
 
-Başlangıç: y(0) = h > 0, v(0) = v₀ ≥ 0, m(0) = m₀. Bitiş: y(t_f) = 0, v(t_f) = 0, m(t_f) = m_f. T parçalı sürekli, T_max > m₀g. Gemi yakalama düzeyinin altına inmez: y ≥ 0. Yakıtın yettiği kabul edilir.
+```math
+y' = -v \qquad (2)
+```
 
-Varsayımlar: Hareket düşeydir. Hava direnci yoktur. g ve c sabittir. İtki 0 ile T_max arasında her değeri gecikmesiz alır. Gemi dikleşme manevrasını bitirmiştir. Bu varsayımlar Bölüm 9'daki modellerde tek tek kaldırılır.
+```math
+T = -c\thinspace m', \qquad 0 \le T \le T_{\max} \qquad (3)
+```
 
-(1), egzozun araca göre c hızıyla atıldığı değişken kütleli hareket denklemidir; m′v terimi içermez, çünkü atılan kütlenin momentumu T'nin içindedir.
+Başlangıç: $y(0) = h \gt 0$, $v(0) = v_0 \ge 0$, $m(0) = m_0$. Bitiş: $y(t_f) = 0$, $v(t_f) = 0$, $m(t_f) = m_f$. $T$ parçalı sürekli, $T_{\max} \gt m_0g$. Gemi yakalama düzeyinin altına inmez: $y \ge 0$. Yakıtın yettiği kabul edilir.
+
+Varsayımlar: Hareket düşeydir. Hava direnci yoktur. $g$ ve $c$ sabittir. İtki 0 ile $T_{\max}$ arasında her değeri gecikmesiz alır. Gemi dikleşme manevrasını bitirmiştir. Bu varsayımlar Bölüm 9'daki modellerde tek tek kaldırılır.
+
+(1), egzozun araca göre $c$ hızıyla atıldığı değişken kütleli hareket denklemidir; $m'v$ terimi içermez, çünkü atılan kütlenin momentumu $T$'nin içindedir.
 
 ## 2. İtkinin yaptığı iş (a)
-E = m v²/2 + m g y olsun. İtki yukarı yönlü, dy = −v dt olduğundan yaptığı iş, v'nin işareti ne olursa olsun, W = −∫T v dt'dir.
+$E = m v^2/2 + m g y$ olsun. İtki yukarı yönlü, $dy = -v \thinspace dt$ olduğundan yaptığı iş, $v$'nin işareti ne olursa olsun, $W = -\int T v \thinspace dt$'dir.
 
 **Sabit kütle.** (1) ve (2)'den
 
-    E′ = m v v′ + m g y′ = v (mg − T) − mgv = −T v
+```math
+E' = m v v' + m g y' = v\left(mg - T\right) - mgv = -T v
+```
 
-t = 0'dan t_f'ye integral alınır, E(t_f) = 0 olduğundan
+$t = 0$'dan $t_f$'ye integral alınır, $E(t_f) = 0$ olduğundan
 
-    W = −(m v₀²/2 + m g h)                (4)
+```math
+W = -\left(\frac{m v_0^2}{2} + m g h\right) \qquad (4)
+```
 
 **Sonuç 1.** Kütle sabitken itkinin yaptığı iş yalnız başlangıç durumuna bağlıdır. Motorların ne zaman ve ne kadar yandığı sonuca girmez.
 
-**Değişken kütle.** e = v²/2 + g y birim kütlenin enerjisi olsun. E = m e, e′ = −T v/m. O halde
+**Değişken kütle.** $e = v^2/2 + g y$ birim kütlenin enerjisi olsun. $E = m e$, $e' = -T v/m$. O halde
 
-    E′ = m′e − T v
-    −W = ∫T v dt = m₀e₀ − ∫|m′| e dt      (5)
+```math
+E' = m' e - T v
+```
 
-Gemi hiç yükselmiyorsa (v ≥ 0) −W = |W| olur, e artmaz ve 0 ≤ e ≤ e₀ kalır. ∫|m′| dt = m₀ − m_f olduğundan
+```math
+-W = \int T v \thinspace dt = m_0 e_0 - \int \lvert m' \rvert \thinspace e \thinspace dt \qquad (5)
+```
 
-    m_f e₀ ≤ |W| ≤ m₀ e₀                  (6)
+Gemi hiç yükselmiyorsa ($v \ge 0$) $-W = \lvert W \rvert$ olur, $e$ artmaz ve $0 \le e \le e_0$ kalır. $\int \lvert m' \rvert \thinspace dt = m_0 - m_f$ olduğundan
 
-v ≥ 0 yeterli koşuldur, gerekli değildir. Gemi arada yükselirse (6) bozulabilir: h = 100 m, v₀ = 0 başlangıcından 3.5 s tam itkiyle yükselip sonra en kısa biçimde (serbest düşüş ve tam itki) inen gemide |W| = 117.31 MJ, m_f e₀ = 117.55 MJ olur (m₀ = 126 t, T_max = 2m₀g, c = 3210 m/s). (4), (5) ve Bölüm 3–4'teki sonuçlar yükselme içeren inişlerde de geçerlidir.
+```math
+m_f e_0 \le \lvert W \rvert \le m_0 e_0 \qquad (6)
+```
 
-İnişte yakılan kütle toplamın yüzde birkaçı olduğundan işin iniş biçimine bağlılığı da en çok bu kadardır. 300 rastgele iniş profilinde |W|/(m₀e₀) 0.961 ile 0.986 arasında kaldı.
+$v \ge 0$ yeterli koşuldur, gerekli değildir. Gemi arada yükselirse (6) bozulabilir: $h = 100$ m, $v_0 = 0$ başlangıcından 3.5 s tam itkiyle yükselip sonra en kısa biçimde (serbest düşüş ve tam itki) inen gemide $\lvert W \rvert = 117.31$ MJ, $m_f e_0 = 117.55$ MJ olur ($m_0 = 126$ t, $T_{\max} = 2m_0g$, $c = 3210$ m/s). (4), (5) ve Bölüm 3–4'teki sonuçlar yükselme içeren inişlerde de geçerlidir.
+
+İnişte yakılan kütle toplamın yüzde birkaçı olduğundan işin iniş biçimine bağlılığı da en çok bu kadardır. 300 rastgele iniş profilinde $\lvert W \rvert /(m_0e_0)$ 0.961 ile 0.986 arasında kaldı.
 
 ## 3. Yakıt (b)
-(1), m'ye bölünür ve T/m = −c m′/m yazılır:
+(1), $m$'ye bölünür ve $T/m = -c m'/m$ yazılır:
 
-    v′ = g + c (ln m)′
+```math
+v' = g + c \left(\ln m\right)'
+```
 
 İntegral alınır:
 
-    c ln(m₀/m_f) = v₀ + g t_f             (7)
+```math
+c \ln\frac{m_0}{m_f} = v_0 + g t_f \qquad (7)
+```
 
-    yakıt = m₀ [1 − exp(−(v₀ + g t_f)/c)] (8)
+```math
+\text{yakıt} = m_0 \left[1 - \exp\left(-\frac{v_0 + g t_f}{c}\right)\right] \qquad (8)
+```
 
 **Sonuç 2.** Aynı başlangıçtan yapılan inişlerde yakıt yalnız iniş süresine bağlıdır ve süreyle kesin artar. En az yakıtlı iniş, en kısa süreli iniştir.
 
-g t_f terimi yerçekimi kaybıdır (gravity loss). (4) ile (7) birlikte okunur: Yavaş iniş, neredeyse aynı işi daha büyük itmeyle (impulse) yapar.
+$g t_f$ terimi yerçekimi kaybıdır (gravity loss). (4) ile (7) birlikte okunur: Yavaş iniş, neredeyse aynı işi daha büyük itmeyle (impulse) yapar.
 
 ## 4. En kısa iniş (c)
 ### 4.1 Sabit itki ivmesi
-Önce itkinin birim kütleye verdiği ivmenin üst sınırı sabit alınır: 0 ≤ T/m ≤ A, A > g. İlk hızla hemen tam itki uygulandığında durma mesafesi h_min = v₀²/(2(A − g))'dir. y ≥ 0 varsayımı yalnız burada gerekir: Her inişte v(t) ≥ v₀ − (A − g)t olur; v(t_f) = 0 olduğundan t_f ≥ s₁ = v₀/(A − g). Gemi s₁ anına kadar en az h_min alçalır; h < h_min ise y(s₁) ≤ h − h_min < 0 olur. O halde y ≥ 0 olan bir iniş ancak h ≥ h_min ise vardır.
+Önce itkinin birim kütleye verdiği ivmenin üst sınırı sabit alınır: $0 \le T/m \le A$, $A \gt g$. İlk hızla hemen tam itki uygulandığında durma mesafesi $h_{\min} = v_0^2/(2(A - g))$'dir. $y \ge 0$ varsayımı yalnız burada gerekir: Her inişte $v(t) \ge v_0 - (A - g)t$ olur; $v(t_f) = 0$ olduğundan $t_f \ge s_1 = v_0/(A - g)$. Gemi $s_1$ anına kadar en az $h_{\min}$ alçalır; $h \lt h_{\min}$ ise $y(s_1) \le h - h_{\min} \lt 0$ olur. O halde $y \ge 0$ olan bir iniş ancak $h \ge h_{\min}$ ise vardır.
 
-**Teorem 3.** h ≥ h_min olsun. En kısa iniş, bir t_s anına kadar serbest düşüş ve sonra tam itkidir. Başka her iniş kesin olarak daha uzun sürer (itkinin sonlu sayıda andaki değeri önemsizdir).
+**Teorem 3.** $h \ge h_{\min}$ olsun. En kısa iniş, bir $t_s$ anına kadar serbest düşüş ve sonra tam itkidir. Başka her iniş kesin olarak daha uzun sürer (itkinin sonlu sayıda andaki değeri önemsizdir).
 
-*İspat.* Süresi t_f olan bir iniş alınsın. v′ = g − T/m olduğundan g − A ≤ v′ ≤ g. İlk eşitsizlik t'den t_f'ye, ikincisi 0'dan t'ye integrallenir:
+*İspat.* Süresi $t_f$ olan bir iniş alınsın. $v' = g - T/m$ olduğundan $g - A \le v' \le g$. İlk eşitsizlik $t$'den $t_f$'ye, ikincisi 0'dan $t$'ye integrallenir:
 
-    v(t) ≤ v₀ + g t,      v(t) ≤ (A − g)(t_f − t)
+```math
+v(t) \le v_0 + g t, \qquad v(t) \le (A - g)(t_f - t)
+```
 
-    h = ∫₀^{t_f} v dt ≤ H(t_f),   H(s) = ∫₀^s min{v₀ + g t, (A − g)(s − t)} dt
+```math
+h = \int_0^{t_f} v \thinspace dt \le H(t_f), \qquad H(s) = \int_0^s \min\lbrace v_0 + g t, \thinspace (A - g)(s - t)\rbrace \thinspace dt
+```
 
-*H kesin artandır.* s < s′ olsun. [0, s] üzerinde integrand azalmaz. [s, s′] üzerinde t > 0 ve t < s′ için iki terim de pozitiftir, bu aralığın katkısı kesin pozitiftir. Demek ki H(s′) > H(s).
+$H$ *kesin artandır.* $s \lt s'$ olsun. $[0, s]$ üzerinde integrand azalmaz. $[s, s']$ üzerinde $t \gt 0$ ve $t \lt s'$ için iki terim de pozitiftir, bu aralığın katkısı kesin pozitiftir. Demek ki $H(s') \gt H(s)$.
 
-*Varlık.* s₁ = v₀/(A − g) için küçük olan hep ikinci terimdir ve H(s₁) = h_min. H sürekli ve kesin artandır. s/4 ≤ t ≤ s/2 aralığında integrand en az min{g, 2(A − g)}·s/4 olduğundan H(s), s² ile orantılı bir alt sınırı aşar; H sınırsızdır. h ≥ h_min için H(t*) = h olan tek bir t* ≥ s₁ vardır; H(0) = 0 < h olduğundan t* > 0. t_s = ((A − g)t* − v₀)/A ≥ 0 alınsın; t* − t_s = (gt* + v₀)/A > 0 olduğundan t_s < t*. t_s anına kadar serbest düşüp sonra tam itki uygulayan geminin hızı her an iki sınırın küçüğüne eşittir ve aldığı yol H(t*) = h'dir. v ≥ 0 olduğundan y azalarak 0'a iner, y ≥ 0 sağlanır. Bu iniş mümkündür.
+*Varlık.* $s_1 = v_0/(A - g)$ için küçük olan hep ikinci terimdir ve $H(s_1) = h_{\min}$. $H$ sürekli ve kesin artandır. $s/4 \le t \le s/2$ aralığında integrand en az $\min \lbrace g, 2(A - g)\rbrace \cdot s/4$ olduğundan $H(s)$, $s^2$ ile orantılı bir alt sınırı aşar; $H$ sınırsızdır. $h \ge h_{\min}$ için $H(t^\ast) = h$ olan tek bir $t^\ast \ge s_1$ vardır; $H(0) = 0 \lt h$ olduğundan $t^\ast \gt 0$. $t_s = ((A - g)t^\ast - v_0)/A \ge 0$ alınsın; $t^\ast - t_s = (gt^\ast + v_0)/A \gt 0$ olduğundan $t_s \lt t^\ast$. $t_s$ anına kadar serbest düşüp sonra tam itki uygulayan geminin hızı her an iki sınırın küçüğüne eşittir ve aldığı yol $H(t^\ast) = h$'dir. $v \ge 0$ olduğundan $y$ azalarak 0'a iner, $y \ge 0$ sağlanır. Bu iniş mümkündür.
 
-*En kısalık ve teklik.* H(t_f) ≥ h = H(t*) olduğundan t_f ≥ t*. t_f = t* ise v ile min{…} fonksiyonunun integralleri eşittir; ikisi sürekli ve biri ötekinden büyük olmadığından aynıdırlar. T = m(g − v′), T'nin sürekli olduğu her noktada belirlenmiş olur. ∎
+*En kısalık ve teklik.* $H(t_f) \ge h = H(t^\ast)$ olduğundan $t_f \ge t^\ast$. $t_f = t^\ast$ ise $v$ ile $\min \lbrace \dots \rbrace$ fonksiyonunun integralleri eşittir; ikisi sürekli ve biri ötekinden büyük olmadığından aynıdırlar. $T = m(g - v')$, $T$'nin sürekli olduğu her noktada belirlenmiş olur. ∎
 
-Ateşleme hızı v_i = v₀ + g t_s ve ateşleme yüksekliği h_b için
+Ateşleme hızı $v_i = v_0 + g t_s$ ve ateşleme yüksekliği $h_b$ için
 
-    h_b = v_i²/(2(A − g)),    v_i² = v₀² + 2g(h − h_b)    ⇒    v_i² = (v₀² + 2gh)(A − g)/A     (9)
+```math
+h_b = \frac{v_i^2}{2(A - g)}, \qquad v_i^2 = v_0^2 + 2g(h - h_b) \quad\Rightarrow\quad v_i^2 = \frac{(v_0^2 + 2gh)(A - g)}{A} \qquad (9)
+```
 
-v₀ = 60.3 m/s, A = 2g ve h = h_b için h_b = 185.3 m, yakma süresi 6.15 s; m = 100 t için |W| = 364 MJ.
+$v_0 = 60.3$ m/s, $A = 2g$ ve $h = h_b$ için $h_b = 185.3$ m, yakma süresi 6.15 s; $m = 100$ t için $\lvert W \rvert = 364$ MJ.
 
 ### 4.2 Sabit en büyük itki, azalan kütle
-Gerçekte T_max sabittir, T_max/m yakıt azaldıkça büyür.
+Gerçekte $T_{\max}$ sabittir, $T_{\max}/m$ yakıt azaldıkça büyür.
 
-Hemen tam itki uygulandığında hız s₁ anında sıfırlanır: v₀ + g s₁ + c ln(1 − T_max s₁/(c m₀)) = 0. Sol yan s₁ = 0'da v₀ ≥ 0'dır, s₁ → c m₀/T_max iken −∞'a gider ve türevi g − T_max/m < 0'dır; [0, c m₀/T_max) aralığında tek bir s₁ vardır. Bu inişin yolu h_min'dir. y ≥ 0 koşulu burada da h ≥ h_min demektir: Her inişte m(t) ≥ m₀ − T_max t/c, dolayısıyla T/m, hemen tam itki uygulayan geminin itki ivmesini aşmaz ve v(t) o geminin hızından küçük olamaz. O geminin hızı s₁'den önce pozitif olduğundan t_f ≥ s₁ ve y(s₁) ≤ h − h_min.
+Hemen tam itki uygulandığında hız $s_1$ anında sıfırlanır: $v_0 + g s_1 + c \ln (1 - T_{\max} s_1/(c m_0)) = 0$. Sol yan $s_1 = 0$'da $v_0 \ge 0$'dır, $s_1 \to c m_0/T_{\max}$ iken $-\infty$'a gider ve türevi $g - T_{\max}/m \lt 0$'dır; $[0, c m_0/T_{\max})$ aralığında tek bir $s_1$ vardır. Bu inişin yolu $h_{\min}$'dir. $y \ge 0$ koşulu burada da $h \ge h_{\min}$ demektir: Her inişte $m(t) \ge m_0 - T_{\max} t/c$, dolayısıyla $T/m$, hemen tam itki uygulayan geminin itki ivmesini aşmaz ve $v(t)$ o geminin hızından küçük olamaz. O geminin hızı $s_1$'den önce pozitif olduğundan $t_f \ge s_1$ ve $y(s_1) \le h - h_{\min}$.
 
-**Teorem 4.** h ≥ h_min olsun. (1)–(3) modelinde de en kısa, dolayısıyla en az yakıtlı iniş, serbest düşüş ve ardından tam itkidir.
+**Teorem 4.** $h \ge h_{\min}$ olsun. (1)–(3) modelinde de en kısa, dolayısıyla en az yakıtlı iniş, serbest düşüş ve ardından tam itkidir.
 
-*İspat.* τ = t_f − t olsun. (7), t ile t_f arasına uygulanır: v(t) = c ln(m(t)/m_f) − gτ. Kütle için iki sınır vardır: m(t) ≤ m₀ ve |m′| ≤ T_max/c olduğundan m(t) ≤ m_f + T_max τ/c. Buradan
+*İspat.* $\tau = t_f - t$ olsun. (7), $t$ ile $t_f$ arasına uygulanır: $v(t) = c \ln (m(t)/m_f) - g\tau$. Kütle için iki sınır vardır: $m(t) \le m_0$ ve $\lvert m' \rvert \le T_{\max}/c$ olduğundan $m(t) \le m_f + T_{\max} \tau /c$. Buradan
 
-    v(t) ≤ min{v₀ + g t, B(τ, m_f)},      B(τ, μ) = c ln(1 + T_max τ/(c μ)) − g τ
+```math
+v(t) \le \min\lbrace v_0 + g t, \thinspace B(\tau, m_f)\rbrace, \qquad B(\tau, \mu) = c \ln\left(1 + \frac{T_{\max} \tau}{c \mu}\right) - g \tau
+```
 
-Birinci terim m = m₀ halidir. m_f, t_f'nin fonksiyonudur: μ(s) = m₀ exp(−(v₀ + g s)/c), s ile azalır.
+Birinci terim $m = m_0$ halidir. $m_f$, $t_f$'nin fonksiyonudur: $\mu (s) = m_0 \exp (-(v_0 + g s)/c)$, $s$ ile azalır.
 
-    h ≤ H(t_f),      H(s) = ∫₀^s min{v₀ + g t, B(s − t, μ(s))} dt
+```math
+h \le H(t_f), \qquad H(s) = \int_0^s \min\lbrace v_0 + g t, \thinspace B(s - t, \mu(s))\rbrace \thinspace dt
+```
 
-*Hangi terim etkin?* μ(s)'nin tanımından
+*Hangi terim etkin?* $\mu (s)$'nin tanımından
 
-    B(s − t, μ(s)) − (v₀ + g t) = c ln[ (μ(s) + T_max(s − t)/c) / m₀ ]        (9a)
+```math
+B(s - t, \mu(s)) - (v_0 + g t) = c \ln\left[\frac{\mu(s) + T_{\max}(s - t)/c}{m_0}\right] \qquad (9\text{a})
+```
 
-İkinci terim ancak ve ancak μ(s) + T_max(s − t)/c ≤ m₀ iken küçüktür. O zaman [0, s − t] aralığında ∂B/∂τ ≥ T_max/m₀ − g > 0 olur; B, τ ile kesin artar ve B(0, μ) = 0 olduğundan t < s için pozitiftir.
+İkinci terim ancak ve ancak $\mu (s) + T_{\max}(s - t)/c \le m_0$ iken küçüktür. O zaman $[0, s - t]$ aralığında $\partial B/\partial \tau \ge T_{\max}/m_0 - g \gt 0$ olur; $B$, $\tau$ ile kesin artar ve $B(0, \mu) = 0$ olduğundan $t \lt s$ için pozitiftir.
 
-*H kesin artandır.* s < s′ olsun. [0, s] üzerinde: s′ için birinci terim küçükse integrand azalmamıştır. İkinci terim küçükse, B yukarıda gösterildiği gibi [0, s′ − t] aralığında τ'ya göre kesin artan (bütün τ'larda değil) ve μ'ye göre azalan olduğundan
+$H$ *kesin artandır.* $s \lt s'$ olsun. $[0, s]$ üzerinde: $s'$ için birinci terim küçükse integrand azalmamıştır. İkinci terim küçükse, $B$ yukarıda gösterildiği gibi $[0, s' - t]$ aralığında $\tau$'ya göre kesin artan (bütün $\tau$'larda değil) ve $\mu$'ye göre azalan olduğundan
 
-    B(s′ − t, μ(s′)) > B(s − t, μ(s′)) ≥ B(s − t, μ(s))
+```math
+B(s' - t, \mu(s')) \gt B(s - t, \mu(s')) \ge B(s - t, \mu(s))
+```
 
-[s, s′] üzerinde: birinci terim t > 0 için, ikinci terim etkin olduğu yerde t < s′ için pozitiftir, bu aralığın katkısı kesin pozitiftir. Demek ki H(s′) > H(s).
+$[s, s']$ üzerinde: birinci terim $t \gt 0$ için, ikinci terim etkin olduğu yerde $t \lt s'$ için pozitiftir, bu aralığın katkısı kesin pozitiftir. Demek ki $H(s') \gt H(s)$.
 
-*Varlık.* H süreklidir. İkinci terim en çok s − t ≤ T₀ = c m₀/T_max iken etkindir ve etkin olduğu yerde negatif değildir. s > T₀ için H(s) ≥ ∫₀^{s − T₀} (v₀ + g t) dt ≥ g(s − T₀)²/2; H sınırsızdır. s₁'in tanımı μ(s₁) + T_max s₁/c = m₀ demektir. (9a)'ya göre s = s₁ için ikinci terim her t'de etkindir; H(s₁) = h_min. h ≥ h_min için H(t*) = h olan tek bir t* ≥ s₁ vardır. Tam itkiye geçiş anı t_s = t* − c(m₀ − μ(t*))/T_max'tır. Aynı eşitlikten bu ifade t* = s₁'de sıfırdır; t*'a göre türevi 1 − gμ/T_max > 0 olduğundan t_s ≥ 0. H(0) = 0 < h olduğundan t* > 0, dolayısıyla μ(t*) < m₀ ve t_s < t*. Serbest düşüş ve tam itkiden oluşan inişte v her an iki sınırın küçüğüne eşittir ve yol h'dir; v ≥ 0 olduğundan y ≥ 0 kalır.
+*Varlık.* $H$ süreklidir. İkinci terim en çok $s - t \le T_0 = c m_0/T_{\max}$ iken etkindir ve etkin olduğu yerde negatif değildir. $s \gt T_0$ için $H(s) \ge \int_0^{s - T_0} (v_0 + g t) \thinspace dt \ge g(s - T_0)^2/2$; $H$ sınırsızdır. $s_1$'in tanımı $\mu (s_1) + T_{\max} s_1/c = m_0$ demektir. (9a)'ya göre $s = s_1$ için ikinci terim her $t$'de etkindir; $H(s_1) = h_{\min}$. $h \ge h_{\min}$ için $H(t^\ast) = h$ olan tek bir $t^\ast \ge s_1$ vardır. Tam itkiye geçiş anı $t_s = t^\ast - c(m_0 - \mu (t^\ast))/T_{\max}$'tır. Aynı eşitlikten bu ifade $t^\ast = s_1$'de sıfırdır; $t^\ast$'a göre türevi $1 - g\mu /T_{\max} \gt 0$ olduğundan $t_s \ge 0$. $H(0) = 0 \lt h$ olduğundan $t^\ast \gt 0$, dolayısıyla $\mu (t^\ast) \lt m_0$ ve $t_s \lt t^\ast$. Serbest düşüş ve tam itkiden oluşan inişte $v$ her an iki sınırın küçüğüne eşittir ve yol $h$'dir; $v \ge 0$ olduğundan $y \ge 0$ kalır.
 
-*En kısalık ve teklik.* H(t_f) ≥ h = H(t*) olduğundan t_f ≥ t*. t_f = t* ise v = min{…} ve m_f = μ(t*) olur; m(t) = m_f exp((v + gτ)/c) belirlenir, T'nin sürekli olduğu her noktada (t ≠ t_s) T = −c m′ de belirlenir. ∎
+*En kısalık ve teklik.* $H(t_f) \ge h = H(t^\ast)$ olduğundan $t_f \ge t^\ast$. $t_f = t^\ast$ ise $v = \min \lbrace \dots \rbrace$ ve $m_f = \mu (t^\ast)$ olur; $m(t) = m_f \exp ((v + g\tau)/c)$ belirlenir, $T$'nin sürekli olduğu her noktada ($t \ne t_s$) $T = -c m'$ de belirlenir. ∎
 
 Sayısal sınama: 300 rastgele profilin hiçbiri, aynı başlangıcın en kısa inişinden kısa sürmedi (en küçük fark 1.43 s).
 
 ## 5. Yavaş inişin bedeli
-(7)'den süresi Δt kadar uzun bir iniş için tam olarak
+(7)'den süresi $\Delta t$ kadar uzun bir iniş için tam olarak
 
-    m_f(t_f + Δt) = m_f(t_f) exp(−g Δt/c)                   (10)
+```math
+m_f(t_f + \Delta t) = m_f(t_f) \exp\left(-\frac{g \Delta t}{c}\right) \qquad (10)
+```
 
-Örnek (gösterim için seçilmiş başlangıç): h = 400 m, v₀ = 60 m/s, m₀ = 126 t, T_max = 2m₀g, c = 3210 m/s.
+Örnek (gösterim için seçilmiş başlangıç): $h = 400$ m, $v_0 = 60$ m/s, $m_0 = 126$ t, $T_{\max} = 2m_0g$, $c = 3210$ m/s.
 
 | iniş | süre (s) | yakıt (t) | fazlası (t) |
 |---|---|---|---|
@@ -159,23 +200,29 @@ Sayısal sınama: 300 rastgele profilin hiçbiri, aynı başlangıcın en kısa 
 | | 24 | 11.08 | 5.36 |
 
 ## 6. En kısa inişin hatalara duyarlılığı (d)
-En kısa inişte ateşlemeden sonra itki zaten en büyüktür; geç kalan ya da eksik iten motorun açığını kapatacak pay yoktur. Sabit A ile hesaplanır.
+En kısa inişte ateşlemeden sonra itki zaten en büyüktür; geç kalan ya da eksik iten motorun açığını kapatacak pay yoktur. Sabit $A$ ile hesaplanır.
 
-**Gecikme.** Ateşleme δ kadar gecikirse hız v_i + gδ, kalan yol h_b − v_iδ − gδ²/2 olur. Yakalama düzeyine varış hızı v_c için
+**Gecikme.** Ateşleme $\delta$ kadar gecikirse hız $v_i + g\delta$, kalan yol $h_b - v_i\delta - g\delta^2/2$ olur. Yakalama düzeyine varış hızı $v_c$ için
 
-    v_c² = (v_i + gδ)² − 2(A − g)(h_b − v_iδ − gδ²/2)
+```math
+v_c^2 = (v_i + g\delta)^2 - 2(A - g)\left(h_b - v_i\delta - \frac{g\delta^2}{2}\right)
+```
 
-h_b = v_i²/(2(A − g)) yerine konup açılırsa
+$h_b = v_i^2/(2(A - g))$ yerine konup açılırsa
 
-    v_c = √(A δ (2v_i + g δ)),    0 ≤ δ ≤ (v_i/g)(√(A/(A − g)) − 1)          (11)
+```math
+v_c = \sqrt{A \delta \left(2v_i + g \delta\right)}, \qquad 0 \le \delta \le \frac{v_i}{g}\left(\sqrt{\frac{A}{A - g}} - 1\right) \qquad (11)
+```
 
-Koşul, motorun gemi yakalama düzeyine varmadan ateşlenmesidir. Aşılırsa varış hızı v_i√(A/(A − g))'de kalır; aşağıdaki örnekte sınır 2.55 s ve 85.3 m/s'dir.
+Koşul, motorun gemi yakalama düzeyine varmadan ateşlenmesidir. Aşılırsa varış hızı $v_i\sqrt{A/(A - g)}$'de kalır; aşağıdaki örnekte sınır 2.55 s ve 85.3 m/s'dir.
 
-**İtki eksiği.** İtki A yerine (1 − ε)A ise
+**İtki eksiği.** İtki $A$ yerine $(1 - \varepsilon)A$ ise
 
-    v_c = √(2 ε A h_b)                                       (12)
+```math
+v_c = \sqrt{2 \varepsilon A h_b} \qquad (12)
+```
 
-İkisi de hatanın karekökü ile büyür: Küçük hata, büyük varış hızı verir. A = 2g, v_i = 60.3 m/s:
+İkisi de hatanın karekökü ile büyür: Küçük hata, büyük varış hızı verir. $A = 2g$, $v_i = 60.3$ m/s:
 
 | hata | varış hızı (m/s) |
 |---|---|
@@ -187,89 +234,112 @@ Koşul, motorun gemi yakalama düzeyine varmadan ateşlenmesidir. Aşılırsa va
 | %1 | 8.53 |
 | %5 | 19.07 |
 
-**Pay bırakmak.** Aynı (h, v₀) başlangıcında ateşleme (9)'daki h_b'den daha yüksekte, h_b ≤ h_a ≤ h olan bir h_a'da planlansın; gemi h'den h_a'ya serbest düşer. Oradaki hız v_a = √(v₀² + 2g(h − h_a))'dır. Gecikme süresince gemi serbest düşer. Tam itkiyle durabilmesi için h_b'ye inmeden ateşlemesi yeterli ve gereklidir:
+**Pay bırakmak.** Aynı $(h, v_0)$ başlangıcında ateşleme (9)'daki $h_b$'den daha yüksekte, $h_b \le h_a \le h$ olan bir $h_a$'da planlansın; gemi $h$'den $h_a$'ya serbest düşer. Oradaki hız $v_a = \sqrt{v_0^2 + 2g(h - h_a)}$'dır. Gecikme süresince gemi serbest düşer. Tam itkiyle durabilmesi için $h_b$'ye inmeden ateşlemesi yeterli ve gereklidir:
 
-    v_a δ + g δ²/2 ≤ h_a − h_b                               (13)
+```math
+v_a \delta + \frac{g \delta^2}{2} \le h_a - h_b \qquad (13)
+```
 
-Örnek: h = 400 m, v₀ = 60 m/s, A = 2g için h_b = 291.7 m. h_a = 320 m seçilirse v_a = 71.9 m/s ve en büyük gecikme 0.38 s'dir: 28 m'lik pay ancak bu kadar süre kazandırır.
+Örnek: $h = 400$ m, $v_0 = 60$ m/s, $A = 2g$ için $h_b = 291.7$ m. $h_a = 320$ m seçilirse $v_a = 71.9$ m/s ve en büyük gecikme 0.38 s'dir: 28 m'lik pay ancak bu kadar süre kazandırır.
 
 **Sonuç 5.** Erken ve kısılmış yakma (10)'daki yakıtı harcar, karşılığında (13)'teki gecikme payını kazandırır.
 
 (11) ve (12) hataya karşı düzeltme yapılmadığı durum içindir. Kısılabilen motor ve geri beslemeli denetim M1'de incelenir.
 
 ## 7. Yakalama yükü (e)
-Temas anında (t = 0) geminin hızı v ≥ 0 olsun. Kollar toplam sertliği k olan sönümsüz doğrusal yay kabul edilir. x: çökme, N = kx: kolların toplam kuvveti. Temastan sonra itki θmg'de sabit kalır, 0 ≤ θ ≤ 1.
+Temas anında ($t = 0$) geminin hızı $v \ge 0$ olsun. Kollar toplam sertliği $k$ olan sönümsüz doğrusal yay kabul edilir. $x$: çökme, $N = kx$: kolların toplam kuvveti. Temastan sonra itki $\theta mg$'de sabit kalır, $0 \le \theta \le 1$.
 
-    m x″ = (1 − θ) m g − k x,    x(0) = 0,  x′(0) = v
+```math
+m x'' = (1 - \theta) m g - k x, \qquad x(0) = 0, \quad x'(0) = v
+```
 
-En büyük çökmede x′ = 0. Enerji korunumu:
+En büyük çökmede $x' = 0$. Enerji korunumu:
 
-    k x_m²/2 = m v²/2 + (1 − θ) m g x_m
+```math
+\frac{k x_m^2}{2} = \frac{m v^2}{2} + (1 - \theta) m g x_m
+```
 
-    N_max = k x_m = (1 − θ) m g + √( ((1 − θ) m g)² + k m v² )      (14)
+```math
+N_{\max} = k x_m = (1 - \theta) m g + \sqrt{\left((1 - \theta) m g\right)^2 + k m v^2} \qquad (14)
+```
 
-Yük iki pime eşit dağılırsa pim başına N_max/2. θ = 0 için, durgun çökme x_s = mg/k ile
+Yük iki pime eşit dağılırsa pim başına $N_{\max}/2$. $\theta = 0$ için, durgun çökme $x_s = mg/k$ ile
 
-    F_pim = (mg/2) [ 1 + √(1 + v²/(g x_s)) ]                        (15)
+```math
+F_{\mathrm{pim}} = \frac{mg}{2} \left[1 + \sqrt{1 + \frac{v^2}{g x_s}}\right] \qquad (15)
+```
 
-**Sonuç 6.** v = 0'da bile, motorlar temas anında birden kesilirse F_pim = mg olur: durgun yük mg/2'nin iki katı. Sonuç sertliğe bağlı değildir.
+**Sonuç 6.** $v = 0$'da bile, motorlar temas anında birden kesilirse $F_{\mathrm{pim}} = mg$ olur: durgun yük $mg/2$'nin iki katı. Sonuç sertliğe bağlı değildir.
 
-**İtkiyi yavaş kısmak.** v = 0 iken itki mg'den sıfıra t_r sürede doğrusal insin. ω = √(k/m), T_n = 2π/ω doğal periyottur. Rampa süresince
+**İtkiyi yavaş kısmak.** $v = 0$ iken itki $mg$'den sıfıra $t_r$ sürede doğrusal insin. $\omega = \sqrt{k/m}$, $T_n = 2\pi /\omega$ doğal periyottur. Rampa süresince
 
-    x = x_s [t/t_r − sin(ωt)/(ω t_r)],    x′ = (x_s/t_r)(1 − cos ωt) ≥ 0
+```math
+x = x_s \left[\frac{t}{t_r} - \frac{\sin(\omega t)}{\omega t_r}\right], \qquad x' = \frac{x_s}{t_r}\left(1 - \cos \omega t\right) \ge 0
+```
 
-olduğundan yük rampa içinde tepe yapmaz. Sonrasında x, x_s çevresinde x_s|sin(π t_r/T_n)|/(π t_r/T_n) genliğiyle salınır; rampa sonundaki değer bu salınımın bir noktasıdır. O halde en büyük yük t ≥ t_r aralığında, rampa sonunda ya da sonrasında ulaşılır:
+olduğundan yük rampa içinde tepe yapmaz. Sonrasında $x$, $x_s$ çevresinde $x_s\lvert \sin (\pi t_r/T_n) \rvert /(\pi t_r/T_n)$ genliğiyle salınır; rampa sonundaki değer bu salınımın bir noktasıdır. O halde en büyük yük $t \ge t_r$ aralığında, rampa sonunda ya da sonrasında ulaşılır:
 
-    N_max/(mg) = 1 + |sin(π t_r/T_n)| / (π t_r/T_n)                 (16)
+```math
+\frac{N_{\max}}{mg} = 1 + \frac{\lvert \sin(\pi t_r/T_n) \rvert}{\pi t_r/T_n} \qquad (16)
+```
 
-t_r → 0 limiti 2'dir. Genlik x_s'yi aşmadığından gemi kollardan ayrılmaz.
+$t_r \to 0$ limiti 2'dir. Genlik $x_s$'yi aşmadığından gemi kollardan ayrılmaz.
 
-| t_r/T_n | 0 | 0.25 | 0.5 | 1 | 1.5 | 3.3 |
+| $t_r/T_n$ | 0 | 0.25 | 0.5 | 1 | 1.5 | 3.3 |
 |---|---|---|---|---|---|---|
-| N_max/(mg) | 2 | 1.900 | 1.637 | 1.000 | 1.212 | 1.078 |
+| $N_{\max}/(mg)$ | 2 | 1.900 | 1.637 | 1.000 | 1.212 | 1.078 |
 
-(14)'ten θ = 0 için N_max/(mg); pim başına yük bunun yarısıdır, oran m'ye bağlı değildir:
+(14)'ten $\theta = 0$ için $N_{\max}/(mg)$; pim başına yük bunun yarısıdır, oran $m$'ye bağlı değildir:
 
-| x_s (m) | v = 0 | 0.5 m/s | 1 m/s |
+| $x_s$ (m) | $v = 0$ | 0.5 m/s | 1 m/s |
 |---|---|---|---|
 | 0.05 | 2.000 | 2.229 | 2.743 |
 | 0.10 | 2.000 | 2.120 | 2.421 |
 | 0.30 | 2.000 | 2.042 | 2.157 |
 
-Hareket denkleminin sayısal çözümü üç basamağa kadar aynıdır. Kol sertliği için yayımlanmış veri bulunmadığından x_s aralık olarak verilmiştir.
+Hareket denkleminin sayısal çözümü üç basamağa kadar aynıdır. Kol sertliği için yayımlanmış veri bulunmadığından $x_s$ aralık olarak verilmiştir.
 
-**Kolların payı.** Kolların emdiği enerji mv²/2 + mg x_m'dir. Motorların yaptığı işin yanında küçüktür: Gemiyi motorlar durdurur, kollar kalan hızı ve ağırlığı alır.
+**Kolların payı.** Kolların emdiği enerji $mv^2/2 + mg x_m$'dir. Motorların yaptığı işin yanında küçüktür: Gemiyi motorlar durdurur, kollar kalan hızı ve ağırlığı alır.
 
-**Sınır.** Sönümsüz modelde v > 0 ise gemi geri sekip kollardan ayrılır. (14) ilk çökmedeki en büyük yüktür, sonrası için sönüm gerekir.
+**Sınır.** Sönümsüz modelde $v \gt 0$ ise gemi geri sekip kollardan ayrılır. (14) ilk çökmedeki en büyük yüktür, sonrası için sönüm gerekir.
 
 ## 8. Asılı denge
-Gemi pimler etrafında serbestçe dönebilsin. Kütle merkezi pim ekseninden ℓ kadar aşağıda, pim eksenine göre eylemsizlik momenti I olsun.
+Gemi pimler etrafında serbestçe dönebilsin. Kütle merkezi pim ekseninden $\ell$ kadar aşağıda, pim eksenine göre eylemsizlik momenti $I$ olsun.
 
-    I φ″ = −m g ℓ sin φ
+```math
+I \varphi'' = -m g \ell \sin \varphi
+```
 
-ℓ > 0 ise φ = 0 dengesi (Lyapunov anlamında) kararlıdır, küçük salınımın açısal frekansı √(mgℓ/I)'dır. ℓ < 0 ise kararsızdır. Yakalama noktalarının kütle merkezinin üstünde olması bu yüzden gerekir.
+$\ell \gt 0$ ise $\varphi = 0$ dengesi (Lyapunov anlamında) kararlıdır, küçük salınımın açısal frekansı $\sqrt{mg\ell /I}$'dır. $\ell \lt 0$ ise kararsızdır. Yakalama noktalarının kütle merkezinin üstünde olması bu yüzden gerekir.
 
 ## 8a. Dönüşte ters yatmanın gerekliliği
 Gemi yatay süzülmeden dikey konuma motorla döner. Soru: Neden dikeyde durmayıp bir süre ters yöne yatar?
 
-Düşey düzlemde rijit gövde alınır. φ: eksenin dikeyle açısı, burun +x yönündeyken pozitif; ω = φ′; δ: motorun gövdeye göre yönlendirme açısı; ℓ: kütle merkezinin motora uzaklığı; eylemsizlik momenti κm; κ, ℓ > 0 sabit. Atılan yakıtın gövdenin dönmesinden taşıdığı momentum ihmal edilir (aşağıda geri eklenir). Hava kuvveti yoksa
+Düşey düzlemde rijit gövde alınır. $\varphi$: eksenin dikeyle açısı, burun $+x$ yönündeyken pozitif; $\omega = \varphi'$; $\delta$: motorun gövdeye göre yönlendirme açısı; $\ell$: kütle merkezinin motora uzaklığı; eylemsizlik momenti $\kappa m$; $\kappa$, $\ell \gt 0$ sabit. Atılan yakıtın gövdenin dönmesinden taşıdığı momentum ihmal edilir (aşağıda geri eklenir). Hava kuvveti yoksa
 
-    v_x′ = (T/m) sin(φ + δ),      κ ω′ = −ℓ (T/m) sin δ                (17)
+```math
+v_x' = \frac{T}{m} \sin(\varphi + \delta), \qquad \kappa \omega' = -\ell \frac{T}{m} \sin \delta \qquad (17)
+```
 
-**Teorem 5.** Hareket (17)'ye uysun. Başta 0 < φ < π, ω = 0 ve v_x = v_x0 ≥ 0; sonda ω = 0 ve v_x = 0 olsun. Dönüş boyunca φ ≤ π ve (κ/ℓ) ω² ≤ (T/m) cos δ sağlansın; uzunluğu pozitif bir zaman aralığında sin φ ≠ 0 olsun ve eşitsizlik kesin sağlansın. O halde bir an φ < 0 olur: Gemi dikeyi aşıp ters yöne yatar.
+**Teorem 5.** Hareket (17)'ye uysun. Başta $0 \lt \varphi \lt \pi$, $\omega = 0$ ve $v_x = v_{x0} \ge 0$; sonda $\omega = 0$ ve $v_x = 0$ olsun. Dönüş boyunca $\varphi \le \pi$ ve $(\kappa /\ell) \omega^2 \le (T/m) \cos \delta$ sağlansın; uzunluğu pozitif bir zaman aralığında $\sin \varphi \ne 0$ olsun ve eşitsizlik kesin sağlansın. O halde bir an $\varphi \lt 0$ olur: Gemi dikeyi aşıp ters yöne yatar.
 
-*İspat.* Kütle merkezinin eksen boyunca κ/ℓ kadar burun tarafındaki P noktasının yatay hızı u = v_x + (κ/ℓ) ω cos φ'dir. (17)'den
+*İspat.* Kütle merkezinin eksen boyunca $\kappa /\ell$ kadar burun tarafındaki $P$ noktasının yatay hızı $u = v_x + (\kappa /\ell) \omega \cos \varphi$'dir. (17)'den
 
-    u′ = (T/m) sin(φ + δ) + (κ/ℓ)(ω′ cos φ − ω² sin φ)
-       = sin φ [ (T/m) cos δ − (κ/ℓ) ω² ]                               (18)
+```math
+u' = \frac{T}{m} \sin(\varphi + \delta) + \frac{\kappa}{\ell}\left(\omega' \cos \varphi - \omega^2 \sin \varphi\right)
+```
 
-çünkü (κ/ℓ) ω′ cos φ = −(T/m) sin δ cos φ, sin(φ + δ)'nın ikinci terimini götürür. Uçlarda ω = 0 olduğundan u(0) = v_x0, u(t_f) = 0; (18)'in integrali −v_x0 ≤ 0'dır. φ hiç negatif olmasaydı φ ≤ π ile birlikte hep [0, π]'de kalır, sağ yan hiçbir an negatif olmaz, verilen aralıkta pozitif olur ve integral pozitif çıkardı. Çelişki. ∎
+```math
+u' = \sin \varphi \left[\frac{T}{m} \cos \delta - \frac{\kappa}{\ell} \omega^2\right] \qquad (18)
+```
 
-P, motorun yan kuvvetinin yatay hareketini etkilemediği noktadır (vuruş merkezi, center of percussion). κ = 231 m², ℓ = 24 m için P kütle merkezinin 9.6 m üstündedir. T/m = 10 m/s² ve küçük δ için sınır dönme hızı 58 derece/s'dir; M2'nin bu açıdan sınanan üç çözümünde dönme hızı kendi sınırının 0.53 katını aşmaz.
+çünkü $(\kappa /\ell) \omega' \cos \varphi = -(T/m) \sin \delta \cos \varphi$, $\sin (\varphi + \delta)$'nın ikinci terimini götürür. Uçlarda $\omega = 0$ olduğundan $u(0) = v_{x0}$, $u(t_f) = 0$; (18)'in integrali $-v_{x0} \le 0$'dır. $\varphi$ hiç negatif olmasaydı $\varphi \le \pi$ ile birlikte hep $[0, \pi]$'de kalır, sağ yan hiçbir an negatif olmaz, verilen aralıkta pozitif olur ve integral pozitif çıkardı. Çelişki. ∎
 
-**İhmal edilen terim.** Egzoz lüleyle birlikte yana savrulur. Bu momentum hesaba katılınca (17)'nin birinci denklemine (T/(mc)) ℓ ω cos φ, ikincisine −(T/(mc))(ℓ² − κ) ω eklenir; (18)'in sağ yanına eklenen terim (T/(mc))(κ/ℓ) ω cos φ'dir. İşareti belirli olmadığından teorem bu terimle kesin değildir. Sınanan üç M2 çözümünde integrali −0.04 ile −0.05 m/s arasındadır, itkinin verdiği 30–60 m/s'nin yanında küçüktür.
+$P$, motorun yan kuvvetinin yatay hareketini etkilemediği noktadır (vuruş merkezi, center of percussion). $\kappa = 231$ m², $\ell = 24$ m için $P$ kütle merkezinin 9.6 m üstündedir. $T/m = 10$ m/s² ve küçük $\delta$ için sınır dönme hızı 58 derece/s'dir; M2'nin bu açıdan sınanan üç çözümünde dönme hızı kendi sınırının 0.53 katını aşmaz.
 
-**Hava varken.** (18)'e gövdeye binen hava kuvvetinin payı eklenir. Alçalan ve burnu +x yönünde yatık gemide hava gövdeyi −x yönünde iter, yani itkinin verdiği yatay hızın bir kısmını siler. Bu yüzden teorem havalı durumda kesin değildir: Ters yatma azalır, gemi başta yeterince −x yönünde gidiyorsa ortadan kalkabilir. Büyüklüğü M2 verir.
+**İhmal edilen terim.** Egzoz lüleyle birlikte yana savrulur. Bu momentum hesaba katılınca (17)'nin birinci denklemine $(T/(mc)) \ell \omega \cos \varphi$, ikincisine $-(T/(mc))(\ell^2 - \kappa) \omega$ eklenir; (18)'in sağ yanına eklenen terim $(T/(mc))(\kappa /\ell) \omega \cos \varphi$'dir. İşareti belirli olmadığından teorem bu terimle kesin değildir. Sınanan üç M2 çözümünde integrali −0.04 ile −0.05 m/s arasındadır, itkinin verdiği 30–60 m/s'nin yanında küçüktür.
+
+**Hava varken.** (18)'e gövdeye binen hava kuvvetinin payı eklenir. Alçalan ve burnu $+x$ yönünde yatık gemide hava gövdeyi $-x$ yönünde iter, yani itkinin verdiği yatay hızın bir kısmını siler. Bu yüzden teorem havalı durumda kesin değildir: Ters yatma azalır, gemi başta yeterince $-x$ yönünde gidiyorsa ortadan kalkabilir. Büyüklüğü M2 verir.
 
 ## 9. Sayısal modeller
 Her model bir öncekinin bir varsayımını kaldırır ve özel halde ona ya da kapalı formüle indirgenerek sınanır. Ayrıntı, duyarlılık ve yakınsama ilgili belgededir.
@@ -300,7 +370,7 @@ Her model bir öncekinin bir varsayımını kaldırır ve özel halde ona ya da 
 | Uzunluk | 52.1 m | SpaceX araç sayfası; görüntü ölçümünde ölçek olarak kullanılır |
 | İnişteki kütle | 126–150 t | 126 t, Block 3 kuru kütlesi için yayımlanmış olası üst sınır [1]; kalan yakıt için ölçüm yok, aralık varsayımdır |
 | Raptor 3 deniz düzeyi itkisi | 250 tf | [2]; başka kaynaklarda 280 tf hedefi geçer |
-| c | 3210 m/s (327 s) | Raptor 2 dönemine ait deniz düzeyi değeri [3]; Raptor 3 için birincil kaynakta bulunamadı |
+| $c$ | 3210 m/s (327 s) | Raptor 2 dönemine ait deniz düzeyi değeri [3]; Raptor 3 için birincil kaynakta bulunamadı |
 | En düşük itki | %25–40 | %40 ikincil kaynakta, sürüm belirtilmeden [3]; %25 akademik bir modelde [9]. Raptor 3 için resmi değer bulunamadı |
 | Kollara varış hızı | 1.6–2.0 m/s (21.2–21.6 s); temas anında yaklaşık 1.2 m/s [0.8 – 1.8] | ilki aşağıdaki ölçüm, ikincisi M3 modeli; Flight 16 |
 | Kol sertliği | yok | yayımlanmış değer bulunmadı; ters problemden kestirilen aralık M3'te |
@@ -333,7 +403,7 @@ Yakalama ışığı 27 s'lik kayıttan değil, canlı yayın görüntüsünden [
 |---|---|---|
 | 14.5 s'de düşey hız | 20 m/s | 18 – 23 |
 | evre boyunca ortalama yavaşlama | 2.7 m/s² | 2.2 – 3.4 |
-| yavaşlatan düşey kuvvet/ağırlık, 1 + a/g | 1.28 | 1.23 – 1.34 |
+| yavaşlatan düşey kuvvet/ağırlık, $1 + a/g$ | 1.28 | 1.23 – 1.34 |
 
 Yavaşlama sabit değildir: 15 s'den başlatılan uydurma 2.5, 16 s'den başlatılan 2.1 m/s² verir. Fren evrenin başında daha serttir. 14.5 s'de gemi iki yönde yaklaşık 5° ve 6° eğiktir (eksenin dikeyle açısı 7.5°), 15.5 s'den sonra eğim 3°'yi aşmaz; bakış yönündeki yer değiştirme 5 m içindedir.
 
@@ -386,7 +456,7 @@ Her satırda karşılaştırmanın ne kadar değer taşıdığı yazılır:
 | En kısa iniş: serbest düşüş, sonra tam itki (Teorem 3, 4) | Motorlar 3 → 2 → 1 sırayla kapanır, yakma yaklaşık 19 s sürer | Uçuş en kısa iniş değildir. Teorem alt sınırı verir; uçuş bu sınırla çelişmez, onu sınamaz da |
 | Dönüşün ideal bedeli (M2) | Yakıt ölçülemez | İdeal iniş 5.7 s ve 6.61 t; ölçülen sürelerle çözümler 11.0–12.1 t. İkisi de model sonucudur |
 | Ters yatma gerekir (Teorem 5) | Bileşik fotoğrafta yaklaşık 33° ters yatma | Uyumlu. Teorem havasız durum içindir ve büyüklük vermez |
-| Sönümsüz kolda yük, v = 0, kapanma 0.2–0.4 s: (16) | 1.23 | Formül, M3'te bulunan çökmelerle (0.71 ve 0.92 m) 1.91–1.98 verir. Ölçülen yük çok küçüktür: sönüm ve kademeli devir göz ardı edilemez |
+| Sönümsüz kolda yük, $v = 0$, kapanma 0.2–0.4 s: (16) | 1.23 | Formül, M3'te bulunan çökmelerle (0.71 ve 0.92 m) 1.91–1.98 verir. Ölçülen yük çok küçüktür: sönüm ve kademeli devir göz ardı edilemez |
 
 ### 11.4 Sonuçların geçerlilik düzeyi
 **Ölçümün desteklediği:**
@@ -422,11 +492,11 @@ Biçimsel ispat (formal proof), bilgisayarın her adımını denetlediği ispatt
 Lean ile ispatlananlar:
 
 - **İş ve yakıt:** (4), (5), (6), (7) ve yakıtın süreyle artması.
-- **Teorem 3:** en kısalık, en kısa inişin varlığı, durmak için en az h_min kadar alçalmak gerektiği (y ≥ 0 ile h ≥ h_min sonucu sabit A için ayrıca yazılmadı); en kısa inişte hız profilinin ve itkinin tekliği.
-- **Bölüm 4.2:** y ≥ 0 iken t_f ≥ s₁ ve h ≥ h_min. s₁'in varlığı varsayımdır, ispatı metindedir. **Teorem 4'te** yalnız en kısalık.
-- **(11), (12), (13):** Varış hızı enerji denkleminden verilince (11) karekök biçimiyle ve gecikme sınırıyla; (12) karesiyle; (13)'teki koşulun denkliği ve oradaki yüksekliğin (9)'daki h_b'ye eşit olduğu.
-- **(14):** iki yönlü çalışan sönümsüz yayda yükün üst sınırı; bu değere x ≥ 0 iken, yani temas kesilmeden ulaşıldığı; v = 0, θ = 0 halinde N_max = 2mg.
-- **Teorem 5:** (17)'ye uyan harekette ters yatmanın gerekliliği. φ(0) > 0 varsayımı Lean'de gerekmez.
+- **Teorem 3:** en kısalık, en kısa inişin varlığı, durmak için en az $h_{\min}$ kadar alçalmak gerektiği ($y \ge 0$ ile $h \ge h_{\min}$ sonucu sabit $A$ için ayrıca yazılmadı); en kısa inişte hız profilinin ve itkinin tekliği.
+- **Bölüm 4.2:** $y \ge 0$ iken $t_f \ge s_1$ ve $h \ge h_{\min}$. $s_1$'in varlığı varsayımdır, ispatı metindedir. **Teorem 4'te** yalnız en kısalık.
+- **(11), (12), (13):** Varış hızı enerji denkleminden verilince (11) karekök biçimiyle ve gecikme sınırıyla; (12) karesiyle; (13)'teki koşulun denkliği ve oradaki yüksekliğin (9)'daki $h_b$'ye eşit olduğu.
+- **(14):** iki yönlü çalışan sönümsüz yayda yükün üst sınırı; bu değere $x \ge 0$ iken, yani temas kesilmeden ulaşıldığı; $v = 0$, $\theta = 0$ halinde $N_{\max} = 2mg$.
+- **Teorem 5:** (17)'ye uyan harekette ters yatmanın gerekliliği. $\varphi (0) \gt 0$ varsayımı Lean'de gerekmez.
 
 Lean'de olmayanlar: Teorem 4'te varlık ve teklik, (16), Bölüm 8, Teorem 5'in ihmal edilen terimi ve havalı hali, sayısal modeller.
 
